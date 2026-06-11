@@ -8,15 +8,18 @@ const bobIds = new Set(bobs.map((b) => b.id));
 const systemIds = new Set(starSystems.map((s) => s.id));
 
 describe('data integrity', () => {
-  it('covers every Book 1 chapter with an event', () => {
-    const chapters = new Set(
-      timelineEvents.filter((e) => e.book === 1).map((e) => e.chapter),
-    );
-    const missing = [];
-    for (let ch = 1; ch <= 61; ch++) {
-      if (!chapters.has(ch)) missing.push(ch);
+  it('covers every chapter of every seeded book with an event', () => {
+    const chapterCounts: Record<number, number> = { 1: 61, 2: 77 };
+    for (const [book, count] of Object.entries(chapterCounts)) {
+      const chapters = new Set(
+        timelineEvents.filter((e) => e.book === Number(book)).map((e) => e.chapter),
+      );
+      const missing = [];
+      for (let ch = 1; ch <= count; ch++) {
+        if (!chapters.has(ch)) missing.push(ch);
+      }
+      expect(missing, `book ${book}`).toEqual([]);
     }
-    expect(missing).toEqual([]);
   });
 
   it('has unique event ids', () => {

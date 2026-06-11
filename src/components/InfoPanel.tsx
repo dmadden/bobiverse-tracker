@@ -62,8 +62,10 @@ export function InfoPanel({
               <button className="link" onClick={() => onSelect({ kind: 'bob', id: parent.id })}>
                 {parent.name}
               </button>
-            ) : (
+            ) : bob.generation === 0 ? (
               'None (original)'
+            ) : (
+              'Unknown'
             )}
           </dd>
           <dt>Generation</dt>

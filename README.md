@@ -8,7 +8,7 @@ unknown/off-map. Clicking a Bob or system opens a detail panel with lineage and 
 Timeline data is seeded from the
 [Bobiverse fandom wiki timeline](https://bobiverse.fandom.com/wiki/Timeline) as local structured
 data files — nothing is scraped at runtime. The current seed covers all 61 chapters of Book 1
-(*We Are Legion (We Are Bob)*).
+(*We Are Legion (We Are Bob)*) and all 77 chapters of Book 2 (*For We Are Many*).
 
 ## Running
 
@@ -51,7 +51,7 @@ are placed along the origin→destination line at a fraction based on calendar t
 ## Adding more timeline data
 
 1. **Events** — `src/data/timelineEvents.ts` is generated from the wiki by
-   `scripts/generate-book1-events.py` (see its docstring); extend that script for later books
+   `scripts/generate-events.py` (see its docstring); extend that script for later books
    (per-chapter bob lists and event types are curated in the script), or append entries by hand.
    Each event needs a unique `id`, a `year`/`month`/`book`/`chapter`, the `bobIds` involved, a
    `type`, an optional `locationId`, and a description.
@@ -62,7 +62,8 @@ are placed along the origin→destination line at a fraction based on calendar t
    point; the later interval wins at the boundary.
 
 The tests in `src/data/data.test.ts` validate cross-references (every bob/system id used must
-exist, every Book 1 chapter must have an event), so `npm test` catches most data mistakes.
+exist, every seeded book's chapters must all have events — update `chapterCounts` there when
+adding a book), so `npm test` catches most data mistakes.
 
 ## Adding Bobs and star systems
 
@@ -75,11 +76,14 @@ exist, every Book 1 chapter must have an event), so `npm test` catches most data
 
 ## Current limitations
 
-- Only Book 1 is seeded; later books (and their Bobs, systems, and battles) are not in the data.
-  The wiki timeline table covers all five books, so the same pipeline extends to them.
-- Destinations never reached in Book 1 (Kappa Ceti, Gamma Leporis, Zeta Tucanae, 82 Eridani) have
-  open-ended in-flight intervals — those Bobs render at their origin until arrival data is added.
-- Khan's whereabouts after escaping 82 Eridani are unknown, so he drops to the Unknown list.
+- Books 1–2 are seeded; Books 3–5 are not yet in the data. The wiki timeline table covers all
+  five books, so the same pipeline extends to them.
+- Several journeys have no logged endpoint (Bender and Victor to Gamma Leporis, Marvin to
+  Pi³ Orionis, Hal back to Gliese 54, Edwin and Monty to Sol, Phineas and Ferb to HIP 84051) —
+  those Bobs render near their origin on the route until arrival data is added.
+- Bobs whose whereabouts the books leave open (Khan, Pete, Dopey, Sleepy, Hungry, Mulder after
+  leaving Poseidon) drop to the Unknown / Off-map list.
+- Marcus, Monty, and Dexter have unknown parentage (the wiki doesn't name who cloned them).
 - Star coordinates are fictional approximations, not real astrometry.
 - No spoiler-range setting yet — all seeded data is always visible. The wiki flags spoilers
   through Book 5, so a "max book" filter is a natural next step.

@@ -130,7 +130,8 @@ export const locationIntervals: LocationInterval[] = [
     destinationId: null,
   },
 
-  // --- Mario (moves on from Beta Hydri without stopping; no arrival in Book 1) ---
+  // --- Mario (moves on from Beta Hydri without stopping, then onward to
+  // Gliese 54, then flees back to Zeta Tucanae ahead of the Others) ---
   {
     bobId: 'mario',
     from: { year: 2145, month: 'Jul', book: 1, chapter: 17 },
@@ -143,10 +144,37 @@ export const locationIntervals: LocationInterval[] = [
   {
     bobId: 'mario',
     from: { year: 2169, month: 'Aug', book: 1, chapter: 57 },
-    to: null,
+    to: { year: 2176, month: 'Nov', book: 2, chapter: 10 },
     status: 'in-flight',
     locationId: null,
     originId: 'beta-hydri',
+    destinationId: 'zeta-tucanae',
+  },
+  {
+    bobId: 'mario',
+    from: { year: 2176, month: 'Nov', book: 2, chapter: 10 },
+    to: { year: 2180, month: 'May', book: 2, chapter: 13 },
+    status: 'in-flight',
+    locationId: null,
+    originId: 'zeta-tucanae',
+    destinationId: 'gliese-54',
+  },
+  {
+    bobId: 'mario',
+    from: { year: 2180, month: 'May', book: 2, chapter: 13 },
+    to: { year: 2204, month: 'Oct', book: 2, chapter: 55 },
+    status: 'stationed',
+    locationId: 'gliese-54',
+    originId: null,
+    destinationId: null,
+  },
+  {
+    bobId: 'mario',
+    from: { year: 2204, month: 'Oct', book: 2, chapter: 55 },
+    to: null,
+    status: 'in-flight',
+    locationId: null,
+    originId: 'gliese-54',
     destinationId: 'zeta-tucanae',
   },
 
@@ -174,8 +202,18 @@ export const locationIntervals: LocationInterval[] = [
   {
     bobId: 'homer',
     from: { year: 2157, month: 'Jan', book: 1, chapter: 21 },
-    to: null,
+    to: { year: 2176, month: 'Aug', book: 2, chapter: 37 },
     status: 'stationed',
+    locationId: 'sol',
+    originId: null,
+    destinationId: null,
+  },
+  // Homer self-deactivates and deletes his backups after the VEHEMENT hack.
+  {
+    bobId: 'homer',
+    from: { year: 2176, month: 'Aug', book: 2, chapter: 37 },
+    to: null,
+    status: 'destroyed',
     locationId: 'sol',
     originId: null,
     destinationId: null,
@@ -234,9 +272,18 @@ export const locationIntervals: LocationInterval[] = [
   {
     bobId: 'linus',
     from: { year: 2165, month: 'Apr', book: 1, chapter: 40 },
-    to: null,
+    to: { year: 2178, month: 'May', book: 2, chapter: 32 },
     status: 'stationed',
     locationId: 'epsilon-indi',
+    originId: null,
+    destinationId: null,
+  },
+  {
+    bobId: 'linus',
+    from: { year: 2178, month: 'May', book: 2, chapter: 32 },
+    to: null,
+    status: 'stationed',
+    locationId: 'epsilon-eridani',
     originId: null,
     destinationId: null,
   },
@@ -272,15 +319,24 @@ export const locationIntervals: LocationInterval[] = [
     destinationId: null,
   },
 
-  // --- Marvin ---
+  // --- Marvin (leaves for Pi³ Orionis in Book 2; no arrival logged) ---
   {
     bobId: 'marvin',
     from: { year: 2165, month: 'Apr', book: 1, chapter: 30 },
-    to: null,
+    to: { year: 2173, month: 'Dec', book: 2, chapter: 22 },
     status: 'stationed',
     locationId: 'delta-eridani',
     originId: null,
     destinationId: null,
+  },
+  {
+    bobId: 'marvin',
+    from: { year: 2173, month: 'Dec', book: 2, chapter: 22 },
+    to: null,
+    status: 'in-flight',
+    locationId: null,
+    originId: 'delta-eridani',
+    destinationId: 'pi3-orionis',
   },
 
   // --- Luke (departs for Kappa Ceti; no arrival in Book 1) ---
@@ -296,11 +352,20 @@ export const locationIntervals: LocationInterval[] = [
   {
     bobId: 'luke',
     from: { year: 2165, month: 'Oct', book: 1, chapter: 39 },
-    to: null,
+    to: { year: 2178, month: 'Mar', book: 2, chapter: 27 },
     status: 'in-flight',
     locationId: null,
     originId: 'delta-eridani',
     destinationId: 'kappa-ceti',
+  },
+  {
+    bobId: 'luke',
+    from: { year: 2178, month: 'Mar', book: 2, chapter: 27 },
+    to: null,
+    status: 'stationed',
+    locationId: 'kappa-ceti',
+    originId: null,
+    destinationId: null,
   },
 
   // --- Bender (departs for Gamma Leporis; no arrival in Book 1) ---
@@ -409,9 +474,27 @@ export const locationIntervals: LocationInterval[] = [
   {
     bobId: 'howard',
     from: { year: 2188, month: 'Sep', book: 1, chapter: 61 },
-    to: null,
+    to: { year: 2195, month: 'Apr', book: 2, chapter: 51 },
     status: 'stationed',
     locationId: 'omicron2-eridani',
+    originId: null,
+    destinationId: null,
+  },
+  {
+    bobId: 'howard',
+    from: { year: 2195, month: 'Apr', book: 2, chapter: 51 },
+    to: { year: 2210, month: 'Dec', book: 2, chapter: 67 },
+    status: 'in-flight',
+    locationId: null,
+    originId: 'omicron2-eridani',
+    destinationId: 'hip-14101',
+  },
+  {
+    bobId: 'howard',
+    from: { year: 2210, month: 'Dec', book: 2, chapter: 67 },
+    to: null,
+    status: 'stationed',
+    locationId: 'hip-14101',
     originId: null,
     destinationId: null,
   },
@@ -439,4 +522,290 @@ export const locationIntervals: LocationInterval[] = [
       destinationId: null,
     }),
   ),
+
+  // ===================== Book 2 (For We Are Many) =====================
+
+  // --- Mulder (leaves Poseidon in 2201; destination not logged) ---
+  {
+    bobId: 'mulder',
+    from: { year: 2170, month: 'Oct', book: 2, chapter: 4 },
+    to: { year: 2201, month: 'Nov', book: 2, chapter: 62 },
+    status: 'stationed',
+    locationId: 'eta-cassiopeiae',
+    originId: null,
+    destinationId: null,
+  },
+
+  // --- Skinner & Jonny ---
+  {
+    bobId: 'skinner',
+    from: { year: 2170, month: 'Oct', book: 2, chapter: 4 },
+    to: null,
+    status: 'stationed',
+    locationId: 'eta-cassiopeiae',
+    originId: null,
+    destinationId: null,
+  },
+  {
+    bobId: 'jonny',
+    from: { year: 2170, month: 'Oct', book: 2, chapter: 4 },
+    to: null,
+    status: 'stationed',
+    locationId: 'eta-cassiopeiae',
+    originId: null,
+    destinationId: null,
+  },
+
+  // --- Sam (escorts Exodus-3 to Omicron² Eridani) ---
+  {
+    bobId: 'sam',
+    from: { year: 2171, month: 'Jul', book: 2, chapter: 7 },
+    to: { year: 2189, month: 'Apr', book: 2, chapter: 8 },
+    status: 'in-flight',
+    locationId: null,
+    originId: 'sol',
+    destinationId: 'omicron2-eridani',
+  },
+  {
+    bobId: 'sam',
+    from: { year: 2189, month: 'Apr', book: 2, chapter: 8 },
+    to: null,
+    status: 'stationed',
+    locationId: 'omicron2-eridani',
+    originId: null,
+    destinationId: null,
+  },
+
+  // --- Pete (goes his own way; whereabouts unknown after) ---
+  {
+    bobId: 'pete',
+    from: { year: 2174, month: 'Mar', book: 2, chapter: 24 },
+    to: { year: 2174, month: 'Mar', book: 2, chapter: 24 },
+    status: 'stationed',
+    locationId: 'delta-eridani',
+    originId: null,
+    destinationId: null,
+  },
+
+  // --- Victor (follows Bender's route; no arrival in Book 2) ---
+  {
+    bobId: 'victor',
+    from: { year: 2174, month: 'Mar', book: 2, chapter: 24 },
+    to: null,
+    status: 'in-flight',
+    locationId: null,
+    originId: 'delta-eridani',
+    destinationId: 'gamma-leporis',
+  },
+
+  // --- Bashful (destroyed by the Others at Gliese 877) ---
+  {
+    bobId: 'bashful',
+    from: { year: 2180, month: 'May', book: 2, chapter: 13 },
+    to: { year: 2187, month: 'Nov', book: 2, chapter: 30 },
+    status: 'in-flight',
+    locationId: null,
+    originId: 'gliese-54',
+    destinationId: 'gliese-877',
+  },
+  {
+    bobId: 'bashful',
+    from: { year: 2187, month: 'Nov', book: 2, chapter: 30 },
+    to: null,
+    status: 'destroyed',
+    locationId: 'gliese-877',
+    originId: null,
+    destinationId: null,
+  },
+
+  // --- Dopey, Sleepy, Hungry (head out in unlogged directions) ---
+  ...['dopey', 'sleepy', 'hungry'].map((bobId) => ({
+    bobId,
+    from: { year: 2180, month: 'May' as const, book: 2, chapter: 13 },
+    to: { year: 2180, month: 'May' as const, book: 2, chapter: 13 },
+    status: 'stationed' as const,
+    locationId: 'gliese-54',
+    originId: null,
+    destinationId: null,
+  })),
+
+  // --- Hal (destroyed at Gliese 877, later restored from backup) ---
+  {
+    bobId: 'hal',
+    from: { year: 2188, month: 'May', book: 2, chapter: 38 },
+    to: { year: 2196, month: 'Apr', book: 2, chapter: 53 },
+    status: 'destroyed',
+    locationId: 'gliese-877',
+    originId: null,
+    destinationId: null,
+  },
+  {
+    bobId: 'hal',
+    from: { year: 2196, month: 'Apr', book: 2, chapter: 53 },
+    to: { year: 2197, month: 'Oct', book: 2, chapter: 54 },
+    status: 'stationed',
+    locationId: 'gliese-877',
+    originId: null,
+    destinationId: null,
+  },
+  {
+    bobId: 'hal',
+    from: { year: 2197, month: 'Oct', book: 2, chapter: 54 },
+    to: null,
+    status: 'in-flight',
+    locationId: null,
+    originId: 'gliese-877',
+    destinationId: 'gliese-54',
+  },
+
+  // --- Loki (leads the second 82 Eridani strike) ---
+  {
+    bobId: 'loki',
+    from: { year: 2185, month: 'Jun', book: 2, chapter: 34 },
+    to: { year: 2195, month: 'Nov', book: 2, chapter: 50 },
+    status: 'in-flight',
+    locationId: null,
+    originId: 'epsilon-eridani',
+    destinationId: '82-eridani',
+  },
+  {
+    bobId: 'loki',
+    from: { year: 2195, month: 'Nov', book: 2, chapter: 50 },
+    to: null,
+    status: 'stationed',
+    locationId: '82-eridani',
+    originId: null,
+    destinationId: null,
+  },
+
+  // --- The 82 Eridani strike force (incl. Elmer restored from backup) ---
+  ...['elmer', 'jeffery', 'milton', 'zeke', 'verne', 'surly', 'hank'].map((bobId) => ({
+    bobId,
+    from: { year: 2195, month: 'Nov' as const, book: 2, chapter: 50 },
+    to: null,
+    status: 'stationed' as const,
+    locationId: '82-eridani',
+    originId: null,
+    destinationId: null,
+  })),
+
+  // --- Rudy & Edwin (Exodus-6 to Klown Kar Planet, Epsilon Indi) ---
+  {
+    bobId: 'rudy',
+    from: { year: 2190, month: 'Feb', book: 2, chapter: 46 },
+    to: null,
+    status: 'stationed',
+    locationId: 'epsilon-indi',
+    originId: null,
+    destinationId: null,
+  },
+  {
+    bobId: 'edwin',
+    from: { year: 2190, month: 'Feb', book: 2, chapter: 46 },
+    to: null,
+    status: 'in-flight',
+    locationId: null,
+    originId: 'epsilon-indi',
+    destinationId: 'sol',
+  },
+
+  // --- Marcus & Monty (colony transport to Poseidon) ---
+  {
+    bobId: 'marcus',
+    from: { year: 2195, month: 'Mar', book: 2, chapter: 49 },
+    to: null,
+    status: 'stationed',
+    locationId: 'eta-cassiopeiae',
+    originId: null,
+    destinationId: null,
+  },
+  {
+    bobId: 'monty',
+    from: { year: 2195, month: 'Mar', book: 2, chapter: 49 },
+    to: null,
+    status: 'in-flight',
+    locationId: null,
+    originId: 'eta-cassiopeiae',
+    destinationId: 'sol',
+  },
+
+  // --- Dexter (takes over Omicron² Eridani from Howard) ---
+  {
+    bobId: 'dexter',
+    from: { year: 2195, month: 'Apr', book: 2, chapter: 51 },
+    to: null,
+    status: 'stationed',
+    locationId: 'omicron2-eridani',
+    originId: null,
+    destinationId: null,
+  },
+
+  // --- Claude & Jacques (Pavonis expeditions) ---
+  {
+    bobId: 'claude',
+    from: { year: 2205, month: 'Apr', book: 2, chapter: 59 },
+    to: { year: 2205, month: 'May', book: 2, chapter: 60 },
+    status: 'in-flight',
+    locationId: null,
+    originId: 'gliese-54',
+    destinationId: 'gamma-pavonis',
+  },
+  {
+    bobId: 'claude',
+    from: { year: 2205, month: 'May', book: 2, chapter: 60 },
+    to: null,
+    status: 'stationed',
+    locationId: 'gamma-pavonis',
+    originId: null,
+    destinationId: null,
+  },
+  {
+    bobId: 'jacques',
+    from: { year: 2205, month: 'Apr', book: 2, chapter: 59 },
+    to: { year: 2207, month: 'Feb', book: 2, chapter: 63 },
+    status: 'in-flight',
+    locationId: null,
+    originId: 'gliese-54',
+    destinationId: 'delta-pavonis',
+  },
+  {
+    bobId: 'jacques',
+    from: { year: 2207, month: 'Feb', book: 2, chapter: 63 },
+    to: null,
+    status: 'stationed',
+    locationId: 'delta-pavonis',
+    originId: null,
+    destinationId: null,
+  },
+
+  // --- Oliver (brought online at Alpha Centauri via SCUT backup) ---
+  {
+    bobId: 'oliver',
+    from: { year: 2205, month: 'Sep', book: 2, chapter: 61 },
+    to: null,
+    status: 'stationed',
+    locationId: 'alpha-centauri',
+    originId: null,
+    destinationId: null,
+  },
+
+  // --- Phineas & Ferb (fly the Pav refuge ships toward HIP 84051) ---
+  ...['phineas', 'ferb'].map((bobId) => ({
+    bobId,
+    from: { year: 2217, month: 'Feb' as const, book: 2, chapter: 73 },
+    to: { year: 2221, month: 'Apr' as const, book: 2, chapter: 77 },
+    status: 'stationed' as const,
+    locationId: 'delta-pavonis',
+    originId: null,
+    destinationId: null,
+  })),
+  ...['phineas', 'ferb'].map((bobId) => ({
+    bobId,
+    from: { year: 2221, month: 'Apr' as const, book: 2, chapter: 77 },
+    to: null,
+    status: 'in-flight' as const,
+    locationId: null,
+    originId: 'delta-pavonis',
+    destinationId: 'hip-84051',
+  })),
 ];
