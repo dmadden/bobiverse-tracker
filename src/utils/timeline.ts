@@ -29,6 +29,45 @@ export function eventsUpTo(events: TimelineEvent[], point: TimePoint): TimelineE
     .sort(compareTimePoints);
 }
 
+/**
+ * Index of the latest point at or before `point`, clamped to 0 — keeps the
+ * slider in sync when an arbitrary book/chapter is selected.
+ */
+export function latestPointIndexAtOrBefore(points: TimePoint[], point: TimePoint): number {
+  let index = 0;
+  for (const [i, p] of points.entries()) {
+    if (compareTimePoints(p, point) <= 0) index = i;
+  }
+  return index;
+}
+
+/**
+ * A TimePoint for any book/chapter, even one with no event. The year is
+ * linearly interpolated by chapter between the surrounding known points, so
+ * in-flight positions stay plausible between events.
+ */
+export function pointForBookChapter(
+  points: TimePoint[],
+  book: number,
+  chapter: number,
+): TimePoint {
+  const target = { year: 0, book, chapter };
+  const exact = points.find((p) => compareTimePoints(p, target) === 0);
+  if (exact) return exact;
+
+  const before = points.filter((p) => compareTimePoints(p, target) < 0).at(-1);
+  const after = points.find((p) => compareTimePoints(p, target) > 0);
+
+  let year: number;
+  if (before && after && after.chapter !== before.chapter && after.book === before.book) {
+    const t = (chapter - before.chapter) / (after.chapter - before.chapter);
+    year = Math.round(before.year + t * (after.year - before.year));
+  } else {
+    year = before?.year ?? after?.year ?? 0;
+  }
+  return { year, book, chapter };
+}
+
 /** Transitive descendants (clone tree) of a Bob. */
 export function descendantsOf(bobId: string, bobs: Bob[]): string[] {
   const childrenByParent = new Map<string, string[]>();

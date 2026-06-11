@@ -48,6 +48,50 @@
   accent-color: var(--accent);
 }
 
+.timeline-jump {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg-panel-2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 4px 10px;
+}
+
+.timeline-jump-field {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.timeline-jump-field span {
+  color: var(--text-muted);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.timeline-jump select,
+.timeline-jump input {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--accent);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  padding: 2px 6px;
+}
+
+.timeline-jump input {
+  width: 58px;
+}
+
+.timeline-jump select:focus,
+.timeline-jump input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
 .timeline-point {
   display: flex;
   flex-direction: column;

@@ -1,9 +1,12 @@
+import { useMemo } from 'react';
 import type { MapFilters, TimelineEvent, TimePoint } from '../types';
 
 interface TimelineSliderProps {
   points: TimePoint[];
+  point: TimePoint;
   index: number;
   onIndexChange: (index: number) => void;
+  onJump: (book: number, chapter: number) => void;
   playing: boolean;
   onPlayToggle: () => void;
   filters: MapFilters;
@@ -13,16 +16,22 @@ interface TimelineSliderProps {
 
 export function TimelineSlider({
   points,
+  point,
   index,
   onIndexChange,
+  onJump,
   playing,
   onPlayToggle,
   filters,
   onFiltersChange,
   eventsAtPoint,
 }: TimelineSliderProps) {
-  const point = points[index];
-  if (!point) return null;
+  const books = useMemo(() => [...new Set(points.map((p) => p.book))].sort((a, b) => a - b), [points]);
+
+  const maxChapter = useMemo(() => {
+    const chapters = points.filter((p) => p.book === point.book).map((p) => p.chapter);
+    return Math.max(...chapters, point.chapter);
+  }, [points, point.book, point.chapter]);
 
   const toggle = (key: keyof MapFilters) =>
     onFiltersChange({ ...filters, [key]: !filters[key] });
@@ -57,6 +66,34 @@ export function TimelineSlider({
           value={index}
           onChange={(e) => onIndexChange(Number(e.target.value))}
         />
+        <div className="timeline-jump" title="Jump to a specific book and chapter">
+          <label className="timeline-jump-field">
+            <span>Book</span>
+            <select
+              value={point.book}
+              onChange={(e) => onJump(Number(e.target.value), 1)}
+            >
+              {books.map((b) => (
+                <option key={b} value={b}>
+                  {b}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="timeline-jump-field">
+            <span>Ch</span>
+            <input
+              type="number"
+              min={1}
+              max={maxChapter}
+              value={point.chapter}
+              onChange={(e) => {
+                const chapter = Number(e.target.value);
+                if (Number.isFinite(chapter) && chapter >= 1) onJump(point.book, chapter);
+              }}
+            />
+          </label>
+        </div>
         <div className="timeline-point">
           <span className="timeline-year">
             {point.year}
@@ -69,7 +106,8 @@ export function TimelineSlider({
       </div>
       <div className="timeline-row timeline-meta">
         <p className="timeline-description">
-          {eventsAtPoint.map((e) => e.description).join(' ') || '—'}
+          {eventsAtPoint.map((e) => e.description).join(' ') ||
+            'No logged event at this chapter.'}
         </p>
         <div className="timeline-filters">
           <label>

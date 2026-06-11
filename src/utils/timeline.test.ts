@@ -6,6 +6,8 @@ import {
   eventsUpTo,
   descendantsOf,
   lineageOf,
+  latestPointIndexAtOrBefore,
+  pointForBookChapter,
 } from './timeline';
 
 const tp = (book: number, chapter: number, year: number): TimePoint => ({ book, chapter, year });
@@ -82,6 +84,49 @@ describe('descendantsOf', () => {
 
   it('returns empty for a leaf', () => {
     expect(descendantsOf('garfield', family)).toEqual([]);
+  });
+});
+
+describe('latestPointIndexAtOrBefore', () => {
+  const points = [tp(1, 2, 2133), tp(1, 17, 2145), tp(1, 28, 2157)];
+
+  it('returns the exact match index', () => {
+    expect(latestPointIndexAtOrBefore(points, tp(1, 17, 2145))).toBe(1);
+  });
+
+  it('returns the latest earlier point for an in-between chapter', () => {
+    expect(latestPointIndexAtOrBefore(points, tp(1, 20, 2150))).toBe(1);
+  });
+
+  it('clamps to 0 before the first point', () => {
+    expect(latestPointIndexAtOrBefore(points, tp(1, 1, 2016))).toBe(0);
+  });
+
+  it('returns the last index past the end', () => {
+    expect(latestPointIndexAtOrBefore(points, tp(2, 1, 2200))).toBe(2);
+  });
+});
+
+describe('pointForBookChapter', () => {
+  const points = [tp(1, 8, 2133), tp(1, 14, 2144), tp(1, 28, 2157)];
+
+  it('returns the existing point when the chapter has an event', () => {
+    expect(pointForBookChapter(points, 1, 14)).toEqual(tp(1, 14, 2144));
+  });
+
+  it('interpolates the year between surrounding points', () => {
+    const p = pointForBookChapter(points, 1, 21);
+    expect(p.book).toBe(1);
+    expect(p.chapter).toBe(21);
+    expect(p.year).toBe(2151);
+  });
+
+  it('uses the previous point year past the last point', () => {
+    expect(pointForBookChapter(points, 1, 50).year).toBe(2157);
+  });
+
+  it('uses the next point year before the first point', () => {
+    expect(pointForBookChapter(points, 1, 3).year).toBe(2133);
   });
 });
 

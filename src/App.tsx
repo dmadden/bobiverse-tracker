@@ -9,11 +9,13 @@ import { locationIntervals } from './data/locationIntervals';
 import {
   compareTimePoints,
   eventsUpTo,
+  latestPointIndexAtOrBefore,
   lineageOf,
+  pointForBookChapter,
   sortTimelinePoints,
 } from './utils/timeline';
 import { resolveBobLocations } from './utils/interpolation';
-import type { MapFilters, Selection } from './types';
+import type { MapFilters, Selection, TimePoint } from './types';
 import './App.css';
 
 const PLAY_INTERVAL_MS = 1200;
@@ -21,7 +23,7 @@ const PLAY_INTERVAL_MS = 1200;
 const timelinePoints = sortTimelinePoints(timelineEvents);
 
 export default function App() {
-  const [pointIndex, setPointIndex] = useState(0);
+  const [point, setPoint] = useState<TimePoint>(timelinePoints[0]);
   const [playing, setPlaying] = useState(false);
   const [selection, setSelection] = useState<Selection>(null);
   const [filters, setFilters] = useState<MapFilters>({
@@ -31,17 +33,18 @@ export default function App() {
     showEvents: true,
   });
 
-  const point = timelinePoints[pointIndex];
+  const pointIndex = latestPointIndexAtOrBefore(timelinePoints, point);
 
   useEffect(() => {
     if (!playing) return;
     const id = setInterval(() => {
-      setPointIndex((i) => {
+      setPoint((p) => {
+        const i = latestPointIndexAtOrBefore(timelinePoints, p);
         if (i >= timelinePoints.length - 1) {
           setPlaying(false);
-          return i;
+          return p;
         }
-        return i + 1;
+        return timelinePoints[i + 1];
       });
     }, PLAY_INTERVAL_MS);
     return () => clearInterval(id);
@@ -68,8 +71,10 @@ export default function App() {
     <div className="app">
       <TimelineSlider
         points={timelinePoints}
+        point={point}
         index={pointIndex}
-        onIndexChange={setPointIndex}
+        onIndexChange={(i) => setPoint(timelinePoints[i])}
+        onJump={(book, chapter) => setPoint(pointForBookChapter(timelinePoints, book, chapter))}
         playing={playing}
         onPlayToggle={() => setPlaying((p) => !p)}
         filters={filters}
