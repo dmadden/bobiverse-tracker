@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { select } from 'd3-selection';
 import { zoom, zoomIdentity, type ZoomTransform } from 'd3-zoom';
+import { clusterOffsets } from '../utils/interpolation';
 import type {
   Bob,
   MapFilters,
@@ -32,14 +33,6 @@ interface BobMarker {
   x: number;
   y: number;
   dimmed: boolean;
-}
-
-function clusterOffsets(n: number, radius: number): { dx: number; dy: number }[] {
-  if (n <= 1) return Array.from({ length: n }, () => ({ dx: 0, dy: 0 }));
-  return Array.from({ length: n }, (_, i) => {
-    const angle = (2 * Math.PI * i) / n - Math.PI / 2;
-    return { dx: radius * Math.cos(angle), dy: radius * Math.sin(angle) };
-  });
 }
 
 export function GalaxyMap({
