@@ -11,6 +11,10 @@ export const starSystems: StarSystem[] = [
   { id: 'omicron2-eridani', name: 'Omicron² Eridani', x: -14, y: -5, type: 'star' },
   { id: 'delta-eridani', name: 'Delta Eridani', x: -25, y: 12, type: 'star' },
   { id: 'beta-hydri', name: 'Beta Hydri', x: -18, y: -16, type: 'star' },
+  { id: '82-eridani', name: '82 Eridani', x: -22, y: -6, type: 'star' },
+  { id: 'kappa-ceti', name: 'Kappa Ceti', x: -6, y: 16, type: 'star' },
+  { id: 'gamma-leporis', name: 'Gamma Leporis', x: -29, y: 2, type: 'star' },
+  { id: 'zeta-tucanae', name: 'Zeta Tucanae', x: -25, y: -19, type: 'star' },
 ];
 
 export const starSystemById = new Map(starSystems.map((s) => [s.id, s]));

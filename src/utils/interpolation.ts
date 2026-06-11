@@ -4,17 +4,7 @@ import type {
   ResolvedBobLocation,
   TimePoint,
 } from '../types';
-import { compareTimePoints } from './timeline';
-
-const MONTH_INDEX: Record<string, number> = {
-  Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5,
-  Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11,
-};
-
-/** Continuous time value for interpolation: year plus month fraction. */
-function toNumericTime(p: TimePoint): number {
-  return p.year + (p.month !== undefined ? MONTH_INDEX[p.month] / 12 : 0);
-}
+import { compareTimePoints, toNumericTime } from './timeline';
 
 /** Fraction of the way through [from, to] at `point`, by calendar time, clamped to [0, 1]. */
 export function inFlightProgress(from: TimePoint, to: TimePoint, point: TimePoint): number {

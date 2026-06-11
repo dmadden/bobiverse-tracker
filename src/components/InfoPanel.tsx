@@ -35,14 +35,16 @@ export function InfoPanel({
     if (!r || !r.exists) return 'Does not exist yet';
     if (r.status === 'stationed') return `Stationed at ${systemName(r.locationId)}`;
     if (r.status === 'in-flight') {
-      return `In flight: ${systemName(r.originId)} → ${systemName(r.destinationId)} (${Math.round(
-        (r.progress ?? 0) * 100,
-      )}%)`;
+      const progress =
+        r.progress !== null ? ` (${Math.round(r.progress * 100)}%)` : '';
+      return `In flight: ${systemName(r.originId)} → ${systemName(r.destinationId)}${progress}`;
     }
+    if (r.status === 'destroyed') return `Destroyed at ${systemName(r.locationId)}`;
     return 'Unknown / off-map';
   };
 
   const unknownBobs = resolved.filter((r) => r.exists && r.status === 'unknown');
+  const destroyedBobs = resolved.filter((r) => r.exists && r.status === 'destroyed');
 
   let body: ReactNode;
   if (selection?.kind === 'bob') {
@@ -140,6 +142,21 @@ export function InfoPanel({
                 <button className="link" onClick={() => onSelect({ kind: 'bob', id: r.bobId })}>
                   {bobById.get(r.bobId)?.name ?? r.bobId}
                 </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {destroyedBobs.length > 0 && (
+        <div className="unknown-list">
+          <h3>Destroyed</h3>
+          <ul className="bob-list">
+            {destroyedBobs.map((r) => (
+              <li key={r.bobId}>
+                <button className="link" onClick={() => onSelect({ kind: 'bob', id: r.bobId })}>
+                  {bobById.get(r.bobId)?.name ?? r.bobId}
+                </button>{' '}
+                <span className="muted">({systemName(r.locationId)})</span>
               </li>
             ))}
           </ul>

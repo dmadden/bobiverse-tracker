@@ -1,13 +1,25 @@
 import type { Bob, TimelineEvent, TimePoint } from '../types';
 
+const MONTH_INDEX: Record<string, number> = {
+  Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5,
+  Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11,
+};
+
+/** Continuous in-universe time value: year plus month fraction. */
+export function toNumericTime(p: TimePoint): number {
+  return p.year + (p.month !== undefined ? MONTH_INDEX[p.month] / 12 : 0);
+}
+
 /**
- * Story order: (book, chapter) is canonical; year/month break ties for
- * display data that lacks distinct chapters.
+ * In-universe chronological order. Chapters are NOT chronological in the
+ * books (POV threads interleave), so (year, month) is canonical and
+ * (book, chapter) only breaks ties.
  */
 export function compareTimePoints(a: TimePoint, b: TimePoint): number {
+  const dt = toNumericTime(a) - toNumericTime(b);
+  if (dt !== 0) return dt;
   if (a.book !== b.book) return a.book - b.book;
-  if (a.chapter !== b.chapter) return a.chapter - b.chapter;
-  return a.year - b.year;
+  return a.chapter - b.chapter;
 }
 
 const pointKey = (p: TimePoint) => `${p.book}:${p.chapter}`;
@@ -42,30 +54,32 @@ export function latestPointIndexAtOrBefore(points: TimePoint[], point: TimePoint
 }
 
 /**
- * A TimePoint for any book/chapter, even one with no event. The year is
- * linearly interpolated by chapter between the surrounding known points, so
- * in-flight positions stay plausible between events.
+ * A TimePoint for any book/chapter, even one with no event. Chapter numbers
+ * are not chronological, so an unknown chapter borrows the date of the
+ * nearest known chapter in the same book (preferring the earlier one on a
+ * distance tie) rather than interpolating.
  */
 export function pointForBookChapter(
   points: TimePoint[],
   book: number,
   chapter: number,
 ): TimePoint {
-  const target = { year: 0, book, chapter };
-  const exact = points.find((p) => compareTimePoints(p, target) === 0);
+  const inBook = points.filter((p) => p.book === book);
+  const exact = inBook.find((p) => p.chapter === chapter);
   if (exact) return exact;
 
-  const before = points.filter((p) => compareTimePoints(p, target) < 0).at(-1);
-  const after = points.find((p) => compareTimePoints(p, target) > 0);
-
-  let year: number;
-  if (before && after && after.chapter !== before.chapter && after.book === before.book) {
-    const t = (chapter - before.chapter) / (after.chapter - before.chapter);
-    year = Math.round(before.year + t * (after.year - before.year));
-  } else {
-    year = before?.year ?? after?.year ?? 0;
+  let nearest: TimePoint | undefined;
+  for (const p of inBook) {
+    if (!nearest) {
+      nearest = p;
+      continue;
+    }
+    const d = Math.abs(p.chapter - chapter);
+    const nd = Math.abs(nearest.chapter - chapter);
+    if (d < nd || (d === nd && p.chapter < nearest.chapter)) nearest = p;
   }
-  return { year, book, chapter };
+  const source = nearest ?? points[0];
+  return { year: source?.year ?? 0, month: source?.month, book, chapter };
 }
 
 /** Transitive descendants (clone tree) of a Bob. */

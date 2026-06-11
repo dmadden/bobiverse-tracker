@@ -24,15 +24,22 @@ const makeEvent = (id: string, book: number, chapter: number, year: number): Tim
 });
 
 describe('compareTimePoints', () => {
-  it('orders by book before chapter or year', () => {
-    expect(compareTimePoints(tp(1, 60, 2180), tp(2, 1, 2160))).toBeLessThan(0);
+  it('orders by in-universe date, not chapter (POV threads interleave)', () => {
+    expect(compareTimePoints(tp(1, 22, 2150), tp(1, 21, 2157))).toBeLessThan(0);
   });
 
-  it('orders by chapter within the same book', () => {
-    expect(compareTimePoints(tp(1, 17, 2145), tp(1, 14, 2144))).toBeGreaterThan(0);
+  it('orders by month within a year', () => {
+    const apr: TimePoint = { year: 2165, month: 'Apr', book: 1, chapter: 27 };
+    const oct: TimePoint = { year: 2165, month: 'Oct', book: 1, chapter: 39 };
+    expect(compareTimePoints(apr, oct)).toBeLessThan(0);
   });
 
-  it('treats identical book/chapter as equal', () => {
+  it('breaks date ties by book then chapter', () => {
+    expect(compareTimePoints(tp(1, 17, 2145), tp(1, 18, 2145))).toBeLessThan(0);
+    expect(compareTimePoints(tp(2, 1, 2145), tp(1, 18, 2145))).toBeGreaterThan(0);
+  });
+
+  it('treats identical points as equal', () => {
     expect(compareTimePoints(tp(1, 17, 2145), tp(1, 17, 2145))).toBe(0);
   });
 });
@@ -114,18 +121,18 @@ describe('pointForBookChapter', () => {
     expect(pointForBookChapter(points, 1, 14)).toEqual(tp(1, 14, 2144));
   });
 
-  it('interpolates the year between surrounding points', () => {
+  it('borrows the date of the nearest known chapter, preferring the earlier one on ties', () => {
     const p = pointForBookChapter(points, 1, 21);
     expect(p.book).toBe(1);
     expect(p.chapter).toBe(21);
-    expect(p.year).toBe(2151);
+    expect(p.year).toBe(2144);
   });
 
-  it('uses the previous point year past the last point', () => {
+  it('uses the nearest chapter past the end', () => {
     expect(pointForBookChapter(points, 1, 50).year).toBe(2157);
   });
 
-  it('uses the next point year before the first point', () => {
+  it('uses the nearest chapter before the start', () => {
     expect(pointForBookChapter(points, 1, 3).year).toBe(2133);
   });
 });

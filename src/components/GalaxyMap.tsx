@@ -71,7 +71,9 @@ export function GalaxyMap({
   );
 
   const { markers, flightPaths } = useMemo(() => {
-    const visible = resolved.filter((r) => r.exists && r.status !== 'unknown');
+    const visible = resolved.filter(
+      (r) => r.exists && (r.status === 'stationed' || r.status === 'in-flight'),
+    );
 
     const isDimmed = (bobId: string) =>
       lineageIds !== null && filters.lineageOnly && !lineageIds.has(bobId);

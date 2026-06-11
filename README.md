@@ -7,8 +7,8 @@ unknown/off-map. Clicking a Bob or system opens a detail panel with lineage and 
 
 Timeline data is seeded from the
 [Bobiverse fandom wiki timeline](https://bobiverse.fandom.com/wiki/Timeline) as local structured
-data files — nothing is scraped at runtime. The current seed covers Book 1 (*We Are Legion (We Are
-Bob)*); years and chapter numbers are approximate where the books are vague.
+data files — nothing is scraped at runtime. The current seed covers all 61 chapters of Book 1
+(*We Are Legion (We Are Bob)*).
 
 ## Running
 
@@ -35,9 +35,12 @@ books only means adding data.
 | `src/utils/timeline.ts` | Timeline ordering, events-up-to-point, clone-tree lineage |
 | `src/utils/interpolation.ts` | Active-location resolution and in-flight interpolation |
 
-A `TimePoint` is `{ year, month?, book, chapter }`. Story order is `(book, chapter)`; year and
-month are display data and drive in-flight interpolation. The slider moves across the ordered,
-deduplicated set of points found in `timelineEvents`.
+A `TimePoint` is `{ year, month?, book, chapter }`. **Ordering is by in-universe date
+(year, month)** — the books interleave POV threads, so chapter numbers are NOT chronological
+(Book 1 Ch 22 happens in 2150, Ch 21 in 2157) — with `(book, chapter)` as tiebreaker. The slider
+moves across the ordered, deduplicated set of points found in `timelineEvents`. Jumping to a
+book/chapter resolves the map at that chapter's in-universe date; a chapter with no event borrows
+the date of the nearest known chapter in the same book.
 
 A Bob's location at the selected point is the `LocationInterval` with the latest `from` at or
 before the point, among intervals still covering it (`to: null` means open-ended). A Bob with no
@@ -47,14 +50,19 @@ are placed along the origin→destination line at a fraction based on calendar t
 
 ## Adding more timeline data
 
-1. **Events** — append to `src/data/timelineEvents.ts`. Each event needs a unique `id`, a
-   `year`/`book`/`chapter` (this creates a slider point if one doesn't exist yet), the `bobIds`
-   involved, a `type`, an optional `locationId`, and a description. Keep `(book, chapter)`
-   consistent with story order — that is the canonical ordering.
+1. **Events** — `src/data/timelineEvents.ts` is generated from the wiki by
+   `scripts/generate-book1-events.py` (see its docstring); extend that script for later books
+   (per-chapter bob lists and event types are curated in the script), or append entries by hand.
+   Each event needs a unique `id`, a `year`/`month`/`book`/`chapter`, the `bobIds` involved, a
+   `type`, an optional `locationId`, and a description.
 2. **Location intervals** — append to `src/data/locationIntervals.ts`. For a stationed stretch set
    `status: 'stationed'` and `locationId`; for travel set `status: 'in-flight'` with `originId`
-   and `destinationId`. Use `to: null` for "still there as of the latest data". Adjacent intervals
-   should share their boundary point; the later interval wins at the boundary.
+   and `destinationId`; for a death set `status: 'destroyed'` with `locationId`. Use `to: null`
+   for "still true at the end of seeded data". Adjacent intervals should share their boundary
+   point; the later interval wins at the boundary.
+
+The tests in `src/data/data.test.ts` validate cross-references (every bob/system id used must
+exist, every Book 1 chapter must have an event), so `npm test` catches most data mistakes.
 
 ## Adding Bobs and star systems
 
@@ -68,7 +76,10 @@ are placed along the origin→destination line at a fraction based on calendar t
 ## Current limitations
 
 - Only Book 1 is seeded; later books (and their Bobs, systems, and battles) are not in the data.
-- Years, months, and chapter numbers are approximate where the books don't state them.
+  The wiki timeline table covers all five books, so the same pipeline extends to them.
+- Destinations never reached in Book 1 (Kappa Ceti, Gamma Leporis, Zeta Tucanae, 82 Eridani) have
+  open-ended in-flight intervals — those Bobs render at their origin until arrival data is added.
+- Khan's whereabouts after escaping 82 Eridani are unknown, so he drops to the Unknown list.
 - Star coordinates are fictional approximations, not real astrometry.
 - No spoiler-range setting yet — all seeded data is always visible. The wiki flags spoilers
   through Book 5, so a "max book" filter is a natural next step.

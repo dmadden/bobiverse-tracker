@@ -22,7 +22,11 @@ export type Month =
   | 'Jan' | 'Feb' | 'Mar' | 'Apr' | 'May' | 'Jun'
   | 'Jul' | 'Aug' | 'Sep' | 'Oct' | 'Nov' | 'Dec';
 
-/** A point in the story timeline. Ordered by (book, chapter); year/month are display + interpolation aids. */
+/**
+ * A point in the story timeline. Ordered by in-universe date (year, month) —
+ * book chapters are NOT chronological (POV threads interleave) — with
+ * (book, chapter) as tiebreaker and display label.
+ */
 export interface TimePoint {
   year: number;
   month?: Month;
@@ -51,7 +55,7 @@ export interface TimelineEvent {
   description: string;
 }
 
-export type IntervalStatus = 'stationed' | 'in-flight' | 'unknown';
+export type IntervalStatus = 'stationed' | 'in-flight' | 'destroyed' | 'unknown';
 
 /**
  * Where a Bob is between two timeline points.
