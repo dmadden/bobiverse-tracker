@@ -1,0 +1,96 @@
+export type StarSystemType = 'home' | 'star' | 'unknown';
+
+export interface StarSystem {
+  id: string;
+  name: string;
+  /** Fictional map coordinates, roughly light-years with Sol at the origin. */
+  x: number;
+  y: number;
+  type: StarSystemType;
+}
+
+export interface Bob {
+  id: string;
+  name: string;
+  /** id of the Bob that cloned this one; null for original Bob. */
+  parentId: string | null;
+  generation: number;
+  firstAppears: TimePoint;
+}
+
+export type Month =
+  | 'Jan' | 'Feb' | 'Mar' | 'Apr' | 'May' | 'Jun'
+  | 'Jul' | 'Aug' | 'Sep' | 'Oct' | 'Nov' | 'Dec';
+
+/** A point in the story timeline. Ordered by (book, chapter); year/month are display + interpolation aids. */
+export interface TimePoint {
+  year: number;
+  month?: Month;
+  book: number;
+  chapter: number;
+}
+
+export type EventType =
+  | 'clone'
+  | 'arrival'
+  | 'departure'
+  | 'in-flight'
+  | 'battle'
+  | 'discovery'
+  | 'stationed';
+
+export interface TimelineEvent {
+  id: string;
+  year: number;
+  month?: Month;
+  book: number;
+  chapter: number;
+  bobIds: string[];
+  type: EventType;
+  locationId: string | null;
+  description: string;
+}
+
+export type IntervalStatus = 'stationed' | 'in-flight' | 'unknown';
+
+/**
+ * Where a Bob is between two timeline points.
+ * `to: null` means the interval is open-ended (still true at the end of seeded data).
+ */
+export interface LocationInterval {
+  bobId: string;
+  from: TimePoint;
+  to: TimePoint | null;
+  status: IntervalStatus;
+  /** Set when stationed. */
+  locationId: string | null;
+  /** Set when in-flight. */
+  originId: string | null;
+  destinationId: string | null;
+}
+
+/** Result of resolving a Bob's whereabouts at a selected timeline point. */
+export interface ResolvedBobLocation {
+  bobId: string;
+  status: IntervalStatus;
+  /** System the Bob is at (stationed) — null when in-flight or unknown. */
+  locationId: string | null;
+  originId: string | null;
+  destinationId: string | null;
+  /** 0..1 progress along origin→destination when in-flight. */
+  progress: number | null;
+  /** True if the Bob exists (firstAppears ≤ selected point). */
+  exists: boolean;
+}
+
+export interface MapFilters {
+  showTravelPaths: boolean;
+  lineageOnly: boolean;
+  showLabels: boolean;
+  showEvents: boolean;
+}
+
+export type Selection =
+  | { kind: 'bob'; id: string }
+  | { kind: 'system'; id: string }
+  | null;
