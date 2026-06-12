@@ -407,6 +407,75 @@ export const bobs: Bob[] = [
     generation: 3,
     firstAppears: { year: 2217, month: 'Feb', book: 2, chapter: 73 },
   },
+
+  // --- Book 3 (All These Worlds) ---
+  {
+    id: 'icarus',
+    name: 'Icarus',
+    parentId: 'bill',
+    generation: 2,
+    firstAppears: { year: 2223, month: 'Jan', book: 3, chapter: 6 },
+  },
+  {
+    id: 'daedalus',
+    name: 'Daedalus',
+    parentId: 'bill',
+    generation: 2,
+    firstAppears: { year: 2223, month: 'Jan', book: 3, chapter: 6 },
+  },
+  // Mack, Isaac, Jack, and Owen arrive escorting colony ships; the wiki
+  // does not name their parent Bobs.
+  {
+    id: 'mack',
+    name: 'Mack',
+    parentId: null,
+    generation: 2,
+    firstAppears: { year: 2220, month: 'Oct', book: 3, chapter: 18 },
+  },
+  {
+    id: 'isaac',
+    name: 'Isaac',
+    parentId: null,
+    generation: 2,
+    firstAppears: { year: 2220, month: 'Oct', book: 3, chapter: 18 },
+  },
+  {
+    id: 'jack',
+    name: 'Jack',
+    parentId: null,
+    generation: 2,
+    firstAppears: { year: 2220, month: 'Oct', book: 3, chapter: 18 },
+  },
+  {
+    id: 'owen',
+    name: 'Owen',
+    parentId: null,
+    generation: 2,
+    firstAppears: { year: 2220, month: 'Oct', book: 3, chapter: 18 },
+  },
+  // Herschel and Neil are 8th-generation Bobs; lineage not given.
+  {
+    id: 'herschel',
+    name: 'Herschel',
+    parentId: null,
+    generation: 8,
+    firstAppears: { year: 2227, month: 'Mar', book: 3, chapter: 22 },
+  },
+  {
+    id: 'neil',
+    name: 'Neil',
+    parentId: null,
+    generation: 8,
+    firstAppears: { year: 2227, month: 'Mar', book: 3, chapter: 22 },
+  },
+  // Bridget Sheehy is a human replicated on death — not a Bob clone.
+  {
+    id: 'bridget',
+    name: 'Bridget',
+    parentId: null,
+    generation: 0,
+    firstAppears: { year: 2220, month: 'Oct', book: 3, chapter: 41 },
+  },
 ];
 
 export const bobById = new Map(bobs.map((b) => [b.id, b]));

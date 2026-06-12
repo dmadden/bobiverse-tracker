@@ -7,8 +7,13 @@ unknown/off-map. Clicking a Bob or system opens a detail panel with lineage and 
 
 Timeline data is seeded from the
 [Bobiverse fandom wiki timeline](https://bobiverse.fandom.com/wiki/Timeline) as local structured
-data files — nothing is scraped at runtime. The current seed covers all 61 chapters of Book 1
-(*We Are Legion (We Are Bob)*) and all 77 chapters of Book 2 (*For We Are Many*).
+data files — nothing is scraped at runtime. The current seed covers Books 1–3 in full
+(*We Are Legion (We Are Bob)*, *For We Are Many*, *All These Worlds* — 214 chapters).
+
+**Spoiler cap**: the "Spoilers ≤ Book" selector in the header hides all timeline points, events,
+and replicants from books beyond the selected one. It defaults to Book 2 and persists in
+`localStorage`. Note that the data files themselves (and parts of this README) contain spoilers
+through the highest seeded book.
 
 ## Running
 
@@ -76,14 +81,18 @@ adding a book), so `npm test` catches most data mistakes.
 
 ## Current limitations
 
-- Books 1–2 are seeded; Books 3–5 are not yet in the data. The wiki timeline table covers all
+**Spoiler warning: the list below references events through Book 3.**
+
+- Books 1–3 are seeded; Books 4–5 are not yet in the data. The wiki timeline table covers all
   five books, so the same pipeline extends to them.
 - Several journeys have no logged endpoint (Bender and Victor to Gamma Leporis, Marvin to
-  Pi³ Orionis, Hal back to Gliese 54, Edwin and Monty to Sol, Phineas and Ferb to HIP 84051) —
-  those Bobs render near their origin on the route until arrival data is added.
+  Pi³ Orionis, Hal back to Gliese 54, Edwin and Monty to Sol) — those Bobs render near their
+  origin on the route until arrival data is added.
 - Bobs whose whereabouts the books leave open (Khan, Pete, Dopey, Sleepy, Hungry, Mulder after
-  leaving Poseidon) drop to the Unknown / Off-map list.
-- Marcus, Monty, and Dexter have unknown parentage (the wiki doesn't name who cloned them).
+  leaving Poseidon, Bob and Icarus/Daedalus after their Book 3 departures) drop to the
+  Unknown / Off-map list.
+- Several escort/colony Bobs (Marcus, Monty, Dexter, Mack, Isaac, Jack, Owen, Herschel, Neil)
+  have unknown parentage — the wiki doesn't name who cloned them.
 - Star coordinates are fictional approximations, not real astrometry.
 - No spoiler-range setting yet — all seeded data is always visible. The wiki flags spoilers
   through Book 5, so a "max book" filter is a natural next step.

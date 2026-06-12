@@ -19,11 +19,19 @@ import type { MapFilters, Selection, TimePoint } from './types';
 import './App.css';
 
 const PLAY_INTERVAL_MS = 1200;
+const MAX_BOOK_STORAGE_KEY = 'bobiverse-max-book';
 
-const timelinePoints = sortTimelinePoints(timelineEvents);
+const seededBooks = [...new Set(timelineEvents.map((e) => e.book))].sort((a, b) => a - b);
+const DEFAULT_MAX_BOOK = 2;
+
+function loadMaxBook(): number {
+  if (typeof localStorage === 'undefined') return DEFAULT_MAX_BOOK;
+  const stored = Number(localStorage.getItem(MAX_BOOK_STORAGE_KEY));
+  return seededBooks.includes(stored) ? stored : DEFAULT_MAX_BOOK;
+}
 
 export default function App() {
-  const [point, setPoint] = useState<TimePoint>(timelinePoints[0]);
+  const [maxBook, setMaxBook] = useState(loadMaxBook);
   const [playing, setPlaying] = useState(false);
   const [selection, setSelection] = useState<Selection>(null);
   const [filters, setFilters] = useState<MapFilters>({
@@ -32,6 +40,24 @@ export default function App() {
     showLabels: true,
     showEvents: true,
   });
+
+  const visibleEvents = useMemo(
+    () => timelineEvents.filter((e) => e.book <= maxBook),
+    [maxBook],
+  );
+  const timelinePoints = useMemo(() => sortTimelinePoints(visibleEvents), [visibleEvents]);
+
+  const [point, setPoint] = useState<TimePoint>(timelinePoints[0]);
+
+  const handleMaxBookChange = (book: number) => {
+    setMaxBook(book);
+    if (typeof localStorage !== 'undefined') {
+      localStorage.setItem(MAX_BOOK_STORAGE_KEY, String(book));
+    }
+    const allowed = sortTimelinePoints(timelineEvents.filter((e) => e.book <= book));
+    const last = allowed[allowed.length - 1];
+    if (compareTimePoints(point, last) > 0) setPoint(last);
+  };
 
   const pointIndex = latestPointIndexAtOrBefore(timelinePoints, point);
 
@@ -48,18 +74,18 @@ export default function App() {
       });
     }, PLAY_INTERVAL_MS);
     return () => clearInterval(id);
-  }, [playing]);
+  }, [playing, timelinePoints]);
 
   const resolved = useMemo(
     () => resolveBobLocations(bobs, locationIntervals, point),
     [point],
   );
 
-  const pastEvents = useMemo(() => eventsUpTo(timelineEvents, point), [point]);
+  const pastEvents = useMemo(() => eventsUpTo(visibleEvents, point), [visibleEvents, point]);
 
   const eventsAtPoint = useMemo(
-    () => timelineEvents.filter((e) => compareTimePoints(e, point) === 0),
-    [point],
+    () => visibleEvents.filter((e) => compareTimePoints(e, point) === 0),
+    [visibleEvents, point],
   );
 
   const lineageIds = useMemo(() => {
@@ -80,6 +106,9 @@ export default function App() {
         filters={filters}
         onFiltersChange={setFilters}
         eventsAtPoint={eventsAtPoint}
+        seededBooks={seededBooks}
+        maxBook={maxBook}
+        onMaxBookChange={handleMaxBookChange}
       />
       <main className="main">
         <GalaxyMap

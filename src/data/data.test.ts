@@ -9,7 +9,7 @@ const systemIds = new Set(starSystems.map((s) => s.id));
 
 describe('data integrity', () => {
   it('covers every chapter of every seeded book with an event', () => {
-    const chapterCounts: Record<number, number> = { 1: 61, 2: 77 };
+    const chapterCounts: Record<number, number> = { 1: 61, 2: 77, 3: 76 };
     for (const [book, count] of Object.entries(chapterCounts)) {
       const chapters = new Set(
         timelineEvents.filter((e) => e.book === Number(book)).map((e) => e.chapter),

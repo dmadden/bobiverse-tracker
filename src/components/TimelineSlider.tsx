@@ -12,6 +12,9 @@ interface TimelineSliderProps {
   filters: MapFilters;
   onFiltersChange: (filters: MapFilters) => void;
   eventsAtPoint: TimelineEvent[];
+  seededBooks: number[];
+  maxBook: number;
+  onMaxBookChange: (book: number) => void;
 }
 
 export function TimelineSlider({
@@ -25,6 +28,9 @@ export function TimelineSlider({
   filters,
   onFiltersChange,
   eventsAtPoint,
+  seededBooks,
+  maxBook,
+  onMaxBookChange,
 }: TimelineSliderProps) {
   const books = useMemo(() => [...new Set(points.map((p) => p.book))].sort((a, b) => a - b), [points]);
 
@@ -141,6 +147,19 @@ export function TimelineSlider({
               onChange={() => toggle('showEvents')}
             />
             Events
+          </label>
+          <label
+            className="spoiler-cap"
+            title="Hide all timeline content from books beyond this one"
+          >
+            Spoilers ≤ Book
+            <select value={maxBook} onChange={(e) => onMaxBookChange(Number(e.target.value))}>
+              {seededBooks.map((b) => (
+                <option key={b} value={b}>
+                  {b}
+                </option>
+              ))}
+            </select>
           </label>
         </div>
       </div>
