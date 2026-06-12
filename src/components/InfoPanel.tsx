@@ -69,7 +69,7 @@ export function InfoPanel({
             )}
           </dd>
           <dt>Generation</dt>
-          <dd>{bob.generation}</dd>
+          <dd>{bob.generation ?? 'Unknown'}</dd>
           <dt>Status</dt>
           <dd>{statusText(r)}</dd>
         </dl>
@@ -81,7 +81,8 @@ export function InfoPanel({
             {bobEvents.map((e) => (
               <li key={e.id}>
                 <span className="event-when">
-                  {e.year} · B{e.book} Ch{e.chapter}
+                  {e.year} · B{e.book}
+                  {e.part ? `.${e.part}` : ''} Ch{e.chapter}
                 </span>
                 <span className={`event-type event-type-${e.type}`}>{e.type}</span>
                 <p>{e.description}</p>

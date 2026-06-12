@@ -42,6 +42,12 @@ describe('compareTimePoints', () => {
   it('treats identical points as equal', () => {
     expect(compareTimePoints(tp(1, 17, 2145), tp(1, 17, 2145))).toBe(0);
   });
+
+  it('breaks date and book ties by part before chapter', () => {
+    const p1c30: TimePoint = { year: 2334, month: 'Jul', book: 4, part: 1, chapter: 30 };
+    const p2c1: TimePoint = { year: 2334, month: 'Jul', book: 4, part: 2, chapter: 1 };
+    expect(compareTimePoints(p1c30, p2c1)).toBeLessThan(0);
+  });
 });
 
 describe('sortTimelinePoints', () => {
@@ -134,6 +140,15 @@ describe('pointForBookChapter', () => {
 
   it('uses the nearest chapter before the start', () => {
     expect(pointForBookChapter(points, 1, 3).year).toBe(2133);
+  });
+
+  it('matches within the requested part only', () => {
+    const parted: TimePoint[] = [
+      { year: 2334, month: 'Jun', book: 4, part: 1, chapter: 17 },
+      { year: 2334, month: 'Sep', book: 4, part: 2, chapter: 22 },
+    ];
+    expect(pointForBookChapter(parted, 4, 22, 2).month).toBe('Sep');
+    expect(pointForBookChapter(parted, 4, 20, 1).month).toBe('Jun');
   });
 });
 

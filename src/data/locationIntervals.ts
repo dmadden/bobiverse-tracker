@@ -70,6 +70,43 @@ export const locationIntervals: LocationInterval[] = [
     originId: null,
     destinationId: null,
   },
+  // Book 4: back at Eden, then the long search that ends at Eta Leporis.
+  {
+    bobId: 'bob',
+    from: { year: 2296, month: 'Jan', book: 4, part: 1, chapter: 2 },
+    to: { year: 2296, month: 'Jan', book: 4, part: 1, chapter: 2 },
+    status: 'stationed',
+    locationId: 'delta-eridani',
+    originId: null,
+    destinationId: null,
+  },
+  {
+    bobId: 'bob',
+    from: { year: 2296, month: 'Jan', book: 4, part: 1, chapter: 2 },
+    to: { year: 2331, month: 'Sep', book: 4, part: 1, chapter: 3 },
+    status: 'in-flight',
+    locationId: null,
+    originId: 'delta-eridani',
+    destinationId: 'eta-leporis',
+  },
+  {
+    bobId: 'bob',
+    from: { year: 2331, month: 'Sep', book: 4, part: 1, chapter: 3 },
+    to: { year: 2336, month: 'Feb', book: 5, chapter: 4 },
+    status: 'stationed',
+    locationId: 'eta-leporis',
+    originId: null,
+    destinationId: null,
+  },
+  {
+    bobId: 'bob',
+    from: { year: 2336, month: 'Feb', book: 5, chapter: 4 },
+    to: null,
+    status: 'in-flight',
+    locationId: null,
+    originId: 'eta-leporis',
+    destinationId: '82-eridani',
+  },
 
   // --- Riker ---
   {
@@ -93,9 +130,30 @@ export const locationIntervals: LocationInterval[] = [
   {
     bobId: 'riker',
     from: { year: 2157, month: 'Jan', book: 1, chapter: 21 },
-    to: null,
+    to: { year: 2333, month: 'Jun', book: 4, part: 1, chapter: 7 },
     status: 'stationed',
     locationId: 'sol',
+    originId: null,
+    destinationId: null,
+  },
+  // Book 4: Riker (now Will) retires to Valhalla at 82 Eridani; Book 5: he
+  // explores aboard the Nostromo (whereabouts unknown) then turns up at
+  // Omicron² Eridani.
+  {
+    bobId: 'riker',
+    from: { year: 2333, month: 'Jun', book: 4, part: 1, chapter: 7 },
+    to: { year: 2339, month: 'Aug', book: 5, chapter: 20 },
+    status: 'stationed',
+    locationId: '82-eridani',
+    originId: null,
+    destinationId: null,
+  },
+  {
+    bobId: 'riker',
+    from: { year: 2345, month: 'Feb', book: 5, chapter: 66 },
+    to: null,
+    status: 'stationed',
+    locationId: 'omicron2-eridani',
     originId: null,
     destinationId: null,
   },
@@ -197,13 +255,22 @@ export const locationIntervals: LocationInterval[] = [
     destinationId: 'zeta-tucanae',
   },
 
-  // --- Garfield ---
+  // --- Garfield (moves to Alpha Centauri for his own Skunk Works in Book 5) ---
   {
     bobId: 'garfield',
     from: { year: 2145, month: 'Dec', book: 1, chapter: 20 },
-    to: null,
+    to: { year: 2336, month: 'Jan', book: 5, chapter: 2 },
     status: 'stationed',
     locationId: 'epsilon-eridani',
+    originId: null,
+    destinationId: null,
+  },
+  {
+    bobId: 'garfield',
+    from: { year: 2336, month: 'Jan', book: 5, chapter: 2 },
+    to: null,
+    status: 'stationed',
+    locationId: 'alpha-centauri',
     originId: null,
     destinationId: null,
   },
@@ -387,7 +454,7 @@ export const locationIntervals: LocationInterval[] = [
     destinationId: null,
   },
 
-  // --- Bender (departs for Gamma Leporis; no arrival in Book 1) ---
+  // --- Bender (departs for Gamma Leporis; his fate surfaces in Book 4) ---
   {
     bobId: 'bender',
     from: { year: 2165, month: 'Apr', book: 1, chapter: 30 },
@@ -400,11 +467,21 @@ export const locationIntervals: LocationInterval[] = [
   {
     bobId: 'bender',
     from: { year: 2165, month: 'Oct', book: 1, chapter: 39 },
-    to: null,
+    to: { year: 2332, month: 'Nov', book: 4, part: 1, chapter: 5 },
     status: 'in-flight',
     locationId: null,
     originId: 'delta-eridani',
     destinationId: 'gamma-leporis',
+  },
+  // Bender's matrix is recovered and reactivated at Eta Leporis in Book 4.
+  {
+    bobId: 'bender',
+    from: { year: 2334, month: 'Sep', book: 4, part: 2, chapter: 30 },
+    to: null,
+    status: 'stationed',
+    locationId: 'eta-leporis',
+    originId: null,
+    destinationId: null,
   },
 
   // --- Henry Roberts (already at Epsilon Indi when Linus arrives) ---
@@ -778,10 +855,11 @@ export const locationIntervals: LocationInterval[] = [
     originId: 'gliese-54',
     destinationId: 'gamma-pavonis',
   },
+  // Claude flees Gamma Pavonis during the Battle of Newholme (Book 4).
   {
     bobId: 'claude',
     from: { year: 2205, month: 'May', book: 2, chapter: 60 },
-    to: null,
+    to: { year: 2334, month: 'Jul', book: 4, part: 2, chapter: 7 },
     status: 'stationed',
     locationId: 'gamma-pavonis',
     originId: null,
@@ -857,15 +935,26 @@ export const locationIntervals: LocationInterval[] = [
 
   // ===================== Book 3 (All These Worlds) =====================
 
-  ...['phineas', 'ferb'].map((bobId) => ({
-    bobId,
-    from: { year: 2247, month: 'May' as const, book: 3, chapter: 45 },
-    to: null,
-    status: 'stationed' as const,
+  // Phineas leaves for the Large Magellanic Cloud (Book 4); Ferb later
+  // reports from above the galactic plane (Book 5).
+  {
+    bobId: 'phineas',
+    from: { year: 2247, month: 'May', book: 3, chapter: 45 },
+    to: { year: 2331, month: 'Nov', book: 4, part: 1, chapter: 1 },
+    status: 'stationed',
     locationId: 'hip-84051',
     originId: null,
     destinationId: null,
-  })),
+  },
+  {
+    bobId: 'ferb',
+    from: { year: 2247, month: 'May', book: 3, chapter: 45 },
+    to: { year: 2342, month: 'Mar', book: 5, chapter: 32 },
+    status: 'stationed',
+    locationId: 'hip-84051',
+    originId: null,
+    destinationId: null,
+  },
 
   // --- Icarus & Daedalus (Bill's long-shot mission; they head for the
   // galactic core afterwards, so they drop to Unknown) ---
@@ -930,7 +1019,7 @@ export const locationIntervals: LocationInterval[] = [
   {
     bobId: 'herschel',
     from: { year: 2259, month: 'Jan', book: 3, chapter: 75 },
-    to: null,
+    to: { year: 2330, month: 'Jan', book: 5, chapter: 7 },
     status: 'in-flight',
     locationId: null,
     originId: 'sol',
@@ -966,12 +1055,52 @@ export const locationIntervals: LocationInterval[] = [
   {
     bobId: 'neil',
     from: { year: 2259, month: 'Jan', book: 3, chapter: 75 },
-    to: null,
+    to: { year: 2330, month: 'Jan', book: 5, chapter: 7 },
     status: 'in-flight',
     locationId: null,
     originId: 'sol',
     destinationId: '82-eridani',
   },
+  // The Bellerophon's long haul: 82 Eridani → New Pav → Omicron² Eridani
+  // (Books 4–5; the wiki's sightings are sparse, so legs are approximate).
+  ...['herschel', 'neil'].flatMap((bobId) => [
+    {
+      bobId,
+      from: { year: 2330, month: 'Jan' as const, book: 5, chapter: 7 },
+      to: { year: 2332, month: 'Oct' as const, book: 4, part: 1, chapter: 4 },
+      status: 'in-flight' as const,
+      locationId: null,
+      originId: '82-eridani',
+      destinationId: 'hip-84051',
+    },
+    {
+      bobId,
+      from: { year: 2332, month: 'Oct' as const, book: 4, part: 1, chapter: 4 },
+      to: { year: 2333, month: 'Sep' as const, book: 4, part: 1, chapter: 10 },
+      status: 'stationed' as const,
+      locationId: 'hip-84051',
+      originId: null,
+      destinationId: null,
+    },
+    {
+      bobId,
+      from: { year: 2333, month: 'Sep' as const, book: 4, part: 1, chapter: 10 },
+      to: { year: 2345, month: 'Feb' as const, book: 5, chapter: 66 },
+      status: 'in-flight' as const,
+      locationId: null,
+      originId: 'hip-84051',
+      destinationId: 'omicron2-eridani',
+    },
+    {
+      bobId,
+      from: { year: 2345, month: 'Feb' as const, book: 5, chapter: 66 },
+      to: null,
+      status: 'stationed' as const,
+      locationId: 'omicron2-eridani',
+      originId: null,
+      destinationId: null,
+    },
+  ]),
 
   // --- Bridget (replicated at HIP 14101, later moves with Howard) ---
   {
@@ -1000,6 +1129,82 @@ export const locationIntervals: LocationInterval[] = [
     to: null,
     status: 'stationed',
     locationId: 'sol',
+    originId: null,
+    destinationId: null,
+  },
+
+  // ============== Books 4–5 (Heaven's River, Not Till We Are Lost) ==============
+
+  // --- Hugh (physically transfers to Eta Leporis during the expedition;
+  // back with the Skippies afterwards, location unlogged) ---
+  {
+    bobId: 'hugh',
+    from: { year: 2334, month: 'Jul', book: 4, part: 2, chapter: 5 },
+    to: { year: 2334, month: 'Sep', book: 4, part: 2, chapter: 29 },
+    status: 'stationed',
+    locationId: 'eta-leporis',
+    originId: null,
+    destinationId: null,
+  },
+
+  // --- Virt-dwelling Bobs with no logged physical location ---
+  ...([
+    ['jeremy', { year: 2331, month: 'Sep', book: 4, part: 1, chapter: 3 }],
+    ['conan', { year: 2333, month: 'Jun', book: 4, part: 1, chapter: 7 }],
+    ['gandalf', { year: 2333, month: 'Aug', book: 4, part: 1, chapter: 9 }],
+    ['locutus', { year: 2333, month: 'Aug', book: 4, part: 1, chapter: 9 }],
+    ['kevin', { year: 2334, month: 'Aug', book: 4, part: 2, chapter: 17 }],
+    ['lenny', { year: 2334, month: 'Sep', book: 4, part: 2, chapter: 24 }],
+    ['george', { year: 2342, month: 'Mar', book: 5, chapter: 32 }],
+    ['mud', { year: 2345, month: 'Jan', book: 5, chapter: 67 }],
+  ] as const).map(([bobId, from]) => ({
+    bobId,
+    from,
+    to: null,
+    status: 'unknown' as const,
+    locationId: null,
+    originId: null,
+    destinationId: null,
+  })),
+
+  // --- Theresa (Quinlan replicant; matrix hosted at Heaven's River) ---
+  {
+    bobId: 'theresa',
+    from: { year: 2340, month: 'Mar', book: 5, chapter: 16 },
+    to: null,
+    status: 'stationed',
+    locationId: 'eta-leporis',
+    originId: null,
+    destinationId: null,
+  },
+
+  // --- Gunther (Centaur replicant; found adrift, returns home) ---
+  {
+    bobId: 'gunther',
+    from: { year: 2321, month: 'Oct', book: 5, chapter: 43 },
+    to: { year: 2329, month: 'Jan', book: 5, chapter: 48 },
+    status: 'unknown',
+    locationId: null,
+    originId: null,
+    destinationId: null,
+  },
+  {
+    bobId: 'gunther',
+    from: { year: 2329, month: 'Jan', book: 5, chapter: 48 },
+    to: null,
+    status: 'stationed',
+    locationId: 'centaurvania',
+    originId: null,
+    destinationId: null,
+  },
+
+  // --- Xavier (at Newholme, Gamma Pavonis) ---
+  {
+    bobId: 'xavier',
+    from: { year: 2342, month: 'Aug', book: 5, chapter: 26 },
+    to: null,
+    status: 'stationed',
+    locationId: 'gamma-pavonis',
     originId: null,
     destinationId: null,
   },

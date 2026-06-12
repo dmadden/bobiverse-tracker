@@ -45,6 +45,14 @@ export default function App() {
     () => timelineEvents.filter((e) => e.book <= maxBook),
     [maxBook],
   );
+  const visibleBobs = useMemo(
+    () => bobs.filter((b) => b.firstAppears.book <= maxBook),
+    [maxBook],
+  );
+  const visibleSystems = useMemo(
+    () => starSystems.filter((s) => (s.firstBook ?? 1) <= maxBook),
+    [maxBook],
+  );
   const timelinePoints = useMemo(() => sortTimelinePoints(visibleEvents), [visibleEvents]);
 
   const [point, setPoint] = useState<TimePoint>(timelinePoints[0]);
@@ -77,8 +85,8 @@ export default function App() {
   }, [playing, timelinePoints]);
 
   const resolved = useMemo(
-    () => resolveBobLocations(bobs, locationIntervals, point),
-    [point],
+    () => resolveBobLocations(visibleBobs, locationIntervals, point),
+    [visibleBobs, point],
   );
 
   const pastEvents = useMemo(() => eventsUpTo(visibleEvents, point), [visibleEvents, point]);
@@ -90,8 +98,8 @@ export default function App() {
 
   const lineageIds = useMemo(() => {
     if (selection?.kind !== 'bob') return null;
-    return new Set(lineageOf(selection.id, bobs));
-  }, [selection]);
+    return new Set(lineageOf(selection.id, visibleBobs));
+  }, [selection, visibleBobs]);
 
   return (
     <div className="app">
@@ -100,7 +108,9 @@ export default function App() {
         point={point}
         index={pointIndex}
         onIndexChange={(i) => setPoint(timelinePoints[i])}
-        onJump={(book, chapter) => setPoint(pointForBookChapter(timelinePoints, book, chapter))}
+        onJump={(book, chapter, part) =>
+          setPoint(pointForBookChapter(timelinePoints, book, chapter, part))
+        }
         playing={playing}
         onPlayToggle={() => setPlaying((p) => !p)}
         filters={filters}
@@ -112,8 +122,8 @@ export default function App() {
       />
       <main className="main">
         <GalaxyMap
-          systems={starSystems}
-          bobs={bobs}
+          systems={visibleSystems}
+          bobs={visibleBobs}
           resolved={resolved}
           eventsAtPoint={eventsAtPoint}
           filters={filters}
@@ -123,8 +133,8 @@ export default function App() {
         />
         <InfoPanel
           selection={selection}
-          bobs={bobs}
-          systems={starSystems}
+          bobs={visibleBobs}
+          systems={visibleSystems}
           resolved={resolved}
           eventsUpToPoint={pastEvents}
           onSelect={setSelection}

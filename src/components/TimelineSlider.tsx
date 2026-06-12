@@ -6,7 +6,7 @@ interface TimelineSliderProps {
   point: TimePoint;
   index: number;
   onIndexChange: (index: number) => void;
-  onJump: (book: number, chapter: number) => void;
+  onJump: (book: number, chapter: number, part?: number) => void;
   playing: boolean;
   onPlayToggle: () => void;
   filters: MapFilters;
@@ -32,12 +32,24 @@ export function TimelineSlider({
   maxBook,
   onMaxBookChange,
 }: TimelineSliderProps) {
-  const books = useMemo(() => [...new Set(points.map((p) => p.book))].sort((a, b) => a - b), [points]);
+  const bookOptions = useMemo(() => {
+    const byKey = new Map<string, { book: number; part?: number }>();
+    for (const p of points) {
+      byKey.set(`${p.book}:${p.part ?? ''}`, { book: p.book, part: p.part });
+    }
+    return [...byKey.values()].sort(
+      (a, b) => a.book - b.book || (a.part ?? 0) - (b.part ?? 0),
+    );
+  }, [points]);
 
   const maxChapter = useMemo(() => {
-    const chapters = points.filter((p) => p.book === point.book).map((p) => p.chapter);
+    const chapters = points
+      .filter((p) => p.book === point.book && (p.part ?? 0) === (point.part ?? 0))
+      .map((p) => p.chapter);
     return Math.max(...chapters, point.chapter);
-  }, [points, point.book, point.chapter]);
+  }, [points, point.book, point.part, point.chapter]);
+
+  const bookLabel = (book: number, part?: number) => (part ? `${book} · Pt ${part}` : `${book}`);
 
   const toggle = (key: keyof MapFilters) =>
     onFiltersChange({ ...filters, [key]: !filters[key] });
@@ -76,12 +88,15 @@ export function TimelineSlider({
           <label className="timeline-jump-field">
             <span>Book</span>
             <select
-              value={point.book}
-              onChange={(e) => onJump(Number(e.target.value), 1)}
+              value={`${point.book}:${point.part ?? ''}`}
+              onChange={(e) => {
+                const [b, p] = e.target.value.split(':');
+                onJump(Number(b), 1, p ? Number(p) : undefined);
+              }}
             >
-              {books.map((b) => (
-                <option key={b} value={b}>
-                  {b}
+              {bookOptions.map(({ book, part }) => (
+                <option key={`${book}:${part ?? ''}`} value={`${book}:${part ?? ''}`}>
+                  {bookLabel(book, part)}
                 </option>
               ))}
             </select>
@@ -95,7 +110,9 @@ export function TimelineSlider({
               value={point.chapter}
               onChange={(e) => {
                 const chapter = Number(e.target.value);
-                if (Number.isFinite(chapter) && chapter >= 1) onJump(point.book, chapter);
+                if (Number.isFinite(chapter) && chapter >= 1) {
+                  onJump(point.book, chapter, point.part);
+                }
               }}
             />
           </label>
@@ -106,7 +123,7 @@ export function TimelineSlider({
             {point.month ? ` ${point.month}` : ''}
           </span>
           <span className="timeline-chapter">
-            Book {point.book} · Ch {point.chapter}
+            Book {bookLabel(point.book, point.part)} · Ch {point.chapter}
           </span>
         </div>
       </div>

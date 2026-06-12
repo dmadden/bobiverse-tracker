@@ -40,6 +40,42 @@ LOCATION_IDS = {
     'BobNet': None,
     'Approaching Gliese 877': None,
     'Kuiper belt, Delta Pavonis': 'delta-pavonis',
+    # Book 4
+    'Eden, Delta Eridani': 'delta-eridani',
+    'Outskirts, Eta Leporis': 'eta-leporis',
+    "Heaven's River": 'eta-leporis',
+    'Quin': 'eta-leporis',
+    "Quin, Heaven's River": 'eta-leporis',
+    'New Pav, HIP 84051': 'hip-84051',
+    'Newholme Colony, Gamma Pavonis': 'gamma-pavonis',
+    'Poseidon, Eta Cassiopeiae': 'eta-cassiopeiae',
+    'Big Top, Epsilon Indi / Poseidon, Eta Cassiopeiae': 'epsilon-indi',
+    'Trantor City, Big Top': 'epsilon-indi',
+    'Virt': None,
+    'UFS Council Session, Virt': None,
+    'Virt, Vulcan Post-Life Arcology': None,
+    'Bellerophon': None,
+    # Book 5
+    'Trantor': 'epsilon-indi',
+    'Virt / Ragnarök, Epsilon Eridani': 'epsilon-eridani',
+    'Ragnarök, Epsilon Eridani': 'epsilon-eridani',
+    'Sol System': 'sol',
+    'Vulcan': 'omicron2-eridani',
+    'On Route to Omicron² Eridani': None,
+    'En route to 82 Eridani': None,
+    'Jabberwocky': 'jabberwocky',
+    'Centaurvania': 'centaurvania',
+    'Heading to Centaurvania': None,
+    'Alien System': None,
+    'Wormhole Network': None,
+    'Hub Zero and Roanoke': None,
+    'Roanoke': None,
+    'Sagittarius A*': None,
+    'Skippyland': None,
+    'Bobiverse': None,
+    'Planet BSC-142-C': None,
+    'Somewhere above the galactic plane': None,
+    'Somewhere to galactic north': None,
 }
 
 # Per-book, per-chapter curation: who is involved and what kind of event it
@@ -252,6 +288,151 @@ CHAPTER_BOBS = {
         75: ['herschel', 'neil'],
         76: ['bob'],
     },
+    '4-1': {
+        1: ['jacques', 'ferb'],
+        2: ['bob'],
+        3: ['bob', 'jeremy'],
+        4: ['herschel', 'neil'],
+        5: ['bob'],
+        6: ['bob', 'bill', 'riker', 'garfield'],
+        7: ['riker', 'conan'],
+        8: ['bob', 'riker', 'bill', 'garfield'],
+        9: ['bob', 'bill', 'riker', 'garfield', 'gandalf', 'hugh', 'locutus'],
+        10: ['herschel', 'neil'],
+        11: ['bob', 'gandalf'],
+        12: ['bob', 'bill', 'garfield', 'bridget', 'riker'],
+        13: ['howard', 'bridget', 'marcus'],
+        14: ['bob', 'bill', 'riker', 'garfield', 'bridget', 'gandalf', 'hugh', 'locutus'],
+        15: ['bob', 'bridget'],
+        16: ['riker', 'howard', 'bridget'],
+        17: ['bob', 'bill', 'garfield', 'bridget'],
+        18: ['riker', 'howard'],
+        19: ['bob', 'bill', 'garfield', 'bridget'],
+        20: ['marcus'],
+        21: ['bob', 'bill', 'garfield', 'bridget'],
+        22: ['bob', 'bill', 'garfield', 'bridget'],
+        23: ['bill', 'gandalf'],
+        24: ['bob', 'hugh', 'riker'],
+        25: ['bob', 'bill', 'garfield', 'bridget'],
+        26: ['bill', 'garfield'],
+        27: ['bob', 'bill', 'garfield', 'bridget'],
+        28: ['riker', 'howard'],
+        29: ['bob', 'hugh'],
+        30: ['bill', 'garfield', 'hugh'],
+        31: ['bob', 'bill', 'garfield', 'hugh', 'bridget'],
+        32: ['bob'],
+        33: ['bill'],
+        34: ['bob', 'bender'],
+    },
+    '4-2': {
+        1: ['bob', 'bender'],
+        2: ['riker'],
+        3: ['bob'],
+        4: ['bill', 'garfield', 'riker'],
+        5: ['bob', 'hugh'],
+        6: ['bill'],
+        7: ['claude'],
+        8: ['bob', 'hugh'],
+        9: ['riker', 'howard'],
+        10: ['bob'],
+        11: ['riker'],
+        12: ['bob', 'bender'],
+        13: ['herschel', 'neil', 'riker'],
+        14: ['bob', 'bill', 'bender'],
+        15: ['howard', 'bridget'],
+        16: ['bob', 'bender'],
+        17: ['bill', 'gandalf', 'kevin'],
+        18: ['bob'],
+        19: ['howard', 'bridget'],
+        20: ['bob', 'bender'],
+        21: ['bill', 'charles'],
+        22: ['bob', 'bender'],
+        23: ['bob', 'hugh'],
+        24: ['bill', 'lenny'],
+        25: ['bob', 'hugh'],
+        26: ['bill'],
+        27: ['bob', 'hugh'],
+        28: ['bill'],
+        29: ['bob', 'hugh', 'bender'],
+        30: ['bob', 'bender', 'hugh', 'bridget'],
+        31: ['bill'],
+        32: ['bob', 'bill', 'hugh'],
+        33: ['bob'],
+    },
+    5: {
+        1: ['icarus', 'daedalus'],
+        2: ['bill', 'hugh', 'garfield'],
+        3: ['icarus', 'daedalus'],
+        4: ['bob'],
+        5: ['icarus', 'daedalus'],
+        6: ['bill', 'hugh'],
+        7: ['herschel', 'neil'],
+        8: ['icarus', 'daedalus'],
+        9: ['bill', 'hugh'],
+        10: ['herschel', 'neil'],
+        11: ['bill', 'garfield'],
+        12: ['icarus', 'daedalus'],
+        13: ['bill', 'hugh'],
+        14: ['icarus', 'daedalus'],
+        15: ['bill', 'hugh'],
+        16: ['bob', 'theresa'],
+        17: ['bill', 'riker', 'garfield', 'bob', 'hugh'],
+        18: ['icarus', 'daedalus'],
+        19: ['bill'],
+        20: ['riker'],
+        21: ['bill', 'hugh'],
+        22: ['bob', 'theresa', 'riker'],
+        23: ['howard', 'bridget'],
+        24: ['icarus', 'daedalus'],
+        25: ['bob', 'theresa'],
+        26: ['howard', 'bridget', 'xavier'],
+        27: ['bill', 'hugh', 'garfield'],
+        28: ['icarus', 'daedalus'],
+        29: ['howard', 'bridget'],
+        30: ['bob', 'theresa'],
+        31: ['howard', 'bridget'],
+        32: ['ferb', 'george'],
+        33: ['howard'],
+        34: ['bill', 'garfield', 'hugh', 'riker'],
+        35: ['riker'],
+        36: ['howard', 'bridget', 'gandalf'],
+        37: ['icarus', 'daedalus'],
+        38: ['bill', 'ned-hector'],
+        39: ['bob', 'theresa'],
+        40: ['howard', 'bridget'],
+        41: ['bill', 'charles'],
+        42: ['howard', 'bridget'],
+        43: ['icarus', 'daedalus', 'gunther'],
+        44: ['howard', 'bridget'],
+        45: ['howard'],
+        46: ['bob'],
+        47: ['howard', 'bridget'],
+        48: ['icarus', 'daedalus', 'gunther'],
+        49: ['bob'],
+        50: ['howard', 'bridget'],
+        51: ['bill', 'charles'],
+        52: ['icarus', 'daedalus'],
+        53: ['howard', 'bridget'],
+        54: ['icarus', 'daedalus'],
+        55: ['howard', 'bridget'],
+        56: ['icarus', 'daedalus'],
+        57: ['howard', 'bridget'],
+        58: ['bill', 'garfield'],
+        59: ['howard', 'bridget'],
+        60: ['icarus', 'daedalus'],
+        61: ['bill', 'hugh', 'mud'],
+        62: ['howard', 'bridget'],
+        63: ['bill', 'hugh'],
+        64: ['ferb', 'george'],
+        65: ['icarus', 'daedalus'],
+        66: ['herschel', 'neil', 'riker'],
+        67: ['bill', 'hugh', 'mud'],
+        68: ['icarus', 'daedalus'],
+        69: ['herschel', 'neil', 'riker'],
+        70: ['bill', 'icarus', 'daedalus'],
+        71: ['bill'],
+        72: ['bob'],
+    },
 }
 
 CHAPTER_TYPES = {
@@ -285,6 +466,24 @@ CHAPTER_TYPES = {
         65: 'battle', 66: 'battle', 67: 'battle', 68: 'battle', 69: 'departure',
         70: 'battle', 71: 'battle', 72: 'departure', 75: 'departure', 76: 'departure',
     },
+    '4-1': {
+        2: 'departure', 3: 'arrival', 5: 'discovery', 6: 'discovery', 8: 'discovery',
+        12: 'discovery', 15: 'discovery', 17: 'arrival', 21: 'battle', 25: 'battle',
+        26: 'battle', 29: 'battle', 32: 'battle', 33: 'battle', 34: 'discovery',
+    },
+    '4-2': {
+        1: 'battle', 5: 'arrival', 7: 'battle', 12: 'discovery', 14: 'battle',
+        20: 'battle', 22: 'battle', 27: 'battle', 29: 'discovery', 30: 'discovery',
+    },
+    5: {
+        1: 'in-flight', 3: 'discovery', 5: 'discovery', 8: 'discovery', 12: 'discovery',
+        14: 'discovery', 16: 'clone', 18: 'discovery', 20: 'discovery', 24: 'discovery',
+        28: 'battle', 32: 'discovery', 35: 'in-flight', 37: 'discovery', 40: 'arrival',
+        43: 'discovery', 44: 'battle', 47: 'discovery', 48: 'arrival', 52: 'discovery',
+        54: 'discovery', 56: 'discovery', 57: 'battle', 58: 'discovery', 59: 'battle',
+        60: 'discovery', 61: 'battle', 63: 'battle', 64: 'discovery', 65: 'discovery',
+        68: 'discovery', 69: 'departure', 70: 'discovery', 72: 'in-flight',
+    },
 }
 
 EDITOR_NOTE = re.compile(r'\s*\([^)]*continuity[^)]*\)')
@@ -315,6 +514,9 @@ def norm_month(raw):
     return SEASONS.get(word)
 
 
+BOOK_ORDER = ['1', '2', '3', '4-1', '4-2', '5']
+
+
 def main():
     rows = parse_rows(sys.argv[1])
     print("import type { TimelineEvent } from '../types';")
@@ -323,21 +525,32 @@ def main():
     print('// https://bobiverse.fandom.com/wiki/Timeline — edit the script, not this file.')
     print('// Chapters are NOT chronological; the timeline orders by in-universe date.')
     print('export const timelineEvents: TimelineEvent[] = [')
-    for book in sorted(CHAPTER_BOBS):
-        book_rows = [r for r in rows if r[3].split('-')[0] == str(book)]
+    for book_key in BOOK_ORDER:
+        book = int(book_key.split('-')[0])
+        part = int(book_key.split('-')[1]) if '-' in book_key else None
+        curation_key = book_key if book_key in CHAPTER_BOBS else book
+        book_rows = [r for r in rows if r[3] == book_key]
         for year, month, location, _book, chapter, _bob, desc in book_rows:
             ch = int(chapter)
             m = norm_month(month)
-            loc = LOCATION_IDS[location]
+            if location in LOCATION_IDS:
+                loc = LOCATION_IDS[location]
+            elif location.endswith(", Heaven's River"):
+                loc = 'eta-leporis'
+            else:
+                raise KeyError(f'unmapped location: {location}')
             desc = EDITOR_NOTE.sub('', desc).replace("'", "\\'").strip()
-            bobs = CHAPTER_BOBS[book][ch]
-            etype = CHAPTER_TYPES[book].get(ch, 'stationed')
+            bobs = CHAPTER_BOBS[curation_key][ch]
+            etype = CHAPTER_TYPES[curation_key].get(ch, 'stationed')
+            part_id = f'p{part}' if part else ''
             print('  {')
-            print(f"    id: 'event-b{book}c{ch:02d}',")
+            print(f"    id: 'event-b{book}{part_id}c{ch:02d}',")
             print(f'    year: {year},')
             if m:
                 print(f"    month: '{m}',")
             print(f'    book: {book},')
+            if part:
+                print(f'    part: {part},')
             print(f'    chapter: {ch},')
             print(f"    bobIds: [{', '.join(repr(b).replace(chr(34), chr(39)) for b in bobs)}],")
             print(f"    type: '{etype}',")

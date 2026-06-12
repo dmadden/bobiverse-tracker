@@ -9,16 +9,25 @@ const systemIds = new Set(starSystems.map((s) => s.id));
 
 describe('data integrity', () => {
   it('covers every chapter of every seeded book with an event', () => {
-    const chapterCounts: Record<number, number> = { 1: 61, 2: 77, 3: 76 };
-    for (const [book, count] of Object.entries(chapterCounts)) {
+    const chapterCounts: { book: number; part?: number; count: number }[] = [
+      { book: 1, count: 61 },
+      { book: 2, count: 77 },
+      { book: 3, count: 76 },
+      { book: 4, part: 1, count: 34 },
+      { book: 4, part: 2, count: 33 },
+      { book: 5, count: 72 },
+    ];
+    for (const { book, part, count } of chapterCounts) {
       const chapters = new Set(
-        timelineEvents.filter((e) => e.book === Number(book)).map((e) => e.chapter),
+        timelineEvents
+          .filter((e) => e.book === book && (e.part ?? 0) === (part ?? 0))
+          .map((e) => e.chapter),
       );
       const missing = [];
       for (let ch = 1; ch <= count; ch++) {
         if (!chapters.has(ch)) missing.push(ch);
       }
-      expect(missing, `book ${book}`).toEqual([]);
+      expect(missing, `book ${book}${part ? `-${part}` : ''}`).toEqual([]);
     }
   });
 
@@ -67,6 +76,7 @@ describe('data integrity', () => {
       } else if (i.status === 'stationed' || i.status === 'destroyed') {
         expect(i.locationId, `${i.bobId} ${i.status} locationId`).not.toBeNull();
       }
+      // 'unknown' intervals carry no location fields by design.
     }
   });
 });

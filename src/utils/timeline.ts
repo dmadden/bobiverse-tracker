@@ -19,16 +19,23 @@ export function compareTimePoints(a: TimePoint, b: TimePoint): number {
   const dt = toNumericTime(a) - toNumericTime(b);
   if (dt !== 0) return dt;
   if (a.book !== b.book) return a.book - b.book;
+  if ((a.part ?? 0) !== (b.part ?? 0)) return (a.part ?? 0) - (b.part ?? 0);
   return a.chapter - b.chapter;
 }
 
-const pointKey = (p: TimePoint) => `${p.book}:${p.chapter}`;
+const pointKey = (p: TimePoint) => `${p.book}:${p.part ?? 0}:${p.chapter}`;
 
 /** Unique timeline points from events, in story order. These drive the slider. */
 export function sortTimelinePoints(events: TimelineEvent[]): TimePoint[] {
   const byKey = new Map<string, TimePoint>();
   for (const e of events) {
-    const point: TimePoint = { year: e.year, month: e.month, book: e.book, chapter: e.chapter };
+    const point: TimePoint = {
+      year: e.year,
+      month: e.month,
+      book: e.book,
+      part: e.part,
+      chapter: e.chapter,
+    };
     if (!byKey.has(pointKey(point))) byKey.set(pointKey(point), point);
   }
   return [...byKey.values()].sort(compareTimePoints);
@@ -63,8 +70,9 @@ export function pointForBookChapter(
   points: TimePoint[],
   book: number,
   chapter: number,
+  part?: number,
 ): TimePoint {
-  const inBook = points.filter((p) => p.book === book);
+  const inBook = points.filter((p) => p.book === book && (p.part ?? 0) === (part ?? 0));
   const exact = inBook.find((p) => p.chapter === chapter);
   if (exact) return exact;
 
@@ -79,7 +87,7 @@ export function pointForBookChapter(
     if (d < nd || (d === nd && p.chapter < nearest.chapter)) nearest = p;
   }
   const source = nearest ?? points[0];
-  return { year: source?.year ?? 0, month: source?.month, book, chapter };
+  return { year: source?.year ?? 0, month: source?.month, book, part, chapter };
 }
 
 /** Transitive descendants (clone tree) of a Bob. */

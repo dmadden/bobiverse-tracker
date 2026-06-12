@@ -7,13 +7,14 @@ unknown/off-map. Clicking a Bob or system opens a detail panel with lineage and 
 
 Timeline data is seeded from the
 [Bobiverse fandom wiki timeline](https://bobiverse.fandom.com/wiki/Timeline) as local structured
-data files — nothing is scraped at runtime. The current seed covers Books 1–3 in full
-(*We Are Legion (We Are Bob)*, *For We Are Many*, *All These Worlds* — 214 chapters).
+data files — nothing is scraped at runtime. The seed covers all five books in full (353 chapter
+events, 2016–2345). Book 4 (*Heaven's River*) is split into two parts whose chapter numbering
+restarts, so its timeline points carry a `part` field (shown as "Book 4 · Pt 2" in the UI).
 
 **Spoiler cap**: the "Spoilers ≤ Book" selector in the header hides all timeline points, events,
-and replicants from books beyond the selected one. It defaults to Book 2 and persists in
-`localStorage`. Note that the data files themselves (and parts of this README) contain spoilers
-through the highest seeded book.
+replicants, and star systems from books beyond the selected one. It defaults to Book 2 and
+persists in `localStorage`. Note that the data files themselves (and parts of this README)
+contain spoilers through Book 5.
 
 ## Running
 
@@ -81,18 +82,21 @@ adding a book), so `npm test` catches most data mistakes.
 
 ## Current limitations
 
-**Spoiler warning: the list below references events through Book 3.**
+**Spoiler warning: the list below references events through Book 5.**
 
-- Books 1–3 are seeded; Books 4–5 are not yet in the data. The wiki timeline table covers all
-  five books, so the same pipeline extends to them.
-- Several journeys have no logged endpoint (Bender and Victor to Gamma Leporis, Marvin to
-  Pi³ Orionis, Hal back to Gliese 54, Edwin and Monty to Sol) — those Bobs render near their
-  origin on the route until arrival data is added.
-- Bobs whose whereabouts the books leave open (Khan, Pete, Dopey, Sleepy, Hungry, Mulder after
-  leaving Poseidon, Bob and Icarus/Daedalus after their Book 3 departures) drop to the
-  Unknown / Off-map list.
-- Several escort/colony Bobs (Marcus, Monty, Dexter, Mack, Isaac, Jack, Owen, Herschel, Neil)
-  have unknown parentage — the wiki doesn't name who cloned them.
+- Several journeys have no logged endpoint (Victor to Gamma Leporis, Marvin to Pi³ Orionis,
+  Hal back to Gliese 54, Edwin and Monty to Sol) — those Bobs render near their origin on the
+  route until arrival data is added.
+- Bobs whose whereabouts the books leave open (Khan, Pete, Dopey, Sleepy, Hungry, Mulder,
+  Icarus and Daedalus during their wormhole-network years, the virt-dwelling Bobs of Books 4–5)
+  sit in the Unknown / Off-map list.
+- Many later-book Bobs have unknown parentage and generation — the wiki doesn't name who cloned
+  them; they show "Unknown" in the info panel.
+- Riker is shown under his Book 1 name throughout, although he goes by Will from Book 4 on.
+- Remote activity via SCUT-controlled androids (e.g. the Book 5 Jabberwocky expedition) is
+  mapped to the Bob's physical matrix location, with the event ring shown at the remote system.
+- Off-galaxy locations (the wormhole network, Sagittarius A*, the Magellanic Clouds) are not on
+  the map; Bobs there appear in the Unknown list.
 - Star coordinates are fictional approximations, not real astrometry.
 - No spoiler-range setting yet — all seeded data is always visible. The wiki flags spoilers
   through Book 5, so a "max book" filter is a natural next step.

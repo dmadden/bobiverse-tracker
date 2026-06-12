@@ -7,14 +7,17 @@ export interface StarSystem {
   x: number;
   y: number;
   type: StarSystemType;
+  /** First book the system appears in — used by the spoiler cap. */
+  firstBook?: number;
 }
 
 export interface Bob {
   id: string;
   name: string;
-  /** id of the Bob that cloned this one; null for original Bob. */
+  /** id of the Bob that cloned this one; null when original or unknown. */
   parentId: string | null;
-  generation: number;
+  /** Clone-tree depth; null when the books don't say. */
+  generation: number | null;
   firstAppears: TimePoint;
 }
 
@@ -31,6 +34,8 @@ export interface TimePoint {
   year: number;
   month?: Month;
   book: number;
+  /** Part within a book, for books whose chapter numbering restarts (Book 4). */
+  part?: number;
   chapter: number;
 }
 
@@ -48,6 +53,7 @@ export interface TimelineEvent {
   year: number;
   month?: Month;
   book: number;
+  part?: number;
   chapter: number;
   bobIds: string[];
   type: EventType;
