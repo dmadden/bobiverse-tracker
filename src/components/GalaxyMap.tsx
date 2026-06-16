@@ -268,6 +268,8 @@ export function GalaxyMap({
       className="galaxy-map"
       viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
       onClick={() => onSelect(null)}
+      role="img"
+      aria-label={`Galaxy map at ${point.year}, Book ${point.book}${point.part ? ` Part ${point.part}` : ''} Chapter ${point.chapter}`}
     >
       <g transform={transform.toString()}>
         {filters.showTravelPaths &&

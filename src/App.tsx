@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { GalaxyMap } from './components/GalaxyMap';
 import { TimelineSlider } from './components/TimelineSlider';
 import { InfoPanel } from './components/InfoPanel';
@@ -176,10 +176,35 @@ export default function App() {
     return () => document.removeEventListener('mousedown', handleClick);
   }, []);
 
-  const handleSelect = (next: Selection) => {
+  const handleSelect = useCallback((next: Selection) => {
     if (next?.kind !== 'bob') setFollow(false);
     setSelection(next);
-  };
+  }, []);
+
+  useEffect(() => {
+    const handler = (e: KeyboardEvent) => {
+      if (
+        e.target instanceof HTMLElement &&
+        ['INPUT', 'SELECT', 'TEXTAREA'].includes(e.target.tagName)
+      )
+        return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        setPoint(timelinePoints[Math.max(0, pointIndex - 1)]);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        setPoint(timelinePoints[Math.min(timelinePoints.length - 1, pointIndex + 1)]);
+      } else if (e.key === ' ') {
+        e.preventDefault();
+        setPlaying((p) => !p);
+      } else if (e.key === 'Escape') {
+        handleSelect(null);
+      }
+    };
+    window.addEventListener('keydown', handler);
+    return () => window.removeEventListener('keydown', handler);
+  }, [timelinePoints, pointIndex, handleSelect]);
 
   const bobSelected = selection?.kind === 'bob';
 
@@ -252,6 +277,7 @@ export default function App() {
               disabled={!bobSelected}
               onClick={() => setFollow((f) => !f)}
               title={bobSelected ? 'Follow selected Bob' : 'Select a Bob to follow'}
+              aria-pressed={follow}
             >
               Follow
             </button>
@@ -260,12 +286,14 @@ export default function App() {
             <button
               className={`panel-toggle-btn${rightView === 'info' ? ' panel-toggle-btn-active' : ''}`}
               onClick={() => setRightView('info')}
+              aria-pressed={rightView === 'info'}
             >
               Details
             </button>
             <button
               className={`panel-toggle-btn${rightView === 'tree' ? ' panel-toggle-btn-active' : ''}`}
               onClick={() => setRightView('tree')}
+              aria-pressed={rightView === 'tree'}
             >
               Family tree
             </button>

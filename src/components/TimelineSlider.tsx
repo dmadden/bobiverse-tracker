@@ -67,10 +67,16 @@ export function TimelineSlider({
           onClick={() => onIndexChange(Math.max(0, index - 1))}
           disabled={index === 0}
           title="Previous chapter"
+          aria-label="Previous chapter"
         >
           ◀
         </button>
-        <button className="timeline-btn timeline-play" onClick={onPlayToggle} title="Play / pause">
+        <button
+          className="timeline-btn timeline-play"
+          onClick={onPlayToggle}
+          title="Play / pause"
+          aria-label={playing ? 'Pause' : 'Play'}
+        >
           {playing ? '⏸' : '▶'}
         </button>
         <button
@@ -78,6 +84,7 @@ export function TimelineSlider({
           onClick={() => onIndexChange(Math.min(points.length - 1, index + 1))}
           disabled={index === points.length - 1}
           title="Next chapter"
+          aria-label="Next chapter"
         >
           ▶
         </button>
@@ -89,6 +96,7 @@ export function TimelineSlider({
             max={points.length - 1}
             value={index}
             onChange={(e) => onIndexChange(Number(e.target.value))}
+            aria-label="Timeline position"
           />
           <div className="timeline-density">
             {tickTypes.map((type, i) => {
