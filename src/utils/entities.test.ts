@@ -51,6 +51,19 @@ const noAliases: Bob = {
   firstAppears: { year: 2145, month: 'Jul', book: 1, chapter: 17 },
 };
 
+const multiAlias: Bob = {
+  id: 'multi',
+  name: 'Original',
+  kind: 'bob',
+  parentId: null,
+  generation: 0,
+  firstAppears: { year: 2145, month: 'Jul', book: 1, chapter: 17 },
+  aliases: [
+    { name: 'Middle', fromBook: 3 },
+    { name: 'Latest', fromBook: 5 },
+  ],
+};
+
 describe('nameAtPoint', () => {
   it('returns base name when maxBook is below the alias threshold', () => {
     expect(nameAtPoint(riker, 2)).toBe('Riker');
@@ -67,5 +80,10 @@ describe('nameAtPoint', () => {
   it('returns base name for an entity with no aliases at any cap', () => {
     expect(nameAtPoint(noAliases, 1)).toBe('Bill');
     expect(nameAtPoint(noAliases, 99)).toBe('Bill');
+  });
+
+  it('returns the highest qualifying alias when several qualify', () => {
+    expect(nameAtPoint(multiAlias, 4)).toBe('Middle');
+    expect(nameAtPoint(multiAlias, 6)).toBe('Latest');
   });
 });

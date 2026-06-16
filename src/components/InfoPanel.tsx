@@ -55,10 +55,13 @@ export function InfoPanel({
     const r = resolvedById.get(selection.id);
     const parent = bob?.parentId != null ? bobById.get(bob.parentId) : null;
     const bobEvents = eventsUpToPoint.filter((e) => e.bobIds.includes(selection.id));
-    const displayName = bob ? nameAtPoint(bob, maxBook) : '';
+    const heading = (b: Bob) => {
+      const displayName = nameAtPoint(b, maxBook);
+      return displayName !== b.name ? `${displayName} (formerly ${b.name})` : displayName;
+    };
     body = bob ? (
       <>
-        <h2>{displayName !== bob.name ? `${displayName} (formerly ${bob.name})` : displayName}</h2>
+        <h2>{heading(bob)}</h2>
         <dl>
           <dt>Parent</dt>
           <dd>

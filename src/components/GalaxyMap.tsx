@@ -203,6 +203,7 @@ export function GalaxyMap({
           const inLineage = lineageIds?.has(m.bob.id) ?? false;
           const statusClass = m.resolved.status === 'in-flight' ? 'bob-flying' : 'bob-stationed';
           const kindClass = isBob(m.bob) ? '' : `bob-kind-${m.bob.kind}`;
+          const name = nameAtPoint(m.bob, maxBook);
           return (
             <g
               key={m.bob.id}
@@ -221,10 +222,15 @@ export function GalaxyMap({
               />
               {filters.showLabels && (
                 <text className="bob-label" y={-8}>
-                  {nameAtPoint(m.bob, maxBook)}
+                  {name}
                 </text>
               )}
-              <title>{`${nameAtPoint(m.bob, maxBook)} — ${m.resolved.status === 'in-flight' ? `in flight (${Math.round((m.resolved.progress ?? 0) * 100)}%)` : m.resolved.status}`}</title>
+              <title>
+                {name} —{' '}
+                {m.resolved.status === 'in-flight'
+                  ? `in flight (${Math.round((m.resolved.progress ?? 0) * 100)}%)`
+                  : m.resolved.status}
+              </title>
             </g>
           );
         })}
