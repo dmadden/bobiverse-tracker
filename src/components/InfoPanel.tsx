@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { kindLabel, nameAtPoint } from '../utils/entities';
+import { describeLocation } from '../utils/status';
 import type {
   Bob,
   ResolvedBobLocation,
@@ -33,18 +34,6 @@ export function InfoPanel({
 
   const systemName = (id: string | null) =>
     id !== null ? (systemById.get(id)?.name ?? id) : '?';
-
-  const statusText = (r: ResolvedBobLocation | undefined): string => {
-    if (!r || !r.exists) return 'Does not exist yet';
-    if (r.status === 'stationed') return `Stationed at ${systemName(r.locationId)}`;
-    if (r.status === 'in-flight') {
-      const progress =
-        r.progress !== null ? ` (${Math.round(r.progress * 100)}%)` : '';
-      return `In flight: ${systemName(r.originId)} → ${systemName(r.destinationId)}${progress}`;
-    }
-    if (r.status === 'destroyed') return `Destroyed at ${systemName(r.locationId)}`;
-    return 'Unknown / off-map';
-  };
 
   const unknownBobs = resolved.filter((r) => r.exists && r.status === 'unknown');
   const destroyedBobs = resolved.filter((r) => r.exists && r.status === 'destroyed');
@@ -80,7 +69,7 @@ export function InfoPanel({
           <dt>Generation</dt>
           <dd>{bob.generation ?? 'Unknown'}</dd>
           <dt>Status</dt>
-          <dd>{statusText(r)}</dd>
+          <dd>{describeLocation(r, systemName)}</dd>
         </dl>
         <h3>Events so far</h3>
         {bobEvents.length === 0 ? (

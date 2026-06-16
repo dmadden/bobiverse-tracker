@@ -1,13 +1,18 @@
+import { useState } from 'react';
 import { kindLabel, nameAtPoint } from '../utils/entities';
+import { describeLocation } from '../utils/status';
 import { buildCloneTree } from '../utils/cloneTree';
 import type { CloneTreeNode } from '../utils/cloneTree';
-import type { Bob } from '../types';
+import type { Bob, ResolvedBobLocation, StarSystem } from '../types';
 
 interface CloneTreeProps {
   bobs: Bob[];
   maxBook: number;
   selectedId: string | null;
   onSelect: (sel: { kind: 'bob'; id: string }) => void;
+  resolved: ResolvedBobLocation[];
+  systems: StarSystem[];
+  onOpenDetails: () => void;
 }
 
 interface NodeProps {
@@ -15,29 +20,81 @@ interface NodeProps {
   maxBook: number;
   selectedId: string | null;
   onSelect: (sel: { kind: 'bob'; id: string }) => void;
+  collapsed: Set<string>;
+  onToggle: (id: string) => void;
+  resolvedById: Map<string, ResolvedBobLocation>;
+  bobById: Map<string, Bob>;
+  systemName: (id: string | null) => string;
+  onOpenDetails: () => void;
 }
 
-function TreeNode({ node, maxBook, selectedId, onSelect }: NodeProps) {
+function TreeNode({
+  node,
+  maxBook,
+  selectedId,
+  onSelect,
+  collapsed,
+  onToggle,
+  resolvedById,
+  bobById,
+  systemName,
+  onOpenDetails,
+}: NodeProps) {
   const { bob, children } = node;
   const displayName = nameAtPoint(bob, maxBook);
   const isSelected = bob.id === selectedId;
+  const isCollapsed = collapsed.has(bob.id);
+  const hasChildren = children.length > 0;
+
+  const parent = bob.parentId != null ? bobById.get(bob.parentId) : null;
 
   return (
     <li className="clone-tree-item">
-      <button
-        className={`tree-node${isSelected ? ' tree-node-selected' : ''}`}
-        onClick={() => onSelect({ kind: 'bob', id: bob.id })}
-        aria-pressed={isSelected}
-      >
-        <span className="tree-node-name">{displayName}</span>
-        {bob.generation !== null && (
-          <span className="tree-node-meta muted"> gen {bob.generation}</span>
+      <div className="clone-tree-row">
+        {hasChildren ? (
+          <button
+            className="tree-toggle"
+            onClick={() => onToggle(bob.id)}
+            aria-expanded={!isCollapsed}
+            aria-label={isCollapsed ? `Expand ${displayName}` : `Collapse ${displayName}`}
+          >
+            {isCollapsed ? '▸' : '▾'}
+          </button>
+        ) : (
+          <span className="tree-toggle-spacer" aria-hidden="true" />
         )}
-        {bob.kind !== 'bob' && (
-          <span className="tree-node-kind">{kindLabel(bob.kind)}</span>
-        )}
-      </button>
-      {children.length > 0 && (
+        <button
+          className={`tree-node${isSelected ? ' tree-node-selected' : ''}`}
+          onClick={() => onSelect({ kind: 'bob', id: bob.id })}
+          aria-pressed={isSelected}
+        >
+          <span className="tree-node-name">{displayName}</span>
+          {bob.generation !== null && (
+            <span className="tree-node-meta muted"> gen {bob.generation}</span>
+          )}
+          {bob.kind !== 'bob' && (
+            <span className="tree-node-kind">{kindLabel(bob.kind)}</span>
+          )}
+        </button>
+      </div>
+      {isSelected && (
+        <div className="tree-card">
+          <div className="tree-card-status">{describeLocation(resolvedById.get(bob.id), systemName)}</div>
+          {(parent || bob.generation !== null) && (
+            <div className="tree-card-meta">
+              {parent && (
+                <span>parent: {nameAtPoint(parent, maxBook)}</span>
+              )}
+              {parent && bob.generation !== null && <span className="tree-card-sep"> · </span>}
+              {bob.generation !== null && <span>gen {bob.generation}</span>}
+            </div>
+          )}
+          <button className="tree-card-link" onClick={onOpenDetails}>
+            → open full details
+          </button>
+        </div>
+      )}
+      {hasChildren && !isCollapsed && (
         <ul className="clone-tree-children">
           {children.map((child) => (
             <TreeNode
@@ -46,6 +103,12 @@ function TreeNode({ node, maxBook, selectedId, onSelect }: NodeProps) {
               maxBook={maxBook}
               selectedId={selectedId}
               onSelect={onSelect}
+              collapsed={collapsed}
+              onToggle={onToggle}
+              resolvedById={resolvedById}
+              bobById={bobById}
+              systemName={systemName}
+              onOpenDetails={onOpenDetails}
             />
           ))}
         </ul>
@@ -54,8 +117,35 @@ function TreeNode({ node, maxBook, selectedId, onSelect }: NodeProps) {
   );
 }
 
-export function CloneTree({ bobs, maxBook, selectedId, onSelect }: CloneTreeProps) {
+export function CloneTree({
+  bobs,
+  maxBook,
+  selectedId,
+  onSelect,
+  resolved,
+  systems,
+  onOpenDetails,
+}: CloneTreeProps) {
+  const [collapsed, setCollapsed] = useState<Set<string>>(new Set());
+
   const forest = buildCloneTree(bobs);
+  const resolvedById = new Map(resolved.map((r) => [r.bobId, r]));
+  const bobById = new Map(bobs.map((b) => [b.id, b]));
+  const systemById = new Map(systems.map((s) => [s.id, s]));
+  const systemName = (id: string | null) =>
+    id !== null ? (systemById.get(id)?.name ?? id) : '?';
+
+  const handleToggle = (id: string) => {
+    setCollapsed((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) {
+        next.delete(id);
+      } else {
+        next.add(id);
+      }
+      return next;
+    });
+  };
 
   if (forest.length === 0) {
     return (
@@ -75,6 +165,12 @@ export function CloneTree({ bobs, maxBook, selectedId, onSelect }: CloneTreeProp
             maxBook={maxBook}
             selectedId={selectedId}
             onSelect={onSelect}
+            collapsed={collapsed}
+            onToggle={handleToggle}
+            resolvedById={resolvedById}
+            bobById={bobById}
+            systemName={systemName}
+            onOpenDetails={onOpenDetails}
           />
         ))}
       </ul>

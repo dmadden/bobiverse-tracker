@@ -770,3 +770,72 @@
   color: var(--text-muted);
   border: 1px solid var(--border);
 }
+
+.clone-tree-row {
+  display: flex;
+  align-items: center;
+}
+
+.tree-toggle {
+  width: 16px;
+  min-width: 16px;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 10px;
+  padding: 0;
+  text-align: center;
+}
+
+.tree-toggle:hover {
+  color: var(--accent);
+}
+
+.tree-toggle-spacer {
+  display: inline-block;
+  width: 16px;
+  min-width: 16px;
+}
+
+.tree-card {
+  margin: 2px 0 4px 16px;
+  padding: 6px 8px;
+  background: var(--bg-panel-2);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-size: 12px;
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.tree-card-status {
+  color: var(--text);
+}
+
+.tree-card-meta {
+  color: var(--text-muted);
+}
+
+.tree-card-sep {
+  color: var(--border);
+}
+
+.tree-card-link {
+  background: none;
+  border: none;
+  color: var(--accent);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  padding: 0;
+  text-align: left;
+  text-decoration: underline;
+  width: fit-content;
+}
+
+.tree-card-link:hover {
+  opacity: 0.8;
+}

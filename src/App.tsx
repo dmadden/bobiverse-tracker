@@ -332,6 +332,9 @@ export default function App() {
               maxBook={maxBook}
               selectedId={selection?.kind === 'bob' ? selection.id : null}
               onSelect={handleSelect}
+              resolved={resolved}
+              systems={visibleSystems}
+              onOpenDetails={() => setRightView('info')}
             />
           )}
         </div>
