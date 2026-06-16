@@ -49,6 +49,17 @@ npm run build    # production build to dist/
 npm run lint
 ```
 
+## Deployment
+
+The app is a static, backend-free site, so the production `dist/` build can be hosted on
+any static host. Vite's `base` is set to `./` (relative), so it works at a root domain or
+a sub-path without changes.
+
+A GitHub Actions workflow (`.github/workflows/deploy.yml`) builds and publishes to GitHub
+Pages on every push to `main`. To enable it: in the GitHub repo, go to **Settings →
+Pages** and set **Source: GitHub Actions**. The site is then served at
+`https://<user>.github.io/<repo>/`.
+
 ## How it works
 
 The app is entirely data-driven. All story knowledge lives in `src/data/`; the rendering and
