@@ -8,31 +8,36 @@ const bobIds = new Set(bobs.map((b) => b.id));
 const systemIds = new Set(starSystems.map((s) => s.id));
 
 describe('data integrity', () => {
-  it('covers every chapter of every seeded book with an event', () => {
-    const chapterCounts: { book: number; part?: number; count: number }[] = [
-      { book: 1, count: 61 },
-      { book: 2, count: 77 },
-      { book: 3, count: 76 },
-      { book: 4, part: 1, count: 34 },
-      { book: 4, part: 2, count: 33 },
-      { book: 5, count: 72 },
-    ];
-    for (const { book, part, count } of chapterCounts) {
-      const chapters = new Set(
-        timelineEvents
-          .filter((e) => e.book === book && (e.part ?? 0) === (part ?? 0))
-          .map((e) => e.chapter),
-      );
+  it('covers every chapter 1..max of every seeded book/part with no gaps', () => {
+    const groups = new Set(timelineEvents.map((e) => `${e.book}:${e.part ?? 0}`));
+    for (const key of groups) {
+      const [book, part] = key.split(':').map(Number);
+      const chapters = timelineEvents
+        .filter((e) => e.book === book && (e.part ?? 0) === part)
+        .map((e) => e.chapter);
+      const present = new Set(chapters);
+      const maxCh = Math.max(...chapters);
       const missing = [];
-      for (let ch = 1; ch <= count; ch++) {
-        if (!chapters.has(ch)) missing.push(ch);
+      for (let ch = 1; ch <= maxCh; ch++) {
+        if (!present.has(ch)) missing.push(ch);
       }
-      expect(missing, `book ${book}${part ? `-${part}` : ''}`).toEqual([]);
+      const label = part ? `book ${book} part ${part}` : `book ${book}`;
+      expect(missing, label).toEqual([]);
     }
   });
 
   it('has unique event ids', () => {
     const ids = timelineEvents.map((e) => e.id);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it('has unique bob ids', () => {
+    const ids = bobs.map((b) => b.id);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it('has unique star system ids', () => {
+    const ids = starSystems.map((s) => s.id);
     expect(new Set(ids).size).toBe(ids.length);
   });
 

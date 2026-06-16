@@ -14,13 +14,15 @@ restarts, so its timeline points carry a `part` field (shown as "Book 4 · Pt 2"
 **Spoiler cap**: the "Spoilers ≤ Book" selector in the header hides all timeline points, events,
 replicants, and star systems from books beyond the selected one. It defaults to Book 2 and
 persists in `localStorage`. Note that the data files themselves (and parts of this README)
-contain spoilers through Book 5.
+contain spoilers through Book 5. The cap is a convenience filter, **not a security boundary**:
+all five books of data are included in the static JavaScript bundle and the filtering happens in
+the browser, so anyone inspecting the page source or DevTools can see everything.
 
 ## Features
 
 ### Map and navigation
 - **Entity kinds** — Bob replicants, humans, and aliens each render in a distinct colour on the map. The info panel shows a "Type" field for every entity.
-- **Name aliases** — names update as you scrub the timeline (e.g. Riker appears as Will from Book 4 onward), gated by the spoiler cap so early-book readers don't see future names.
+- **Name aliases** — names track where you are in the story (e.g. Riker is shown as Will once you reach Book 4), never ahead of the spoiler cap, so early-book readers don't see future names.
 - **Off-map gutter** — distant or uncharted systems (Jabberwocky, Centaurvania, …) are shown as labelled chips in a fixed right-edge gutter instead of being placed at fake galaxy coordinates.
 - **Path trail** — selecting a Bob draws his travelled route on the map up to the current timeline point.
 - **Follow camera** — the "Follow" toggle in the right panel keeps the selected Bob centred while you scrub or play the timeline.
@@ -102,8 +104,9 @@ are placed along the origin→destination line at a fraction based on calendar t
    point; the later interval wins at the boundary.
 
 The tests in `src/data/data.test.ts` validate cross-references (every bob/system id used must
-exist, every seeded book's chapters must all have events — update `chapterCounts` there when
-adding a book), so `npm test` catches most data mistakes.
+exist, ids are unique, no `parentId` cycles, and every book/part's chapters run 1..max with no
+gaps — derived dynamically, so a new book is checked automatically), so `npm test` catches most
+data mistakes.
 
 ## Adding Bobs and star systems
 
@@ -133,3 +136,13 @@ adding a book), so `npm test` catches most data mistakes.
 - Star coordinates are fictional approximations, not real astrometry.
 - Travel paths are straight lines with linear calendar-time interpolation (no acceleration
   profiles).
+
+## License
+
+Source code is licensed under the MIT License (see `LICENSE`).
+
+The data files under `src/data/` are derived from the
+[Bobiverse fandom wiki Timeline](https://bobiverse.fandom.com/wiki/Timeline) and are licensed
+under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), matching the source wiki.
+This is an unofficial, non-commercial fan project; the Bobiverse is the creation of Dennis E.
+Taylor and this project is not affiliated with the author or Fandom.

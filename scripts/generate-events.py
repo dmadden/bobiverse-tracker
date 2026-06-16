@@ -3,15 +3,21 @@
 
 Usage:
   curl -sL -A "Mozilla/5.0" -o /tmp/bobiverse-timeline.html https://bobiverse.fandom.com/wiki/Timeline
-  python3 scripts/generate-events.py /tmp/bobiverse-timeline.html > src/data/timelineEvents.ts
+  python3 scripts/generate-events.py /tmp/bobiverse-timeline.html src/data/timelineEvents.ts
+
+Passing the output path writes atomically (a crash leaves the existing file
+intact). Omitting it prints to stdout (use shell redirection at your own risk —
+a mid-run crash truncates the target).
 
 To add a book: curate its CHAPTER_BOBS and CHAPTER_TYPES entries below (and
 any new locations in LOCATION_IDS). Chapters without a type default to
 'stationed'.
 """
 import html
+import os
 import re
 import sys
+import tempfile
 
 MONTHS = {'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'}
 SEASONS = {'Spring': 'Apr', 'Summer': 'Jul', 'Fall': 'Oct', 'Autumn': 'Oct', 'Winter': 'Jan'}
@@ -566,5 +572,29 @@ def main():
     print('];')
 
 
+def run():
+    # Optional second arg is the output path. When given, write atomically
+    # (temp file + os.replace) so a mid-run crash can't truncate the target.
+    out_path = sys.argv[2] if len(sys.argv) > 2 else None
+    if out_path is None:
+        main()
+        return
+    out_dir = os.path.dirname(out_path) or '.'
+    fd, tmp_path = tempfile.mkstemp(suffix='.ts', dir=out_dir)
+    try:
+        with os.fdopen(fd, 'w') as tmp:
+            original = sys.stdout
+            sys.stdout = tmp
+            try:
+                main()
+            finally:
+                sys.stdout = original
+        os.replace(tmp_path, out_path)
+    except BaseException:
+        if os.path.exists(tmp_path):
+            os.unlink(tmp_path)
+        raise
+
+
 if __name__ == '__main__':
-    main()
+    run()

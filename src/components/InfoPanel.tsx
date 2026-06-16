@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useMemo, type ReactNode } from 'react';
 import { kindLabel, nameAtPoint } from '../utils/entities';
 import { describeLocation } from '../utils/status';
 import type {
@@ -32,9 +32,9 @@ export function InfoPanel({
   point,
 }: InfoPanelProps) {
   const aliasBook = Math.min(point.book, maxBook);
-  const bobById = new Map(bobs.map((b) => [b.id, b]));
-  const systemById = new Map(systems.map((s) => [s.id, s]));
-  const resolvedById = new Map(resolved.map((r) => [r.bobId, r]));
+  const bobById = useMemo(() => new Map(bobs.map((b) => [b.id, b])), [bobs]);
+  const systemById = useMemo(() => new Map(systems.map((s) => [s.id, s])), [systems]);
+  const resolvedById = useMemo(() => new Map(resolved.map((r) => [r.bobId, r])), [resolved]);
 
   const systemName = (id: string | null) =>
     id !== null ? (systemById.get(id)?.name ?? id) : '?';

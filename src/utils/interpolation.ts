@@ -26,6 +26,13 @@ export function resolveBobLocations(
   intervals: LocationInterval[],
   point: TimePoint,
 ): ResolvedBobLocation[] {
+  const intervalsByBob = new Map<string, LocationInterval[]>();
+  for (const interval of intervals) {
+    const group = intervalsByBob.get(interval.bobId);
+    if (group) group.push(interval);
+    else intervalsByBob.set(interval.bobId, [interval]);
+  }
+
   return bobs.map((bob) => {
     const exists = compareTimePoints(bob.firstAppears, point) <= 0;
     if (!exists) {
@@ -41,8 +48,7 @@ export function resolveBobLocations(
     }
 
     let active: LocationInterval | null = null;
-    for (const interval of intervals) {
-      if (interval.bobId !== bob.id) continue;
+    for (const interval of intervalsByBob.get(bob.id) ?? []) {
       if (compareTimePoints(interval.from, point) > 0) continue;
       if (interval.to !== null && compareTimePoints(point, interval.to) > 0) continue;
       if (active === null || compareTimePoints(interval.from, active.from) >= 0) {

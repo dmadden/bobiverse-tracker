@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { GalaxyMap } from './components/GalaxyMap';
 import { TimelineSlider } from './components/TimelineSlider';
 import { InfoPanel } from './components/InfoPanel';
@@ -150,17 +150,20 @@ export default function App() {
 
   const pointIndex = latestPointIndexAtOrBefore(timelinePoints, point);
 
+  const pointRef = useRef(point);
+  useLayoutEffect(() => {
+    pointRef.current = point;
+  });
+
   useEffect(() => {
     if (!playing) return;
     const id = setInterval(() => {
-      setPoint((p) => {
-        const i = latestPointIndexAtOrBefore(timelinePoints, p);
-        if (i >= timelinePoints.length - 1) {
-          setPlaying(false);
-          return p;
-        }
-        return timelinePoints[i + 1];
-      });
+      const i = latestPointIndexAtOrBefore(timelinePoints, pointRef.current);
+      if (i >= timelinePoints.length - 1) {
+        setPlaying(false);
+      } else {
+        setPoint(timelinePoints[i + 1]);
+      }
     }, PLAY_INTERVAL_MS);
     return () => clearInterval(id);
   }, [playing, timelinePoints]);
@@ -249,6 +252,26 @@ export default function App() {
 
   const bobSelected = selection?.kind === 'bob';
 
+  // The follow camera pans the zoomed map, so it only works for Bobs that have
+  // an on-map position — off-map (gutter) and unknown Bobs aren't followable.
+  const offmapSystemIds = useMemo(
+    () => new Set(starSystems.filter((s) => s.region === 'offmap').map((s) => s.id)),
+    [],
+  );
+  const selectedResolved = bobSelected
+    ? resolved.find((r) => r.bobId === selection.id)
+    : undefined;
+  const canFollow =
+    !!selectedResolved &&
+    ((selectedResolved.status === 'stationed' &&
+      selectedResolved.locationId !== null &&
+      !offmapSystemIds.has(selectedResolved.locationId)) ||
+      (selectedResolved.status === 'in-flight' &&
+        selectedResolved.originId !== null &&
+        selectedResolved.destinationId !== null &&
+        !offmapSystemIds.has(selectedResolved.originId) &&
+        !offmapSystemIds.has(selectedResolved.destinationId)));
+
   return (
     <div className="app">
       <TimelineSlider
@@ -258,6 +281,18 @@ export default function App() {
         onIndexChange={(i) => setPoint(timelinePoints[i])}
         onJump={(book, chapter, part) =>
           setPoint(pointForBookChapter(timelinePoints, book, chapter, part))
+        }
+        onYearJump={(year) =>
+          setPoint(
+            timelinePoints[
+              latestPointIndexAtOrBefore(timelinePoints, {
+                year,
+                month: 'Dec',
+                book: Number.MAX_SAFE_INTEGER,
+                chapter: Number.MAX_SAFE_INTEGER,
+              })
+            ],
+          )
         }
         playing={playing}
         onPlayToggle={() => setPlaying((p) => !p)}
@@ -316,9 +351,15 @@ export default function App() {
             </div>
             <button
               className={`follow-btn${follow ? ' follow-btn-active' : ''}`}
-              disabled={!bobSelected}
+              disabled={!canFollow}
               onClick={() => setFollow((f) => !f)}
-              title={bobSelected ? 'Follow selected Bob' : 'Select a Bob to follow'}
+              title={
+                !bobSelected
+                  ? 'Select a Bob to follow'
+                  : canFollow
+                    ? 'Follow selected Bob'
+                    : 'Selected Bob is off-map'
+              }
               aria-pressed={follow}
             >
               Follow

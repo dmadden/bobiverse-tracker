@@ -8,6 +8,7 @@ interface TimelineSliderProps {
   index: number;
   onIndexChange: (index: number) => void;
   onJump: (book: number, chapter: number, part?: number) => void;
+  onYearJump: (year: number) => void;
   playing: boolean;
   onPlayToggle: () => void;
   filters: MapFilters;
@@ -25,6 +26,7 @@ export function TimelineSlider({
   index,
   onIndexChange,
   onJump,
+  onYearJump,
   playing,
   onPlayToggle,
   filters,
@@ -124,7 +126,18 @@ export function TimelineSlider({
             })}
           </div>
         </div>
-        <div className="timeline-jump" title="Jump to a specific book and chapter">
+        <div className="timeline-jump" title="Jump to a specific year, or book and chapter">
+          <label className="timeline-jump-field">
+            <span>Year</span>
+            <input
+              type="number"
+              value={point.year}
+              onChange={(e) => {
+                const year = Number(e.target.value);
+                if (Number.isFinite(year)) onYearJump(year);
+              }}
+            />
+          </label>
           <label className="timeline-jump-field">
             <span>Book</span>
             <select
