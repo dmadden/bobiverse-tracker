@@ -271,11 +271,11 @@
 }
 
 .bob-kind-human {
-  fill: #7fb3ff;
+  fill: var(--human);
 }
 
 .bob-kind-alien {
-  fill: #67e8c9;
+  fill: var(--alien);
 }
 
 .bob-lineage {

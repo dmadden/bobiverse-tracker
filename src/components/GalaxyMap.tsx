@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { select } from 'd3-selection';
 import { zoom, zoomIdentity, type ZoomTransform } from 'd3-zoom';
 import { clusterOffsets } from '../utils/interpolation';
+import { isBob } from '../utils/entities';
 import type {
   Bob,
   MapFilters,
@@ -199,7 +200,7 @@ export function GalaxyMap({
           const isSelected = selectedBobId === m.bob.id;
           const inLineage = lineageIds?.has(m.bob.id) ?? false;
           const statusClass = m.resolved.status === 'in-flight' ? 'bob-flying' : 'bob-stationed';
-          const kindClass = m.bob.kind !== 'bob' ? `bob-kind-${m.bob.kind}` : '';
+          const kindClass = isBob(m.bob) ? '' : `bob-kind-${m.bob.kind}`;
           return (
             <g
               key={m.bob.id}

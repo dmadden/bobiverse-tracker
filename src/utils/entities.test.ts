@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import type { Bob } from '../types';
-import { isBob } from './entities';
+import { isBob, kindLabel } from './entities';
 
 const base: Omit<Bob, 'kind'> = {
   id: 'test',
@@ -21,5 +21,13 @@ describe('isBob', () => {
 
   it('returns false for an alien entity', () => {
     expect(isBob({ ...base, kind: 'alien' })).toBe(false);
+  });
+});
+
+describe('kindLabel', () => {
+  it('capitalizes each kind', () => {
+    expect(kindLabel('bob')).toBe('Bob');
+    expect(kindLabel('human')).toBe('Human');
+    expect(kindLabel('alien')).toBe('Alien');
   });
 });
