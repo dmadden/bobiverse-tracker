@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { GalaxyMap } from './components/GalaxyMap';
 import { TimelineSlider } from './components/TimelineSlider';
 import { InfoPanel } from './components/InfoPanel';
+import { CloneTree } from './components/CloneTree';
 import { bobs } from './data/bobs';
 import { starSystems } from './data/starSystems';
 import { timelineEvents } from './data/timelineEvents';
@@ -34,6 +35,7 @@ export default function App() {
   const [maxBook, setMaxBook] = useState(loadMaxBook);
   const [playing, setPlaying] = useState(false);
   const [selection, setSelection] = useState<Selection>(null);
+  const [rightView, setRightView] = useState<'info' | 'tree'>('info');
   const [filters, setFilters] = useState<MapFilters>({
     showTravelPaths: true,
     lineageOnly: false,
@@ -132,15 +134,40 @@ export default function App() {
           onSelect={setSelection}
           maxBook={maxBook}
         />
-        <InfoPanel
-          selection={selection}
-          bobs={visibleBobs}
-          systems={visibleSystems}
-          resolved={resolved}
-          eventsUpToPoint={pastEvents}
-          onSelect={setSelection}
-          maxBook={maxBook}
-        />
+        <aside className="right-panel">
+          <div className="panel-toggle">
+            <button
+              className={`panel-toggle-btn${rightView === 'info' ? ' panel-toggle-btn-active' : ''}`}
+              onClick={() => setRightView('info')}
+            >
+              Details
+            </button>
+            <button
+              className={`panel-toggle-btn${rightView === 'tree' ? ' panel-toggle-btn-active' : ''}`}
+              onClick={() => setRightView('tree')}
+            >
+              Family tree
+            </button>
+          </div>
+          {rightView === 'info' ? (
+            <InfoPanel
+              selection={selection}
+              bobs={visibleBobs}
+              systems={visibleSystems}
+              resolved={resolved}
+              eventsUpToPoint={pastEvents}
+              onSelect={setSelection}
+              maxBook={maxBook}
+            />
+          ) : (
+            <CloneTree
+              bobs={visibleBobs}
+              maxBook={maxBook}
+              selectedId={selection?.kind === 'bob' ? selection.id : null}
+              onSelect={setSelection}
+            />
+          )}
+        </aside>
       </main>
     </div>
   );
