@@ -20,6 +20,13 @@ const CLUSTER_RADIUS = 16;
 const VIEW_W = 1000;
 const VIEW_H = 700;
 
+const GUTTER_X = VIEW_W - 150;
+const GUTTER_HEADING_Y = 24;
+const CHIP_START_Y = 50;
+const CHIP_H = 28;
+const CHIP_GAP = 10;
+const CHIP_W = 136;
+
 interface GalaxyMapProps {
   systems: StarSystem[];
   bobs: Bob[];
@@ -45,6 +52,13 @@ interface BobMarker {
 
 function projectXY(x: number, y: number): { x: number; y: number } {
   return { x: VIEW_W / 2 + x * SCALE, y: VIEW_H / 2 - y * SCALE };
+}
+
+function chipCenter(index: number): { x: number; y: number } {
+  return {
+    x: GUTTER_X + CHIP_W / 2,
+    y: CHIP_START_Y + index * (CHIP_H + CHIP_GAP) + CHIP_H / 2,
+  };
 }
 
 export function GalaxyMap({
@@ -82,6 +96,24 @@ export function GalaxyMap({
     };
   }, []);
 
+  const { galaxySystems, offmapSystems } = useMemo(() => {
+    const galaxy: StarSystem[] = [];
+    const offmap: StarSystem[] = [];
+    for (const s of systems) {
+      if (s.region === 'offmap') offmap.push(s);
+      else galaxy.push(s);
+    }
+    return { galaxySystems: galaxy, offmapSystems: offmap };
+  }, [systems]);
+
+  const offmapChipCenterById = useMemo(() => {
+    const map = new Map<string, { x: number; y: number }>();
+    offmapSystems.forEach((s, i) => {
+      map.set(s.id, chipCenter(i));
+    });
+    return map;
+  }, [offmapSystems]);
+
   const systemById = useMemo(() => new Map(systems.map((s) => [s.id, s])), [systems]);
   const bobById = useMemo(() => new Map(bobs.map((b) => [b.id, b])), [bobs]);
 
@@ -90,7 +122,7 @@ export function GalaxyMap({
     [eventsAtPoint],
   );
 
-  const { markers, flightPaths } = useMemo(() => {
+  const { galaxyMarkers, offmapMarkers, flightPaths } = useMemo(() => {
     const visible = resolved.filter(
       (r) => r.exists && (r.status === 'stationed' || r.status === 'in-flight'),
     );
@@ -98,7 +130,8 @@ export function GalaxyMap({
     const isDimmed = (bobId: string) =>
       lineageIds !== null && filters.lineageOnly && !lineageIds.has(bobId);
 
-    const markers: BobMarker[] = [];
+    const galaxyMarkers: BobMarker[] = [];
+    const offmapMarkers: BobMarker[] = [];
     const flightPaths: { bobId: string; x1: number; y1: number; x2: number; y2: number }[] = [];
 
     const stationedBySystem = new Map<string, ResolvedBobLocation[]>();
@@ -112,18 +145,23 @@ export function GalaxyMap({
     for (const [systemId, group] of stationedBySystem) {
       const system = systemById.get(systemId);
       if (!system) continue;
-      const center = projectXY(system.x, system.y);
+      const isOffmap = system.region === 'offmap';
+      const center = isOffmap
+        ? (offmapChipCenterById.get(systemId) ?? projectXY(system.x, system.y))
+        : projectXY(system.x, system.y);
       const offsets = clusterOffsets(group.length, CLUSTER_RADIUS);
       group.forEach((r, i) => {
         const bob = bobById.get(r.bobId);
         if (!bob) return;
-        markers.push({
+        const marker: BobMarker = {
           bob,
           resolved: r,
           x: center.x + offsets[i].dx,
           y: center.y + offsets[i].dy,
           dimmed: isDimmed(r.bobId),
-        });
+        };
+        if (isOffmap) offmapMarkers.push(marker);
+        else galaxyMarkers.push(marker);
       });
     }
 
@@ -149,7 +187,7 @@ export function GalaxyMap({
         if (!isDimmed(r.bobId)) {
           flightPaths.push({ bobId: r.bobId, x1: o.x, y1: o.y, x2: d.x, y2: d.y });
         }
-        markers.push({
+        galaxyMarkers.push({
           bob,
           resolved: r,
           x: o.x + (d.x - o.x) * t + offsets[i].dx,
@@ -159,8 +197,8 @@ export function GalaxyMap({
       }
     }
 
-    return { markers, flightPaths };
-  }, [resolved, systemById, bobById, lineageIds, filters.lineageOnly]);
+    return { galaxyMarkers, offmapMarkers, flightPaths };
+  }, [resolved, systemById, bobById, lineageIds, filters.lineageOnly, offmapChipCenterById]);
 
   const selectedBobId = selection?.kind === 'bob' ? selection.id : null;
   const selectedSystemId = selection?.kind === 'system' ? selection.id : null;
@@ -176,12 +214,51 @@ export function GalaxyMap({
     const svg = svgRef.current;
     const zoomBehavior = zoomRef.current;
     if (!svg || !zoomBehavior) return;
-    const marker = markers.find((m) => m.bob.id === selectedBobId);
+    const marker = galaxyMarkers.find((m) => m.bob.id === selectedBobId);
     if (!marker) return;
     const k = transformRef.current.k;
     const t = zoomIdentity.translate(VIEW_W / 2 - marker.x * k, VIEW_H / 2 - marker.y * k).scale(k);
     select(svg).call(zoomBehavior.transform, t);
-  }, [follow, selectedBobId, markers]);
+  }, [follow, selectedBobId, galaxyMarkers]);
+
+  function renderBobMarkers(markerList: BobMarker[]) {
+    return markerList.map((m) => {
+      const isSelected = selectedBobId === m.bob.id;
+      const inLineage = lineageIds?.has(m.bob.id) ?? false;
+      const statusClass = m.resolved.status === 'in-flight' ? 'bob-flying' : 'bob-stationed';
+      const kindClass = isBob(m.bob) ? '' : `bob-kind-${m.bob.kind}`;
+      const name = nameAtPoint(m.bob, maxBook);
+      return (
+        <g
+          key={m.bob.id}
+          className={`bob ${m.dimmed ? 'bob-dimmed' : ''}`}
+          transform={`translate(${m.x}, ${m.y})`}
+          onClick={(e) => {
+            e.stopPropagation();
+            onSelect({ kind: 'bob', id: m.bob.id });
+          }}
+        >
+          <circle
+            className={`bob-dot ${statusClass} ${kindClass} ${isSelected ? 'bob-selected' : ''} ${
+              !isSelected && inLineage ? 'bob-lineage' : ''
+            }`}
+            r={isSelected ? 6 : 4.5}
+          />
+          {filters.showLabels && (
+            <text className="bob-label" y={-8}>
+              {name}
+            </text>
+          )}
+          <title>
+            {name} —{' '}
+            {m.resolved.status === 'in-flight'
+              ? `in flight (${Math.round((m.resolved.progress ?? 0) * 100)}%)`
+              : m.resolved.status}
+          </title>
+        </g>
+      );
+    });
+  }
 
   return (
     <svg
@@ -210,7 +287,7 @@ export function GalaxyMap({
           />
         )}
 
-        {systems.map((s) => {
+        {galaxySystems.map((s) => {
           const { x, y } = projectXY(s.x, s.y);
           const hasEvent = filters.showEvents && eventSystemIds.has(s.id);
           return (
@@ -240,43 +317,83 @@ export function GalaxyMap({
           );
         })}
 
-        {markers.map((m) => {
-          const isSelected = selectedBobId === m.bob.id;
-          const inLineage = lineageIds?.has(m.bob.id) ?? false;
-          const statusClass = m.resolved.status === 'in-flight' ? 'bob-flying' : 'bob-stationed';
-          const kindClass = isBob(m.bob) ? '' : `bob-kind-${m.bob.kind}`;
-          const name = nameAtPoint(m.bob, maxBook);
-          return (
-            <g
-              key={m.bob.id}
-              className={`bob ${m.dimmed ? 'bob-dimmed' : ''}`}
-              transform={`translate(${m.x}, ${m.y})`}
-              onClick={(e) => {
-                e.stopPropagation();
-                onSelect({ kind: 'bob', id: m.bob.id });
-              }}
-            >
-              <circle
-                className={`bob-dot ${statusClass} ${kindClass} ${isSelected ? 'bob-selected' : ''} ${
-                  !isSelected && inLineage ? 'bob-lineage' : ''
-                }`}
-                r={isSelected ? 6 : 4.5}
-              />
-              {filters.showLabels && (
-                <text className="bob-label" y={-8}>
-                  {name}
-                </text>
-              )}
-              <title>
-                {name} —{' '}
-                {m.resolved.status === 'in-flight'
-                  ? `in flight (${Math.round((m.resolved.progress ?? 0) * 100)}%)`
-                  : m.resolved.status}
-              </title>
-            </g>
-          );
-        })}
+        {renderBobMarkers(galaxyMarkers)}
       </g>
+
+      {offmapSystems.length > 0 && (
+        <g className="offmap-gutter" onClick={(e) => e.stopPropagation()}>
+          <rect
+            className="offmap-gutter-bg"
+            x={GUTTER_X - 4}
+            y={0}
+            width={CHIP_W + 8}
+            height={VIEW_H}
+          />
+          <line
+            className="offmap-gutter-border"
+            x1={GUTTER_X - 4}
+            y1={0}
+            x2={GUTTER_X - 4}
+            y2={VIEW_H}
+          />
+          <text className="offmap-heading" x={GUTTER_X + CHIP_W / 2} y={GUTTER_HEADING_Y}>
+            Off-map
+          </text>
+          {offmapSystems.map((s, i) => {
+            const center = chipCenter(i);
+            const chipX = GUTTER_X;
+            const chipY = CHIP_START_Y + i * (CHIP_H + CHIP_GAP);
+            const isSelected = selectedSystemId === s.id;
+            const hasEvent = filters.showEvents && eventSystemIds.has(s.id);
+            return (
+              <g
+                key={s.id}
+                className="offmap-chip-group system"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onSelect({ kind: 'system', id: s.id });
+                }}
+              >
+                {hasEvent && (
+                  <rect
+                    className="event-ring offmap-event-ring"
+                    x={chipX - 3}
+                    y={chipY - 3}
+                    width={CHIP_W + 6}
+                    height={CHIP_H + 6}
+                    rx={8}
+                  />
+                )}
+                <rect
+                  className={`offmap-chip ${isSelected ? 'offmap-chip-selected' : ''}`}
+                  x={chipX}
+                  y={chipY}
+                  width={CHIP_W}
+                  height={CHIP_H}
+                  rx={5}
+                />
+                <circle
+                  className={`system-dot system-${s.type} ${isSelected ? 'system-selected' : ''}`}
+                  cx={chipX + 14}
+                  cy={center.y}
+                  r={4}
+                />
+                {filters.showLabels && (
+                  <text
+                    className="offmap-chip-label"
+                    x={chipX + 26}
+                    y={center.y + 4}
+                  >
+                    {s.name}
+                  </text>
+                )}
+                <title>{s.name} (off-map)</title>
+              </g>
+            );
+          })}
+          {renderBobMarkers(offmapMarkers)}
+        </g>
+      )}
     </svg>
   );
 }

@@ -25,8 +25,8 @@ export const starSystems: StarSystem[] = [
   { id: 'hip-14101', name: 'HIP 14101', x: 16, y: -14, type: 'star', firstBook: 2 },
   { id: 'hip-84051', name: 'HIP 84051', x: 22, y: -24, type: 'star', firstBook: 2 },
   { id: 'eta-leporis', name: 'Eta Leporis', x: -35, y: 6, type: 'star', firstBook: 4 },
-  { id: 'jabberwocky', name: 'Jabberwocky', x: 28, y: 8, type: 'unknown', firstBook: 5 },
-  { id: 'centaurvania', name: 'Centaurvania', x: 34, y: 20, type: 'unknown', firstBook: 5 },
+  { id: 'jabberwocky', name: 'Jabberwocky', x: 28, y: 8, type: 'unknown', firstBook: 5, region: 'offmap' },
+  { id: 'centaurvania', name: 'Centaurvania', x: 34, y: 20, type: 'unknown', firstBook: 5, region: 'offmap' },
 ];
 
 export const starSystemById = new Map(starSystems.map((s) => [s.id, s]));

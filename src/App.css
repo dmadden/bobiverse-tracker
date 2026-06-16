@@ -581,6 +581,66 @@
   color: var(--accent);
 }
 
+/* ---------- Off-map gutter ---------- */
+
+.offmap-gutter {
+  pointer-events: all;
+}
+
+.offmap-gutter-bg {
+  fill: var(--bg-panel-2);
+  opacity: 0.92;
+}
+
+.offmap-gutter-border {
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+.offmap-heading {
+  fill: var(--text-muted);
+  font-size: 10px;
+  font-weight: 600;
+  text-anchor: middle;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.offmap-chip-group {
+  cursor: pointer;
+}
+
+.offmap-chip {
+  fill: var(--bg-panel);
+  stroke: var(--border);
+  stroke-width: 1;
+  transition: stroke 0.15s;
+}
+
+.offmap-chip-group:hover .offmap-chip {
+  stroke: var(--accent);
+}
+
+.offmap-chip-selected {
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}
+
+.offmap-chip-label {
+  fill: var(--text);
+  font-size: 11px;
+  dominant-baseline: middle;
+  pointer-events: none;
+}
+
+.offmap-event-ring {
+  fill: none;
+  stroke: var(--accent);
+  stroke-opacity: 0.7;
+  stroke-width: 1.5;
+  animation: pulse 1.6s ease-out infinite;
+}
+
 /* ---------- Clone tree ---------- */
 
 .clone-tree {

@@ -9,6 +9,8 @@ export interface StarSystem {
   type: StarSystemType;
   /** First book the system appears in — used by the spoiler cap. */
   firstBook?: number;
+  /** 'offmap' systems render in the gutter overlay, not at their x/y coords. */
+  region?: 'galaxy' | 'offmap';
 }
 
 export type EntityKind = 'bob' | 'human' | 'alien';
