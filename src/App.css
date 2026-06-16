@@ -845,3 +845,97 @@
 .tree-filter input {
   accent-color: var(--accent);
 }
+
+/* ---------- Mobile responsive (≤ 720px) ---------- */
+
+@media (max-width: 720px) {
+  /* Let the page scroll vertically instead of locking to one screen */
+  #root {
+    height: auto;
+  }
+
+  .app {
+    height: auto;
+    min-height: 100dvh;
+  }
+
+  /* Stack map above panel */
+  .main {
+    flex-direction: column;
+  }
+
+  /* Give the map a fixed band so it has a real height without a bounded flex parent */
+  .galaxy-map {
+    flex: none;
+    height: 55vh;
+    min-height: 300px;
+  }
+
+  /* Full-width panel below the map */
+  .right-panel {
+    width: 100%;
+    flex: none;
+    border-left: none;
+    border-top: 1px solid var(--border);
+    min-height: 0;
+  }
+
+  /* Let panel content expand; page scrolls instead of inner scroll box */
+  .right-panel .info-panel {
+    overflow-y: visible;
+    flex: none;
+  }
+
+  /* Neutralize clone-tree inner scroll so page scrolls naturally */
+  .clone-tree {
+    overflow-y: visible;
+    flex: none;
+  }
+
+  /* Header controls wrap instead of overflowing */
+  .timeline-row {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* Slider gets its own full-width line */
+  .timeline-track-wrap {
+    flex: 1 1 100%;
+    order: 2;
+  }
+
+  /* Year readout doesn't force a fixed width */
+  .timeline-point {
+    min-width: 0;
+    align-items: flex-start;
+  }
+
+  /* Meta row wraps on small screens */
+  .timeline-meta {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* Description wraps instead of truncating */
+  .timeline-description {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: unset;
+  }
+
+  /* Filters wrap onto multiple lines if needed */
+  .timeline-filters {
+    flex-wrap: wrap;
+    gap: 10px 14px;
+  }
+
+  /* Comfortable tap targets for small buttons */
+  .timeline-btn {
+    padding: 6px 12px;
+  }
+
+  /* Adequate vertical padding for panel toggle tabs */
+  .panel-toggle-btn {
+    padding: 10px 0;
+  }
+}
