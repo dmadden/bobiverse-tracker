@@ -26,6 +26,8 @@ const CHIP_START_Y = 50;
 const CHIP_H = 28;
 const CHIP_GAP = 10;
 const CHIP_W = 136;
+const CHIP_DOT_CX = 14;
+const CHIP_LABEL_X = 26;
 
 interface GalaxyMapProps {
   systems: StarSystem[];
@@ -356,7 +358,7 @@ export function GalaxyMap({
               >
                 {hasEvent && (
                   <rect
-                    className="event-ring offmap-event-ring"
+                    className="event-ring"
                     x={chipX - 3}
                     y={chipY - 3}
                     width={CHIP_W + 6}
@@ -374,15 +376,15 @@ export function GalaxyMap({
                 />
                 <circle
                   className={`system-dot system-${s.type} ${isSelected ? 'system-selected' : ''}`}
-                  cx={chipX + 14}
+                  cx={chipX + CHIP_DOT_CX}
                   cy={center.y}
                   r={4}
                 />
                 {filters.showLabels && (
                   <text
                     className="offmap-chip-label"
-                    x={chipX + 26}
-                    y={center.y + 4}
+                    x={chipX + CHIP_LABEL_X}
+                    y={center.y}
                   >
                     {s.name}
                   </text>

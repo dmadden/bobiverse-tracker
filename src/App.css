@@ -633,14 +633,6 @@
   pointer-events: none;
 }
 
-.offmap-event-ring {
-  fill: none;
-  stroke: var(--accent);
-  stroke-opacity: 0.7;
-  stroke-width: 1.5;
-  animation: pulse 1.6s ease-out infinite;
-}
-
 /* ---------- Clone tree ---------- */
 
 .clone-tree {
