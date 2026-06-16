@@ -198,6 +198,7 @@ export default function App() {
         filters={filters}
         onFiltersChange={setFilters}
         eventsAtPoint={eventsAtPoint}
+        events={visibleEvents}
         seededBooks={seededBooks}
         maxBook={maxBook}
         onMaxBookChange={handleMaxBookChange}

@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import type { MapFilters, TimelineEvent, TimePoint } from '../types';
+import { primaryTypeForPoints } from '../utils/density';
 
 interface TimelineSliderProps {
   points: TimePoint[];
@@ -12,6 +13,7 @@ interface TimelineSliderProps {
   filters: MapFilters;
   onFiltersChange: (filters: MapFilters) => void;
   eventsAtPoint: TimelineEvent[];
+  events: TimelineEvent[];
   seededBooks: number[];
   maxBook: number;
   onMaxBookChange: (book: number) => void;
@@ -28,10 +30,13 @@ export function TimelineSlider({
   filters,
   onFiltersChange,
   eventsAtPoint,
+  events,
   seededBooks,
   maxBook,
   onMaxBookChange,
 }: TimelineSliderProps) {
+  const tickTypes = useMemo(() => primaryTypeForPoints(points, events), [points, events]);
+
   const bookOptions = useMemo(() => {
     const byKey = new Map<string, { book: number; part?: number }>();
     for (const p of points) {
@@ -76,14 +81,41 @@ export function TimelineSlider({
         >
           ▶
         </button>
-        <input
-          className="timeline-range"
-          type="range"
-          min={0}
-          max={points.length - 1}
-          value={index}
-          onChange={(e) => onIndexChange(Number(e.target.value))}
-        />
+        <div className="timeline-track-wrap">
+          <input
+            className="timeline-range"
+            type="range"
+            min={0}
+            max={points.length - 1}
+            value={index}
+            onChange={(e) => onIndexChange(Number(e.target.value))}
+          />
+          <div className="timeline-density">
+            {tickTypes.map((type, i) => {
+              const p = points[i];
+              const pct = points.length > 1 ? (i / (points.length - 1)) * 100 : 0;
+              const partLabel = p.part ? ` Pt ${p.part}` : '';
+              const label = `Book ${p.book}${partLabel} Ch ${p.chapter}`;
+              const classes = [
+                'density-tick',
+                type ? `density-tick-${type}` : '',
+                i === index ? 'density-tick-active' : '',
+              ]
+                .filter(Boolean)
+                .join(' ');
+              return (
+                <button
+                  key={i}
+                  className={classes}
+                  style={{ left: `${pct}%` }}
+                  onClick={() => onIndexChange(i)}
+                  title={label}
+                  aria-label={label}
+                />
+              );
+            })}
+          </div>
+        </div>
         <div className="timeline-jump" title="Jump to a specific book and chapter">
           <label className="timeline-jump-field">
             <span>Book</span>

@@ -43,9 +43,79 @@
   min-width: 40px;
 }
 
-.timeline-range {
+.timeline-track-wrap {
   flex: 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.timeline-range {
+  width: 100%;
   accent-color: var(--accent);
+}
+
+.timeline-density {
+  position: relative;
+  height: 10px;
+  margin-top: 2px;
+}
+
+.density-tick {
+  position: absolute;
+  width: 2px;
+  height: 6px;
+  transform: translateX(-50%);
+  background: var(--border);
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  border-radius: 1px;
+  opacity: 0.6;
+  transition: opacity 0.1s, height 0.1s;
+}
+
+.density-tick:hover {
+  opacity: 1;
+  height: 8px;
+}
+
+.density-tick-clone {
+  background: var(--lineage);
+  opacity: 0.7;
+}
+
+.density-tick-arrival {
+  background: var(--stationed);
+  opacity: 0.7;
+}
+
+.density-tick-departure,
+.density-tick-in-flight {
+  background: var(--flying);
+  opacity: 0.7;
+}
+
+.density-tick-battle {
+  background: #f56565;
+  opacity: 0.8;
+}
+
+.density-tick-discovery {
+  background: var(--accent);
+  opacity: 0.7;
+}
+
+.density-tick-stationed {
+  background: var(--text-muted);
+  opacity: 0.5;
+}
+
+.density-tick-active {
+  height: 10px;
+  opacity: 1;
+  outline: 1px solid var(--accent);
+  outline-offset: 1px;
 }
 
 .timeline-jump {
