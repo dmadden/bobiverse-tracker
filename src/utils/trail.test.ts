@@ -267,4 +267,39 @@ describe('buildTrail', () => {
     expect(result[2].x).toBeCloseTo(10 + progress * (4 - 10), 5);
     expect(result[2].y).toBeCloseTo(5 + progress * (3 - 5), 5);
   });
+
+  it('skips off-map systems (they live in a fixed gutter, not the map space)', () => {
+    const offmap: StarSystem = {
+      id: 'jabberwocky',
+      name: 'Jabberwocky',
+      x: 28,
+      y: 8,
+      type: 'unknown',
+      region: 'offmap',
+    };
+    const systems = new Map(systemById);
+    systems.set('jabberwocky', offmap);
+    const intervals: LocationInterval[] = [
+      {
+        bobId,
+        from: tp(1, 5, 2140),
+        to: tp(1, 10, 2145),
+        status: 'stationed',
+        locationId: 'sol',
+        originId: null,
+        destinationId: null,
+      },
+      {
+        bobId,
+        from: tp(1, 10, 2145),
+        to: null,
+        status: 'stationed',
+        locationId: 'jabberwocky',
+        originId: null,
+        destinationId: null,
+      },
+    ];
+    const result = buildTrail(bobId, intervals, systems, tp(1, 12, 2150));
+    expect(result).toEqual([{ x: 0, y: 0 }]);
+  });
 });

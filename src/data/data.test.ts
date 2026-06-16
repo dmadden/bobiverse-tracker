@@ -62,6 +62,24 @@ describe('data integrity', () => {
     expect(unknown).toEqual([]);
   });
 
+  it('has no parentId cycles', () => {
+    const parentOf = new Map(bobs.map((b) => [b.id, b.parentId]));
+    const cyclic: string[] = [];
+    for (const b of bobs) {
+      const seen = new Set<string>();
+      let current: string | null = b.id;
+      while (current !== null) {
+        if (seen.has(current)) {
+          cyclic.push(b.id);
+          break;
+        }
+        seen.add(current);
+        current = parentOf.get(current) ?? null;
+      }
+    }
+    expect(cyclic).toEqual([]);
+  });
+
   it('gives every bob at least one location interval', () => {
     const covered = new Set(locationIntervals.map((i) => i.bobId));
     const uncovered = bobs.filter((b) => !covered.has(b.id)).map((b) => b.id);

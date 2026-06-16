@@ -100,9 +100,12 @@ export function descendantsOf(bobId: string, bobs: Bob[]): string[] {
     childrenByParent.set(b.parentId, siblings);
   }
   const result: string[] = [];
+  const seen = new Set<string>([bobId]);
   const queue = [...(childrenByParent.get(bobId) ?? [])];
   while (queue.length > 0) {
     const id = queue.shift()!;
+    if (seen.has(id)) continue;
+    seen.add(id);
     result.push(id);
     queue.push(...(childrenByParent.get(id) ?? []));
   }
@@ -113,8 +116,10 @@ export function descendantsOf(bobId: string, bobs: Bob[]): string[] {
 export function lineageOf(bobId: string, bobs: Bob[]): string[] {
   const byId = new Map(bobs.map((b) => [b.id, b]));
   const ancestors: string[] = [];
+  const seen = new Set<string>([bobId]);
   let current = byId.get(bobId)?.parentId ?? null;
-  while (current !== null) {
+  while (current !== null && !seen.has(current)) {
+    seen.add(current);
     ancestors.push(current);
     current = byId.get(current)?.parentId ?? null;
   }

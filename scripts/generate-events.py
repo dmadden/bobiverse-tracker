@@ -539,7 +539,13 @@ def main():
                 loc = 'eta-leporis'
             else:
                 raise KeyError(f'unmapped location: {location}')
-            desc = EDITOR_NOTE.sub('', desc).replace("'", "\\'").strip()
+            desc = EDITOR_NOTE.sub('', desc).strip()
+            desc = (
+                desc.replace('\\', '\\\\')
+                .replace("'", "\\'")
+                .replace('\n', ' ')
+                .replace('\r', ' ')
+            )
             bobs = CHAPTER_BOBS[curation_key][ch]
             etype = CHAPTER_TYPES[curation_key].get(ch, 'stationed')
             part_id = f'p{part}' if part else ''

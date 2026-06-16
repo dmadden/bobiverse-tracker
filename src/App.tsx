@@ -65,7 +65,21 @@ function loadInitialState(): InitialAppState {
       ? pointForBookChapter(points, parsed.book, parsed.chapter, parsed.part)
       : points[0];
 
-  const selection: Selection = parsed.selection ?? null;
+  const sel = parsed.selection ?? null;
+  const visibleBobIds = new Set(
+    bobs.filter((b) => b.firstAppears.book <= maxBook).map((b) => b.id),
+  );
+  const visibleSystemIds = new Set(
+    starSystems.filter((s) => (s.firstBook ?? 1) <= maxBook).map((s) => s.id),
+  );
+  const selection: Selection =
+    sel === null
+      ? null
+      : sel.kind === 'bob' && visibleBobIds.has(sel.id)
+        ? sel
+        : sel.kind === 'system' && visibleSystemIds.has(sel.id)
+          ? sel
+          : null;
 
   return { maxBook, point, selection };
 }
@@ -168,13 +182,17 @@ export default function App() {
     return new Set(lineageOf(selection.id, visibleBobs));
   }, [selection, visibleBobs]);
 
+  // Names track the current chapter (bounded by the spoiler cap), so aliases
+  // like Riker->Will appear at the story moment, not the spoiler ceiling.
+  const aliasBook = Math.min(point.book, maxBook);
+
   const searchResults = useMemo(() => {
     if (!searchQuery.trim()) return [];
     const q = searchQuery.toLowerCase();
     return visibleBobs.filter((b) =>
-      nameAtPoint(b, maxBook).toLowerCase().includes(q),
+      nameAtPoint(b, aliasBook).toLowerCase().includes(q),
     );
-  }, [searchQuery, visibleBobs, maxBook]);
+  }, [searchQuery, visibleBobs, aliasBook]);
 
   useEffect(() => {
     const handleClick = (e: MouseEvent) => {
@@ -289,7 +307,7 @@ export default function App() {
                           setSearchQuery('');
                         }}
                       >
-                        {nameAtPoint(b, maxBook)}
+                        {nameAtPoint(b, aliasBook)}
                       </button>
                     </li>
                   ))}
@@ -333,6 +351,7 @@ export default function App() {
               eventsUpToPoint={pastEvents}
               onSelect={handleSelect}
               maxBook={maxBook}
+              point={point}
             />
           ) : (
             <CloneTree

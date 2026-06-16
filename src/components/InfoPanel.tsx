@@ -7,6 +7,7 @@ import type {
   Selection,
   StarSystem,
   TimelineEvent,
+  TimePoint,
 } from '../types';
 
 interface InfoPanelProps {
@@ -17,6 +18,7 @@ interface InfoPanelProps {
   eventsUpToPoint: TimelineEvent[];
   onSelect: (selection: Selection) => void;
   maxBook: number;
+  point: TimePoint;
 }
 
 export function InfoPanel({
@@ -27,7 +29,9 @@ export function InfoPanel({
   eventsUpToPoint,
   onSelect,
   maxBook,
+  point,
 }: InfoPanelProps) {
+  const aliasBook = Math.min(point.book, maxBook);
   const bobById = new Map(bobs.map((b) => [b.id, b]));
   const systemById = new Map(systems.map((s) => [s.id, s]));
   const resolvedById = new Map(resolved.map((r) => [r.bobId, r]));
@@ -45,7 +49,7 @@ export function InfoPanel({
     const parent = bob?.parentId != null ? bobById.get(bob.parentId) : null;
     const bobEvents = eventsUpToPoint.filter((e) => e.bobIds.includes(selection.id));
     const heading = (b: Bob) => {
-      const displayName = nameAtPoint(b, maxBook);
+      const displayName = nameAtPoint(b, aliasBook);
       return displayName !== b.name ? `${displayName} (formerly ${b.name})` : displayName;
     };
     body = bob ? (
@@ -56,7 +60,7 @@ export function InfoPanel({
           <dd>
             {parent ? (
               <button className="link" onClick={() => onSelect({ kind: 'bob', id: parent.id })}>
-                {nameAtPoint(parent, maxBook)}
+                {nameAtPoint(parent, aliasBook)}
               </button>
             ) : bob.generation === 0 ? (
               'None (original)'
@@ -116,7 +120,7 @@ export function InfoPanel({
               return (
                 <li key={r.bobId}>
                   <button className="link" onClick={() => onSelect({ kind: 'bob', id: r.bobId })}>
-                    {b ? nameAtPoint(b, maxBook) : r.bobId}
+                    {b ? nameAtPoint(b, aliasBook) : r.bobId}
                   </button>
                 </li>
               );
@@ -146,7 +150,7 @@ export function InfoPanel({
               return (
                 <li key={r.bobId}>
                   <button className="link" onClick={() => onSelect({ kind: 'bob', id: r.bobId })}>
-                    {b ? nameAtPoint(b, maxBook) : r.bobId}
+                    {b ? nameAtPoint(b, aliasBook) : r.bobId}
                   </button>
                 </li>
               );
@@ -163,7 +167,7 @@ export function InfoPanel({
               return (
                 <li key={r.bobId}>
                   <button className="link" onClick={() => onSelect({ kind: 'bob', id: r.bobId })}>
-                    {b ? nameAtPoint(b, maxBook) : r.bobId}
+                    {b ? nameAtPoint(b, aliasBook) : r.bobId}
                   </button>{' '}
                   <span className="muted">({systemName(r.locationId)})</span>
                 </li>

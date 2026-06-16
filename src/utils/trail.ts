@@ -19,15 +19,20 @@ export function buildTrail(
 
   const points: TrailPoint[] = [];
 
+  // Off-map systems live in a fixed gutter overlay, not the zoomed map space,
+  // so trail segments to/from them can't be drawn correctly here — skip them.
+  const onMap = (s: StarSystem | undefined): s is StarSystem =>
+    s !== undefined && s.region !== 'offmap';
+
   for (const iv of bobIntervals) {
     if (iv.status === 'stationed') {
       const system = iv.locationId !== null ? systemById.get(iv.locationId) : undefined;
-      if (!system) continue;
+      if (!onMap(system)) continue;
       points.push({ x: system.x, y: system.y });
     } else if (iv.status === 'in-flight') {
       const origin = iv.originId !== null ? systemById.get(iv.originId) : undefined;
       const dest = iv.destinationId !== null ? systemById.get(iv.destinationId) : undefined;
-      if (!origin || !dest) continue;
+      if (!onMap(origin) || !onMap(dest)) continue;
 
       points.push({ x: origin.x, y: origin.y });
 

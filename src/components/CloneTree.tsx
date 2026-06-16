@@ -19,7 +19,7 @@ interface CloneTreeProps {
 
 interface NodeProps {
   node: CloneTreeNode;
-  maxBook: number;
+  aliasBook: number;
   selectedId: string | null;
   onSelect: (sel: { kind: 'bob'; id: string }) => void;
   collapsed: Set<string>;
@@ -31,7 +31,7 @@ interface NodeProps {
 
 function TreeNode({
   node,
-  maxBook,
+  aliasBook,
   selectedId,
   onSelect,
   collapsed,
@@ -41,7 +41,7 @@ function TreeNode({
   onOpenDetails,
 }: NodeProps) {
   const { bob, children } = node;
-  const displayName = nameAtPoint(bob, maxBook);
+  const displayName = nameAtPoint(bob, aliasBook);
   const isSelected = bob.id === selectedId;
   const isCollapsed = collapsed.has(bob.id);
   const hasChildren = children.length > 0;
@@ -91,7 +91,7 @@ function TreeNode({
             <TreeNode
               key={child.bob.id}
               node={child}
-              maxBook={maxBook}
+              aliasBook={aliasBook}
               selectedId={selectedId}
               onSelect={onSelect}
               collapsed={collapsed}
@@ -119,6 +119,7 @@ export function CloneTree({
 }: CloneTreeProps) {
   const [collapsed, setCollapsed] = useState<Set<string>>(new Set());
   const [onlyExisting, setOnlyExisting] = useState(false);
+  const aliasBook = Math.min(point.book, maxBook);
 
   const filteredBobs = useMemo(
     () =>
@@ -179,7 +180,7 @@ export function CloneTree({
           <TreeNode
             key={node.bob.id}
             node={node}
-            maxBook={maxBook}
+            aliasBook={aliasBook}
             selectedId={selectedId}
             onSelect={onSelect}
             collapsed={collapsed}

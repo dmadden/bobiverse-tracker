@@ -252,7 +252,11 @@ export function GalaxyMap({
       const inLineage = lineageIds?.has(m.bob.id) ?? false;
       const statusClass = m.resolved.status === 'in-flight' ? 'bob-flying' : 'bob-stationed';
       const kindClass = isBob(m.bob) ? '' : `bob-kind-${m.bob.kind}`;
-      const name = nameAtPoint(m.bob, maxBook);
+      const name = nameAtPoint(m.bob, Math.min(point.book, maxBook));
+      const statusText =
+        m.resolved.status === 'in-flight'
+          ? `in flight (${Math.round((m.resolved.progress ?? 0) * 100)}%)`
+          : m.resolved.status;
       return (
         <g
           key={m.bob.id}
@@ -274,12 +278,7 @@ export function GalaxyMap({
               {name}
             </text>
           )}
-          <title>
-            {name} —{' '}
-            {m.resolved.status === 'in-flight'
-              ? `in flight (${Math.round((m.resolved.progress ?? 0) * 100)}%)`
-              : m.resolved.status}
-          </title>
+          <title>{`${name} — ${statusText}`}</title>
         </g>
       );
     });

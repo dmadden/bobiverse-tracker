@@ -98,6 +98,14 @@ describe('descendantsOf', () => {
   it('returns empty for a leaf', () => {
     expect(descendantsOf('garfield', family)).toEqual([]);
   });
+
+  it('terminates on a parentId cycle instead of looping forever', () => {
+    const cyclic: Bob[] = [
+      { id: 'a', name: 'A', kind: 'bob', parentId: 'b', generation: 1, firstAppears: tp(1, 1, 2100) },
+      { id: 'b', name: 'B', kind: 'bob', parentId: 'a', generation: 1, firstAppears: tp(1, 2, 2100) },
+    ];
+    expect(descendantsOf('a', cyclic).sort()).toEqual(['b']);
+  });
 });
 
 describe('latestPointIndexAtOrBefore', () => {
@@ -155,5 +163,13 @@ describe('pointForBookChapter', () => {
 describe('lineageOf', () => {
   it('includes self, ancestors, and descendants', () => {
     expect(lineageOf('bill', family).sort()).toEqual(['bill', 'bob', 'garfield']);
+  });
+
+  it('terminates on a parentId cycle instead of looping forever', () => {
+    const cyclic: Bob[] = [
+      { id: 'a', name: 'A', kind: 'bob', parentId: 'b', generation: 1, firstAppears: tp(1, 1, 2100) },
+      { id: 'b', name: 'B', kind: 'bob', parentId: 'a', generation: 1, firstAppears: tp(1, 2, 2100) },
+    ];
+    expect([...new Set(lineageOf('a', cyclic))].sort()).toEqual(['a', 'b']);
   });
 });
