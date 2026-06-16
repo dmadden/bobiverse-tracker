@@ -65,7 +65,7 @@ function loadInitialState(): InitialAppState {
       ? pointForBookChapter(points, parsed.book, parsed.chapter, parsed.part)
       : points[0];
 
-  const selection: Selection = parsed.selection !== undefined ? parsed.selection : null;
+  const selection: Selection = parsed.selection ?? null;
 
   return { maxBook, point, selection };
 }
@@ -104,7 +104,6 @@ export default function App() {
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
-    if (typeof history === 'undefined') return;
     const state = {
       book: point.book,
       part: point.part,

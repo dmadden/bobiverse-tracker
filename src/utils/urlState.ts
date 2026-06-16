@@ -19,6 +19,12 @@ export function serializeState(state: AppUrlState): string {
   return params.toString();
 }
 
+function parseNumeric(raw: string | null): number | undefined {
+  if (raw === null || raw.trim() === '') return undefined;
+  const value = Number(raw);
+  return Number.isFinite(value) ? value : undefined;
+}
+
 export function parseState(hash: string): Partial<AppUrlState> | null {
   try {
     if (!hash.trim()) return null;
@@ -26,34 +32,22 @@ export function parseState(hash: string): Partial<AppUrlState> | null {
     const result: Partial<AppUrlState> = {};
     let hasValid = false;
 
-    const rawB = params.get('b');
-    if (rawB !== null) {
-      const book = Number(rawB);
-      if (!isNaN(book)) { result.book = book; hasValid = true; }
-    }
+    const book = parseNumeric(params.get('b'));
+    if (book !== undefined) { result.book = book; hasValid = true; }
 
-    const rawP = params.get('p');
-    if (rawP !== null) {
-      const part = Number(rawP);
-      if (!isNaN(part)) result.part = part;
-    }
+    const part = parseNumeric(params.get('p'));
+    if (part !== undefined) result.part = part;
 
-    const rawC = params.get('c');
-    if (rawC !== null) {
-      const chapter = Number(rawC);
-      if (!isNaN(chapter)) { result.chapter = chapter; hasValid = true; }
-    }
+    const chapter = parseNumeric(params.get('c'));
+    if (chapter !== undefined) { result.chapter = chapter; hasValid = true; }
 
-    const rawMax = params.get('max');
-    if (rawMax !== null) {
-      const maxBook = Number(rawMax);
-      if (!isNaN(maxBook)) { result.maxBook = maxBook; hasValid = true; }
-    }
+    const maxBook = parseNumeric(params.get('max'));
+    if (maxBook !== undefined) { result.maxBook = maxBook; hasValid = true; }
 
     const selKind = params.get('selKind');
     const selId = params.get('selId');
     if (selKind === 'bob' || selKind === 'system') {
-      if (selId && selId.length > 0) {
+      if (selId !== null && selId !== '') {
         result.selection = { kind: selKind, id: selId };
       }
     } else if (!selKind && !selId && hasValid) {

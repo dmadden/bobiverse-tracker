@@ -118,6 +118,13 @@ describe('parseState', () => {
     }
   });
 
+  it('does not set book for an empty-string numeric value', () => {
+    expect(() => parseState('b=&c=5')).not.toThrow();
+    const result = parseState('b=&c=5');
+    expect(result?.book).toBeUndefined();
+    expect(result?.chapter).toBe(5);
+  });
+
   it('does not include selection when selKind is invalid', () => {
     const result = parseState('b=1&c=5&max=2&selKind=alien&selId=foo');
     expect(result?.selection).toBeUndefined();
