@@ -199,6 +199,7 @@ export function GalaxyMap({
           const isSelected = selectedBobId === m.bob.id;
           const inLineage = lineageIds?.has(m.bob.id) ?? false;
           const statusClass = m.resolved.status === 'in-flight' ? 'bob-flying' : 'bob-stationed';
+          const kindClass = m.bob.kind !== 'bob' ? `bob-kind-${m.bob.kind}` : '';
           return (
             <g
               key={m.bob.id}
@@ -210,7 +211,7 @@ export function GalaxyMap({
               }}
             >
               <circle
-                className={`bob-dot ${statusClass} ${isSelected ? 'bob-selected' : ''} ${
+                className={`bob-dot ${statusClass} ${kindClass} ${isSelected ? 'bob-selected' : ''} ${
                   !isSelected && inLineage ? 'bob-lineage' : ''
                 }`}
                 r={isSelected ? 6 : 4.5}

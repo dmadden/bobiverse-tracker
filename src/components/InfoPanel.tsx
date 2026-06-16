@@ -68,6 +68,8 @@ export function InfoPanel({
               'Unknown'
             )}
           </dd>
+          <dt>Type</dt>
+          <dd>{bob.kind.charAt(0).toUpperCase() + bob.kind.slice(1)}</dd>
           <dt>Generation</dt>
           <dd>{bob.generation ?? 'Unknown'}</dd>
           <dt>Status</dt>

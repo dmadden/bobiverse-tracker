@@ -5,8 +5,8 @@ import { resolveBobLocations, inFlightProgress, clusterOffsets } from './interpo
 const tp = (book: number, chapter: number, year: number): TimePoint => ({ book, chapter, year });
 
 const bobs: Bob[] = [
-  { id: 'bob', name: 'Bob', parentId: null, generation: 0, firstAppears: tp(1, 2, 2133) },
-  { id: 'riker', name: 'Riker', parentId: 'bob', generation: 1, firstAppears: tp(1, 17, 2145) },
+  { id: 'bob', name: 'Bob', kind: 'bob', parentId: null, generation: 0, firstAppears: tp(1, 2, 2133) },
+  { id: 'riker', name: 'Riker', kind: 'bob', parentId: 'bob', generation: 1, firstAppears: tp(1, 17, 2145) },
 ];
 
 const intervals: LocationInterval[] = [
@@ -90,6 +90,7 @@ describe('resolveBobLocations', () => {
     const orphan: Bob = {
       id: 'orphan',
       name: 'Orphan',
+      kind: 'bob',
       parentId: null,
       generation: 0,
       firstAppears: tp(1, 1, 2016),

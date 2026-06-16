@@ -84,10 +84,10 @@ describe('eventsUpTo', () => {
 });
 
 const family: Bob[] = [
-  { id: 'bob', name: 'Bob', parentId: null, generation: 0, firstAppears: tp(1, 2, 2133) },
-  { id: 'bill', name: 'Bill', parentId: 'bob', generation: 1, firstAppears: tp(1, 17, 2145) },
-  { id: 'riker', name: 'Riker', parentId: 'bob', generation: 1, firstAppears: tp(1, 17, 2145) },
-  { id: 'garfield', name: 'Garfield', parentId: 'bill', generation: 2, firstAppears: tp(1, 32, 2158) },
+  { id: 'bob', name: 'Bob', kind: 'bob', parentId: null, generation: 0, firstAppears: tp(1, 2, 2133) },
+  { id: 'bill', name: 'Bill', kind: 'bob', parentId: 'bob', generation: 1, firstAppears: tp(1, 17, 2145) },
+  { id: 'riker', name: 'Riker', kind: 'bob', parentId: 'bob', generation: 1, firstAppears: tp(1, 17, 2145) },
+  { id: 'garfield', name: 'Garfield', kind: 'bob', parentId: 'bill', generation: 2, firstAppears: tp(1, 32, 2158) },
 ];
 
 describe('descendantsOf', () => {

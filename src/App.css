@@ -270,6 +270,14 @@
   fill: var(--flying);
 }
 
+.bob-kind-human {
+  fill: #7fb3ff;
+}
+
+.bob-kind-alien {
+  fill: #67e8c9;
+}
+
 .bob-lineage {
   stroke: var(--lineage);
   stroke-width: 2;

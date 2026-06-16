@@ -7,6 +7,7 @@ export const bobs: Bob[] = [
   {
     id: 'bob',
     name: 'Bob',
+    kind: 'bob',
     parentId: null,
     generation: 0,
     firstAppears: { year: 2016, month: 'Jul', book: 1, chapter: 1 },
@@ -14,6 +15,7 @@ export const bobs: Bob[] = [
   {
     id: 'riker',
     name: 'Riker',
+    kind: 'bob',
     parentId: 'bob',
     generation: 1,
     firstAppears: { year: 2145, month: 'Jul', book: 1, chapter: 17 },
@@ -21,6 +23,7 @@ export const bobs: Bob[] = [
   {
     id: 'bill',
     name: 'Bill',
+    kind: 'bob',
     parentId: 'bob',
     generation: 1,
     firstAppears: { year: 2145, month: 'Jul', book: 1, chapter: 17 },
@@ -28,6 +31,7 @@ export const bobs: Bob[] = [
   {
     id: 'milo',
     name: 'Milo',
+    kind: 'bob',
     parentId: 'bob',
     generation: 1,
     firstAppears: { year: 2145, month: 'Jul', book: 1, chapter: 17 },
@@ -35,6 +39,7 @@ export const bobs: Bob[] = [
   {
     id: 'mario',
     name: 'Mario',
+    kind: 'bob',
     parentId: 'bob',
     generation: 1,
     firstAppears: { year: 2145, month: 'Jul', book: 1, chapter: 17 },
@@ -42,6 +47,7 @@ export const bobs: Bob[] = [
   {
     id: 'garfield',
     name: 'Garfield',
+    kind: 'bob',
     parentId: 'bill',
     generation: 2,
     firstAppears: { year: 2145, month: 'Dec', book: 1, chapter: 20 },
@@ -49,6 +55,7 @@ export const bobs: Bob[] = [
   {
     id: 'homer',
     name: 'Homer',
+    kind: 'bob',
     parentId: 'riker',
     generation: 2,
     firstAppears: { year: 2145, month: 'Dec', book: 1, chapter: 20 },
@@ -56,6 +63,7 @@ export const bobs: Bob[] = [
   {
     id: 'calvin',
     name: 'Calvin',
+    kind: 'bob',
     parentId: 'bill',
     generation: 2,
     firstAppears: { year: 2150, month: 'Sep', book: 1, chapter: 22 },
@@ -63,6 +71,7 @@ export const bobs: Bob[] = [
   {
     id: 'goku',
     name: 'Goku',
+    kind: 'bob',
     parentId: 'bill',
     generation: 2,
     firstAppears: { year: 2150, month: 'Sep', book: 1, chapter: 22 },
@@ -70,6 +79,7 @@ export const bobs: Bob[] = [
   {
     id: 'linus',
     name: 'Linus',
+    kind: 'bob',
     parentId: 'bill',
     generation: 2,
     firstAppears: { year: 2150, month: 'Sep', book: 1, chapter: 22 },
@@ -77,6 +87,7 @@ export const bobs: Bob[] = [
   {
     id: 'charles',
     name: 'Charles',
+    kind: 'bob',
     parentId: 'riker',
     generation: 2,
     firstAppears: { year: 2158, month: 'Jan', book: 1, chapter: 31 },
@@ -84,6 +95,7 @@ export const bobs: Bob[] = [
   {
     id: 'arthur',
     name: 'Arthur',
+    kind: 'bob',
     parentId: 'riker',
     generation: 2,
     firstAppears: { year: 2158, month: 'Jan', book: 1, chapter: 31 },
@@ -91,6 +103,7 @@ export const bobs: Bob[] = [
   {
     id: 'marvin',
     name: 'Marvin',
+    kind: 'bob',
     parentId: 'bob',
     generation: 1,
     firstAppears: { year: 2165, month: 'Apr', book: 1, chapter: 30 },
@@ -98,6 +111,7 @@ export const bobs: Bob[] = [
   {
     id: 'luke',
     name: 'Luke',
+    kind: 'bob',
     parentId: 'bob',
     generation: 1,
     firstAppears: { year: 2165, month: 'Apr', book: 1, chapter: 30 },
@@ -105,6 +119,7 @@ export const bobs: Bob[] = [
   {
     id: 'bender',
     name: 'Bender',
+    kind: 'bob',
     parentId: 'bob',
     generation: 1,
     firstAppears: { year: 2165, month: 'Apr', book: 1, chapter: 30 },
@@ -112,6 +127,7 @@ export const bobs: Bob[] = [
   {
     id: 'henry',
     name: 'Henry Roberts',
+    kind: 'human',
     parentId: null,
     generation: 0,
     firstAppears: { year: 2165, month: 'Apr', book: 1, chapter: 40 },
@@ -119,6 +135,7 @@ export const bobs: Bob[] = [
   {
     id: 'bart',
     name: 'Bart',
+    kind: 'bob',
     parentId: 'calvin',
     generation: 3,
     firstAppears: { year: 2165, month: 'Jan', book: 1, chapter: 45 },
@@ -126,6 +143,7 @@ export const bobs: Bob[] = [
   {
     id: 'ralph',
     name: 'Ralph',
+    kind: 'bob',
     parentId: 'riker',
     generation: 2,
     firstAppears: { year: 2170, month: 'Oct', book: 1, chapter: 54 },
@@ -133,6 +151,7 @@ export const bobs: Bob[] = [
   {
     id: 'bert',
     name: 'Bert',
+    kind: 'bob',
     parentId: 'riker',
     generation: 2,
     firstAppears: { year: 2171, month: 'Apr', book: 1, chapter: 58 },
@@ -140,6 +159,7 @@ export const bobs: Bob[] = [
   {
     id: 'ernie',
     name: 'Ernie',
+    kind: 'bob',
     parentId: 'riker',
     generation: 2,
     firstAppears: { year: 2171, month: 'Apr', book: 1, chapter: 58 },
@@ -147,6 +167,7 @@ export const bobs: Bob[] = [
   {
     id: 'howard',
     name: 'Howard',
+    kind: 'bob',
     parentId: 'charles',
     generation: 3,
     firstAppears: { year: 2171, month: 'Apr', book: 1, chapter: 58 },
@@ -154,6 +175,7 @@ export const bobs: Bob[] = [
   {
     id: 'khan',
     name: 'Khan',
+    kind: 'bob',
     parentId: 'bill',
     generation: 2,
     firstAppears: { year: 2185, month: 'Apr', book: 1, chapter: 60 },
@@ -161,6 +183,7 @@ export const bobs: Bob[] = [
   {
     id: 'hannibal',
     name: 'Hannibal',
+    kind: 'bob',
     parentId: 'bill',
     generation: 2,
     firstAppears: { year: 2185, month: 'Apr', book: 1, chapter: 60 },
@@ -168,6 +191,7 @@ export const bobs: Bob[] = [
   {
     id: 'tom',
     name: 'Tom',
+    kind: 'bob',
     parentId: 'bill',
     generation: 2,
     firstAppears: { year: 2185, month: 'Apr', book: 1, chapter: 60 },
@@ -175,6 +199,7 @@ export const bobs: Bob[] = [
   {
     id: 'barney',
     name: 'Barney',
+    kind: 'bob',
     parentId: 'bill',
     generation: 2,
     firstAppears: { year: 2185, month: 'Apr', book: 1, chapter: 60 },
@@ -182,6 +207,7 @@ export const bobs: Bob[] = [
   {
     id: 'fred',
     name: 'Fred',
+    kind: 'bob',
     parentId: 'bill',
     generation: 2,
     firstAppears: { year: 2185, month: 'Apr', book: 1, chapter: 60 },
@@ -189,6 +215,7 @@ export const bobs: Bob[] = [
   {
     id: 'kyle-jackson',
     name: 'Kyle/Jackson',
+    kind: 'bob',
     parentId: 'bill',
     generation: 2,
     firstAppears: { year: 2185, month: 'Apr', book: 1, chapter: 60 },
@@ -196,6 +223,7 @@ export const bobs: Bob[] = [
   {
     id: 'ned-hector',
     name: 'Ned/Hector',
+    kind: 'bob',
     parentId: 'bill',
     generation: 2,
     firstAppears: { year: 2185, month: 'Apr', book: 1, chapter: 60 },
@@ -203,6 +231,7 @@ export const bobs: Bob[] = [
   {
     id: 'elmer',
     name: 'Elmer',
+    kind: 'bob',
     parentId: 'bill',
     generation: 2,
     firstAppears: { year: 2185, month: 'Apr', book: 1, chapter: 60 },
@@ -212,6 +241,7 @@ export const bobs: Bob[] = [
   {
     id: 'mulder',
     name: 'Mulder',
+    kind: 'bob',
     parentId: 'bill',
     generation: 2,
     firstAppears: { year: 2170, month: 'Oct', book: 2, chapter: 4 },
@@ -219,6 +249,7 @@ export const bobs: Bob[] = [
   {
     id: 'skinner',
     name: 'Skinner',
+    kind: 'bob',
     parentId: 'mulder',
     generation: 3,
     firstAppears: { year: 2170, month: 'Oct', book: 2, chapter: 4 },
@@ -226,6 +257,7 @@ export const bobs: Bob[] = [
   {
     id: 'jonny',
     name: 'Jonny',
+    kind: 'bob',
     parentId: 'mulder',
     generation: 3,
     firstAppears: { year: 2170, month: 'Oct', book: 2, chapter: 4 },
@@ -233,6 +265,7 @@ export const bobs: Bob[] = [
   {
     id: 'sam',
     name: 'Sam',
+    kind: 'bob',
     parentId: 'riker',
     generation: 2,
     firstAppears: { year: 2171, month: 'Jul', book: 2, chapter: 7 },
@@ -240,6 +273,7 @@ export const bobs: Bob[] = [
   {
     id: 'pete',
     name: 'Pete',
+    kind: 'bob',
     parentId: 'bob',
     generation: 1,
     firstAppears: { year: 2174, month: 'Mar', book: 2, chapter: 24 },
@@ -247,6 +281,7 @@ export const bobs: Bob[] = [
   {
     id: 'victor',
     name: 'Victor',
+    kind: 'bob',
     parentId: 'bob',
     generation: 1,
     firstAppears: { year: 2174, month: 'Mar', book: 2, chapter: 24 },
@@ -254,6 +289,7 @@ export const bobs: Bob[] = [
   {
     id: 'bashful',
     name: 'Bashful',
+    kind: 'bob',
     parentId: 'mario',
     generation: 2,
     firstAppears: { year: 2180, month: 'May', book: 2, chapter: 13 },
@@ -261,6 +297,7 @@ export const bobs: Bob[] = [
   {
     id: 'dopey',
     name: 'Dopey',
+    kind: 'bob',
     parentId: 'mario',
     generation: 2,
     firstAppears: { year: 2180, month: 'May', book: 2, chapter: 13 },
@@ -268,6 +305,7 @@ export const bobs: Bob[] = [
   {
     id: 'sleepy',
     name: 'Sleepy',
+    kind: 'bob',
     parentId: 'mario',
     generation: 2,
     firstAppears: { year: 2180, month: 'May', book: 2, chapter: 13 },
@@ -275,6 +313,7 @@ export const bobs: Bob[] = [
   {
     id: 'hungry',
     name: 'Hungry',
+    kind: 'bob',
     parentId: 'mario',
     generation: 2,
     firstAppears: { year: 2180, month: 'May', book: 2, chapter: 13 },
@@ -282,6 +321,7 @@ export const bobs: Bob[] = [
   {
     id: 'hal',
     name: 'Hal',
+    kind: 'bob',
     parentId: 'mario',
     generation: 2,
     firstAppears: { year: 2188, month: 'May', book: 2, chapter: 38 },
@@ -289,6 +329,7 @@ export const bobs: Bob[] = [
   {
     id: 'loki',
     name: 'Loki',
+    kind: 'bob',
     parentId: 'khan',
     generation: 3,
     firstAppears: { year: 2185, month: 'Jun', book: 2, chapter: 34 },
@@ -296,6 +337,7 @@ export const bobs: Bob[] = [
   {
     id: 'jeffery',
     name: 'Jeffery',
+    kind: 'bob',
     parentId: 'bill',
     generation: 2,
     firstAppears: { year: 2195, month: 'Nov', book: 2, chapter: 50 },
@@ -303,6 +345,7 @@ export const bobs: Bob[] = [
   {
     id: 'milton',
     name: 'Milton',
+    kind: 'bob',
     parentId: 'bill',
     generation: 2,
     firstAppears: { year: 2195, month: 'Nov', book: 2, chapter: 50 },
@@ -310,6 +353,7 @@ export const bobs: Bob[] = [
   {
     id: 'zeke',
     name: 'Zeke',
+    kind: 'bob',
     parentId: 'bill',
     generation: 2,
     firstAppears: { year: 2195, month: 'Nov', book: 2, chapter: 50 },
@@ -317,6 +361,7 @@ export const bobs: Bob[] = [
   {
     id: 'verne',
     name: 'Verne',
+    kind: 'bob',
     parentId: 'bill',
     generation: 2,
     firstAppears: { year: 2195, month: 'Nov', book: 2, chapter: 50 },
@@ -324,6 +369,7 @@ export const bobs: Bob[] = [
   {
     id: 'surly',
     name: 'Surly',
+    kind: 'bob',
     parentId: 'bill',
     generation: 2,
     firstAppears: { year: 2195, month: 'Nov', book: 2, chapter: 50 },
@@ -331,6 +377,7 @@ export const bobs: Bob[] = [
   {
     id: 'hank',
     name: 'Hank',
+    kind: 'bob',
     parentId: 'bill',
     generation: 2,
     firstAppears: { year: 2195, month: 'Nov', book: 2, chapter: 50 },
@@ -338,6 +385,7 @@ export const bobs: Bob[] = [
   {
     id: 'rudy',
     name: 'Rudy',
+    kind: 'bob',
     parentId: 'riker',
     generation: 2,
     firstAppears: { year: 2190, month: 'Feb', book: 2, chapter: 46 },
@@ -345,6 +393,7 @@ export const bobs: Bob[] = [
   {
     id: 'edwin',
     name: 'Edwin',
+    kind: 'bob',
     parentId: 'riker',
     generation: 2,
     firstAppears: { year: 2190, month: 'Feb', book: 2, chapter: 46 },
@@ -354,6 +403,7 @@ export const bobs: Bob[] = [
   {
     id: 'marcus',
     name: 'Marcus',
+    kind: 'bob',
     parentId: null,
     generation: null,
     firstAppears: { year: 2195, month: 'Mar', book: 2, chapter: 49 },
@@ -361,6 +411,7 @@ export const bobs: Bob[] = [
   {
     id: 'monty',
     name: 'Monty',
+    kind: 'bob',
     parentId: null,
     generation: null,
     firstAppears: { year: 2195, month: 'Mar', book: 2, chapter: 49 },
@@ -368,6 +419,7 @@ export const bobs: Bob[] = [
   {
     id: 'dexter',
     name: 'Dexter',
+    kind: 'bob',
     parentId: null,
     generation: null,
     firstAppears: { year: 2195, month: 'Apr', book: 2, chapter: 51 },
@@ -375,6 +427,7 @@ export const bobs: Bob[] = [
   {
     id: 'claude',
     name: 'Claude',
+    kind: 'bob',
     parentId: 'mario',
     generation: 2,
     firstAppears: { year: 2205, month: 'Apr', book: 2, chapter: 59 },
@@ -382,6 +435,7 @@ export const bobs: Bob[] = [
   {
     id: 'jacques',
     name: 'Jacques',
+    kind: 'bob',
     parentId: 'mario',
     generation: 2,
     firstAppears: { year: 2205, month: 'Apr', book: 2, chapter: 59 },
@@ -389,6 +443,7 @@ export const bobs: Bob[] = [
   {
     id: 'oliver',
     name: 'Oliver',
+    kind: 'bob',
     parentId: 'bill',
     generation: 2,
     firstAppears: { year: 2205, month: 'Sep', book: 2, chapter: 61 },
@@ -396,6 +451,7 @@ export const bobs: Bob[] = [
   {
     id: 'phineas',
     name: 'Phineas',
+    kind: 'bob',
     parentId: 'jacques',
     generation: 3,
     firstAppears: { year: 2217, month: 'Feb', book: 2, chapter: 73 },
@@ -403,6 +459,7 @@ export const bobs: Bob[] = [
   {
     id: 'ferb',
     name: 'Ferb',
+    kind: 'bob',
     parentId: 'jacques',
     generation: 3,
     firstAppears: { year: 2217, month: 'Feb', book: 2, chapter: 73 },
@@ -412,6 +469,7 @@ export const bobs: Bob[] = [
   {
     id: 'icarus',
     name: 'Icarus',
+    kind: 'bob',
     parentId: 'bill',
     generation: 2,
     firstAppears: { year: 2223, month: 'Jan', book: 3, chapter: 6 },
@@ -419,6 +477,7 @@ export const bobs: Bob[] = [
   {
     id: 'daedalus',
     name: 'Daedalus',
+    kind: 'bob',
     parentId: 'bill',
     generation: 2,
     firstAppears: { year: 2223, month: 'Jan', book: 3, chapter: 6 },
@@ -428,6 +487,7 @@ export const bobs: Bob[] = [
   {
     id: 'mack',
     name: 'Mack',
+    kind: 'bob',
     parentId: null,
     generation: null,
     firstAppears: { year: 2220, month: 'Oct', book: 3, chapter: 18 },
@@ -435,6 +495,7 @@ export const bobs: Bob[] = [
   {
     id: 'isaac',
     name: 'Isaac',
+    kind: 'bob',
     parentId: null,
     generation: null,
     firstAppears: { year: 2220, month: 'Oct', book: 3, chapter: 18 },
@@ -442,6 +503,7 @@ export const bobs: Bob[] = [
   {
     id: 'jack',
     name: 'Jack',
+    kind: 'bob',
     parentId: null,
     generation: null,
     firstAppears: { year: 2220, month: 'Oct', book: 3, chapter: 18 },
@@ -449,6 +511,7 @@ export const bobs: Bob[] = [
   {
     id: 'owen',
     name: 'Owen',
+    kind: 'bob',
     parentId: null,
     generation: null,
     firstAppears: { year: 2220, month: 'Oct', book: 3, chapter: 18 },
@@ -457,6 +520,7 @@ export const bobs: Bob[] = [
   {
     id: 'herschel',
     name: 'Herschel',
+    kind: 'bob',
     parentId: null,
     generation: 8,
     firstAppears: { year: 2227, month: 'Mar', book: 3, chapter: 22 },
@@ -464,6 +528,7 @@ export const bobs: Bob[] = [
   {
     id: 'neil',
     name: 'Neil',
+    kind: 'bob',
     parentId: null,
     generation: 8,
     firstAppears: { year: 2227, month: 'Mar', book: 3, chapter: 22 },
@@ -472,6 +537,7 @@ export const bobs: Bob[] = [
   {
     id: 'bridget',
     name: 'Bridget',
+    kind: 'human',
     parentId: null,
     generation: 0,
     firstAppears: { year: 2220, month: 'Oct', book: 3, chapter: 41 },
@@ -483,6 +549,7 @@ export const bobs: Bob[] = [
   {
     id: 'jeremy',
     name: 'Jeremy (Morlock)',
+    kind: 'bob',
     parentId: null,
     generation: null,
     firstAppears: { year: 2331, month: 'Sep', book: 4, part: 1, chapter: 3 },
@@ -490,6 +557,7 @@ export const bobs: Bob[] = [
   {
     id: 'conan',
     name: 'Conan',
+    kind: 'bob',
     parentId: null,
     generation: null,
     firstAppears: { year: 2333, month: 'Jun', book: 4, part: 1, chapter: 7 },
@@ -497,6 +565,7 @@ export const bobs: Bob[] = [
   {
     id: 'gandalf',
     name: 'Gandalf',
+    kind: 'bob',
     parentId: null,
     generation: null,
     firstAppears: { year: 2333, month: 'Aug', book: 4, part: 1, chapter: 9 },
@@ -504,6 +573,7 @@ export const bobs: Bob[] = [
   {
     id: 'hugh',
     name: 'Hugh',
+    kind: 'bob',
     parentId: null,
     generation: null,
     firstAppears: { year: 2333, month: 'Aug', book: 4, part: 1, chapter: 9 },
@@ -511,6 +581,7 @@ export const bobs: Bob[] = [
   {
     id: 'locutus',
     name: 'Locutus',
+    kind: 'bob',
     parentId: null,
     generation: null,
     firstAppears: { year: 2333, month: 'Aug', book: 4, part: 1, chapter: 9 },
@@ -518,6 +589,7 @@ export const bobs: Bob[] = [
   {
     id: 'kevin',
     name: 'Kevin',
+    kind: 'bob',
     parentId: null,
     generation: null,
     firstAppears: { year: 2334, month: 'Aug', book: 4, part: 2, chapter: 17 },
@@ -525,6 +597,7 @@ export const bobs: Bob[] = [
   {
     id: 'lenny',
     name: 'Lenny',
+    kind: 'bob',
     parentId: null,
     generation: null,
     firstAppears: { year: 2334, month: 'Sep', book: 4, part: 2, chapter: 24 },
@@ -534,6 +607,7 @@ export const bobs: Bob[] = [
   {
     id: 'gunther',
     name: 'Gunther',
+    kind: 'alien',
     parentId: null,
     generation: 0,
     firstAppears: { year: 2321, month: 'Oct', book: 5, chapter: 43 },
@@ -541,6 +615,7 @@ export const bobs: Bob[] = [
   {
     id: 'theresa',
     name: 'Theresa',
+    kind: 'alien',
     parentId: null,
     generation: 0,
     firstAppears: { year: 2340, month: 'Mar', book: 5, chapter: 16 },
@@ -548,6 +623,7 @@ export const bobs: Bob[] = [
   {
     id: 'george',
     name: 'George',
+    kind: 'bob',
     parentId: null,
     generation: null,
     firstAppears: { year: 2342, month: 'Mar', book: 5, chapter: 32 },
@@ -555,6 +631,7 @@ export const bobs: Bob[] = [
   {
     id: 'xavier',
     name: 'Xavier',
+    kind: 'bob',
     parentId: null,
     generation: null,
     firstAppears: { year: 2342, month: 'Aug', book: 5, chapter: 26 },
@@ -562,6 +639,7 @@ export const bobs: Bob[] = [
   {
     id: 'mud',
     name: 'Mud',
+    kind: 'bob',
     parentId: null,
     generation: null,
     firstAppears: { year: 2345, month: 'Jan', book: 5, chapter: 67 },

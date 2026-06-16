@@ -11,9 +11,12 @@ export interface StarSystem {
   firstBook?: number;
 }
 
+export type EntityKind = 'bob' | 'human' | 'alien';
+
 export interface Bob {
   id: string;
   name: string;
+  kind: EntityKind;
   /** id of the Bob that cloned this one; null when original or unknown. */
   parentId: string | null;
   /** Clone-tree depth; null when the books don't say. */
