@@ -839,3 +839,17 @@
 .tree-card-link:hover {
   opacity: 0.8;
 }
+
+.tree-filter {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--text-muted);
+  font-size: 12px;
+  cursor: pointer;
+  margin-bottom: 8px;
+}
+
+.tree-filter input {
+  accent-color: var(--accent);
+}

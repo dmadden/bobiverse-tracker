@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { select } from 'd3-selection';
 import { zoom, zoomIdentity, type ZoomBehavior, type ZoomTransform } from 'd3-zoom';
 import { clusterOffsets } from '../utils/interpolation';
@@ -43,6 +43,7 @@ interface GalaxyMapProps {
   point: TimePoint;
   intervals: LocationInterval[];
   follow: boolean;
+  focusNonce: number;
 }
 
 interface BobMarker {
@@ -77,11 +78,14 @@ export function GalaxyMap({
   point,
   intervals,
   follow,
+  focusNonce,
 }: GalaxyMapProps) {
   const svgRef = useRef<SVGSVGElement>(null);
   const zoomRef = useRef<ZoomBehavior<SVGSVGElement, unknown> | undefined>(undefined);
   const transformRef = useRef<ZoomTransform>(zoomIdentity);
   const [transform, setTransform] = useState<ZoomTransform>(zoomIdentity);
+  const markersRef = useRef<BobMarker[]>([]);
+  const selectionRef = useRef<Selection>(null);
 
   useEffect(() => {
     const svg = svgRef.current;
@@ -203,8 +207,16 @@ export function GalaxyMap({
     return { galaxyMarkers, offmapMarkers, flightPaths };
   }, [resolved, systemById, bobById, lineageIds, filters.lineageOnly, offmapChipCenterById]);
 
+  useLayoutEffect(() => {
+    markersRef.current = galaxyMarkers;
+  });
+
   const selectedBobId = selection?.kind === 'bob' ? selection.id : null;
   const selectedSystemId = selection?.kind === 'system' ? selection.id : null;
+
+  useLayoutEffect(() => {
+    selectionRef.current = selection;
+  });
 
   const trailPoints = useMemo(() => {
     if (!selectedBobId) return null;
@@ -223,6 +235,20 @@ export function GalaxyMap({
     const t = zoomIdentity.translate(VIEW_W / 2 - marker.x * k, VIEW_H / 2 - marker.y * k).scale(k);
     select(svg).call(zoomBehavior.transform, t);
   }, [follow, selectedBobId, galaxyMarkers]);
+
+  useEffect(() => {
+    const sel = selectionRef.current;
+    const bobId = sel?.kind === 'bob' ? sel.id : null;
+    if (!bobId) return;
+    const svg = svgRef.current;
+    const zoomBehavior = zoomRef.current;
+    if (!svg || !zoomBehavior) return;
+    const marker = markersRef.current.find((m) => m.bob.id === bobId);
+    if (!marker) return;
+    const k = transformRef.current.k;
+    const t = zoomIdentity.translate(VIEW_W / 2 - marker.x * k, VIEW_H / 2 - marker.y * k).scale(k);
+    select(svg).call(zoomBehavior.transform, t);
+  }, [focusNonce]);
 
   function renderBobMarkers(markerList: BobMarker[], showBobLabels: boolean) {
     return markerList.map((m) => {

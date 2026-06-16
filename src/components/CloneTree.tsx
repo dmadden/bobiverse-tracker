@@ -3,7 +3,8 @@ import { kindLabel, nameAtPoint } from '../utils/entities';
 import { describeLocation } from '../utils/status';
 import { buildCloneTree } from '../utils/cloneTree';
 import type { CloneTreeNode } from '../utils/cloneTree';
-import type { Bob, ResolvedBobLocation, StarSystem } from '../types';
+import { compareTimePoints } from '../utils/timeline';
+import type { Bob, ResolvedBobLocation, StarSystem, TimePoint } from '../types';
 
 interface CloneTreeProps {
   bobs: Bob[];
@@ -13,6 +14,7 @@ interface CloneTreeProps {
   resolved: ResolvedBobLocation[];
   systems: StarSystem[];
   onOpenDetails: () => void;
+  point: TimePoint;
 }
 
 interface NodeProps {
@@ -126,10 +128,16 @@ export function CloneTree({
   resolved,
   systems,
   onOpenDetails,
+  point,
 }: CloneTreeProps) {
   const [collapsed, setCollapsed] = useState<Set<string>>(new Set());
+  const [onlyExisting, setOnlyExisting] = useState(false);
 
-  const forest = buildCloneTree(bobs);
+  const filteredBobs = onlyExisting
+    ? bobs.filter((b) => compareTimePoints(b.firstAppears, point) <= 0)
+    : bobs;
+
+  const forest = buildCloneTree(filteredBobs);
   const resolvedById = useMemo(() => new Map(resolved.map((r) => [r.bobId, r])), [resolved]);
   const bobById = useMemo(() => new Map(bobs.map((b) => [b.id, b])), [bobs]);
   const systemById = useMemo(() => new Map(systems.map((s) => [s.id, s])), [systems]);
@@ -150,9 +158,24 @@ export function CloneTree({
     });
   };
 
+  const filterControl = (
+    <label
+      className="tree-filter"
+      title="Show only members created at or before the current timeline point"
+    >
+      <input
+        type="checkbox"
+        checked={onlyExisting}
+        onChange={(e) => setOnlyExisting(e.target.checked)}
+      />
+      Only existing at this point
+    </label>
+  );
+
   if (forest.length === 0) {
     return (
       <div className="clone-tree">
+        {filterControl}
         <p className="muted">No entities to display.</p>
       </div>
     );
@@ -160,6 +183,7 @@ export function CloneTree({
 
   return (
     <div className="clone-tree">
+      {filterControl}
       <ul className="clone-tree-root">
         {forest.map((node) => (
           <TreeNode

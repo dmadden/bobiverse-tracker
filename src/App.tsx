@@ -186,10 +186,20 @@ export default function App() {
     return () => document.removeEventListener('mousedown', handleClick);
   }, []);
 
+  const [focusNonce, setFocusNonce] = useState(0);
+
   const handleSelect = useCallback((next: Selection) => {
     if (next?.kind !== 'bob') setFollow(false);
     setSelection(next);
   }, []);
+
+  const handleTreeSelect = useCallback(
+    (sel: Selection) => {
+      handleSelect(sel);
+      setFocusNonce((n) => n + 1);
+    },
+    [handleSelect, setFocusNonce],
+  );
 
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
@@ -258,6 +268,7 @@ export default function App() {
           point={point}
           intervals={locationIntervals}
           follow={follow}
+          focusNonce={focusNonce}
         />
         <div className="right-panel">
           <div className="search-follow-bar" ref={searchRef}>
@@ -331,10 +342,11 @@ export default function App() {
               bobs={visibleBobs}
               maxBook={maxBook}
               selectedId={selection?.kind === 'bob' ? selection.id : null}
-              onSelect={handleSelect}
+              onSelect={handleTreeSelect}
               resolved={resolved}
               systems={visibleSystems}
               onOpenDetails={() => setRightView('info')}
+              point={point}
             />
           )}
         </div>
