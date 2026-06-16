@@ -17,6 +17,7 @@ import {
 } from './utils/timeline';
 import { resolveBobLocations } from './utils/interpolation';
 import { nameAtPoint } from './utils/entities';
+import { parseState, serializeState } from './utils/urlState';
 import type { MapFilters, Selection, TimePoint } from './types';
 import './App.css';
 
@@ -32,10 +33,48 @@ function loadMaxBook(): number {
   return seededBooks.includes(stored) ? stored : DEFAULT_MAX_BOOK;
 }
 
+interface InitialAppState {
+  maxBook: number;
+  point: TimePoint;
+  selection: Selection;
+}
+
+function loadInitialState(): InitialAppState {
+  const fallbackMaxBook = loadMaxBook();
+  const fallbackPoints = sortTimelinePoints(timelineEvents.filter((e) => e.book <= fallbackMaxBook));
+
+  if (typeof window === 'undefined') {
+    return { maxBook: fallbackMaxBook, point: fallbackPoints[0], selection: null };
+  }
+
+  const hash = window.location.hash.replace(/^#/, '');
+  const parsed = parseState(hash);
+
+  if (!parsed) {
+    return { maxBook: fallbackMaxBook, point: fallbackPoints[0], selection: null };
+  }
+
+  const maxBook =
+    parsed.maxBook !== undefined && seededBooks.includes(parsed.maxBook)
+      ? parsed.maxBook
+      : fallbackMaxBook;
+
+  const points = sortTimelinePoints(timelineEvents.filter((e) => e.book <= maxBook));
+  const point =
+    parsed.book !== undefined && parsed.chapter !== undefined
+      ? pointForBookChapter(points, parsed.book, parsed.chapter, parsed.part)
+      : points[0];
+
+  const selection: Selection = parsed.selection !== undefined ? parsed.selection : null;
+
+  return { maxBook, point, selection };
+}
+
 export default function App() {
-  const [maxBook, setMaxBook] = useState(loadMaxBook);
+  const initialState = useMemo(() => loadInitialState(), []);
+  const [maxBook, setMaxBook] = useState(() => initialState.maxBook);
   const [playing, setPlaying] = useState(false);
-  const [selection, setSelection] = useState<Selection>(null);
+  const [selection, setSelection] = useState<Selection>(() => initialState.selection);
   const [rightView, setRightView] = useState<'info' | 'tree'>('info');
   const [filters, setFilters] = useState<MapFilters>({
     showTravelPaths: true,
@@ -61,7 +100,20 @@ export default function App() {
   );
   const timelinePoints = useMemo(() => sortTimelinePoints(visibleEvents), [visibleEvents]);
 
-  const [point, setPoint] = useState<TimePoint>(timelinePoints[0]);
+  const [point, setPoint] = useState<TimePoint>(() => initialState.point);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    if (typeof history === 'undefined') return;
+    const state = {
+      book: point.book,
+      part: point.part,
+      chapter: point.chapter,
+      maxBook,
+      selection,
+    };
+    history.replaceState(null, '', '#' + serializeState(state));
+  }, [point, maxBook, selection]);
 
   const handleMaxBookChange = (book: number) => {
     setMaxBook(book);
