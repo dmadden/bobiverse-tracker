@@ -917,10 +917,12 @@
     gap: 8px;
   }
 
-  /* Drop the desktop divider so the spoiler control flows inline when wrapped */
+  /* Spoiler control gets its own left-aligned line so it can't be pushed to the edge */
   .spoiler-cap {
     border-left: none;
     padding-left: 0;
+    flex-basis: 100%;
+    margin-top: 2px;
   }
 
   /* Description wraps instead of truncating */
