@@ -17,6 +17,7 @@ import type {
 
 const SCALE = 16;
 const CLUSTER_RADIUS = 16;
+const BOB_LABEL_MIN_ZOOM = 1.6;
 const VIEW_W = 1000;
 const VIEW_H = 700;
 
@@ -321,7 +322,7 @@ export function GalaxyMap({
           );
         })}
 
-        {renderBobMarkers(galaxyMarkers, transform.k >= 1.6)}
+        {renderBobMarkers(galaxyMarkers, transform.k >= BOB_LABEL_MIN_ZOOM)}
       </g>
 
       {offmapSystems.length > 0 && (

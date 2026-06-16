@@ -64,7 +64,7 @@ books only means adding data.
 | `src/utils/timeline.ts` | Timeline ordering, events-up-to-point, clone-tree lineage |
 | `src/utils/interpolation.ts` | Active-location resolution and in-flight interpolation |
 
-A `TimePoint` is `{ year, month?, book, chapter }`. **Ordering is by in-universe date
+A `TimePoint` is `{ year, month?, book, part?, chapter }`. **Ordering is by in-universe date
 (year, month)** — the books interleave POV threads, so chapter numbers are NOT chronological
 (Book 1 Ch 22 happens in 2150, Ch 21 in 2157) — with `(book, chapter)` as tiebreaker. The slider
 moves across the ordered, deduplicated set of points found in `timelineEvents`. Jumping to a
