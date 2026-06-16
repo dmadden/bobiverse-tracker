@@ -122,6 +122,16 @@ export default function App() {
     const allowed = sortTimelinePoints(timelineEvents.filter((e) => e.book <= book));
     const last = allowed[allowed.length - 1];
     if (compareTimePoints(point, last) > 0) setPoint(last);
+    if (selection !== null) {
+      const visibleBobIds = new Set(bobs.filter((b) => b.firstAppears.book <= book).map((b) => b.id));
+      const visibleSystemIds = new Set(starSystems.filter((s) => (s.firstBook ?? 1) <= book).map((s) => s.id));
+      if (
+        (selection.kind === 'bob' && !visibleBobIds.has(selection.id)) ||
+        (selection.kind === 'system' && !visibleSystemIds.has(selection.id))
+      ) {
+        handleSelect(null);
+      }
+    }
   };
 
   const pointIndex = latestPointIndexAtOrBefore(timelinePoints, point);
