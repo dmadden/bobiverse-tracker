@@ -191,10 +191,16 @@ export default function App() {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       if (e.key === 'ArrowLeft') {
         e.preventDefault();
-        setPoint(timelinePoints[Math.max(0, pointIndex - 1)]);
+        setPoint((current) => {
+          const i = latestPointIndexAtOrBefore(timelinePoints, current);
+          return timelinePoints[Math.max(0, i - 1)];
+        });
       } else if (e.key === 'ArrowRight') {
         e.preventDefault();
-        setPoint(timelinePoints[Math.min(timelinePoints.length - 1, pointIndex + 1)]);
+        setPoint((current) => {
+          const i = latestPointIndexAtOrBefore(timelinePoints, current);
+          return timelinePoints[Math.min(timelinePoints.length - 1, i + 1)];
+        });
       } else if (e.key === ' ') {
         e.preventDefault();
         setPlaying((p) => !p);
@@ -204,7 +210,7 @@ export default function App() {
     };
     window.addEventListener('keydown', handler);
     return () => window.removeEventListener('keydown', handler);
-  }, [timelinePoints, pointIndex, handleSelect]);
+  }, [timelinePoints, handleSelect]);
 
   const bobSelected = selection?.kind === 'bob';
 
@@ -282,18 +288,20 @@ export default function App() {
               Follow
             </button>
           </div>
-          <div className="panel-toggle">
+          <div className="panel-toggle" role="tablist">
             <button
               className={`panel-toggle-btn${rightView === 'info' ? ' panel-toggle-btn-active' : ''}`}
               onClick={() => setRightView('info')}
-              aria-pressed={rightView === 'info'}
+              role="tab"
+              aria-selected={rightView === 'info'}
             >
               Details
             </button>
             <button
               className={`panel-toggle-btn${rightView === 'tree' ? ' panel-toggle-btn-active' : ''}`}
               onClick={() => setRightView('tree')}
-              aria-pressed={rightView === 'tree'}
+              role="tab"
+              aria-selected={rightView === 'tree'}
             >
               Family tree
             </button>
