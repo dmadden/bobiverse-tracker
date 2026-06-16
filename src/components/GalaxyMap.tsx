@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { select } from 'd3-selection';
 import { zoom, zoomIdentity, type ZoomTransform } from 'd3-zoom';
 import { clusterOffsets } from '../utils/interpolation';
-import { isBob } from '../utils/entities';
+import { isBob, nameAtPoint } from '../utils/entities';
 import type {
   Bob,
   MapFilters,
@@ -26,6 +26,7 @@ interface GalaxyMapProps {
   selection: Selection;
   lineageIds: Set<string> | null;
   onSelect: (selection: Selection) => void;
+  maxBook: number;
 }
 
 interface BobMarker {
@@ -45,6 +46,7 @@ export function GalaxyMap({
   selection,
   lineageIds,
   onSelect,
+  maxBook,
 }: GalaxyMapProps) {
   const svgRef = useRef<SVGSVGElement>(null);
   const [transform, setTransform] = useState<ZoomTransform>(zoomIdentity);
@@ -219,15 +221,10 @@ export function GalaxyMap({
               />
               {filters.showLabels && (
                 <text className="bob-label" y={-8}>
-                  {m.bob.name}
+                  {nameAtPoint(m.bob, maxBook)}
                 </text>
               )}
-              <title>
-                {m.bob.name} —{' '}
-                {m.resolved.status === 'in-flight'
-                  ? `in flight (${Math.round((m.resolved.progress ?? 0) * 100)}%)`
-                  : m.resolved.status}
-              </title>
+              <title>{`${nameAtPoint(m.bob, maxBook)} — ${m.resolved.status === 'in-flight' ? `in flight (${Math.round((m.resolved.progress ?? 0) * 100)}%)` : m.resolved.status}`}</title>
             </g>
           );
         })}

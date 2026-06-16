@@ -130,6 +130,7 @@ export default function App() {
           selection={selection}
           lineageIds={lineageIds}
           onSelect={setSelection}
+          maxBook={maxBook}
         />
         <InfoPanel
           selection={selection}
@@ -138,6 +139,7 @@ export default function App() {
           resolved={resolved}
           eventsUpToPoint={pastEvents}
           onSelect={setSelection}
+          maxBook={maxBook}
         />
       </main>
     </div>

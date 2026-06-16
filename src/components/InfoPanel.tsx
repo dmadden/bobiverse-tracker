@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { kindLabel } from '../utils/entities';
+import { kindLabel, nameAtPoint } from '../utils/entities';
 import type {
   Bob,
   ResolvedBobLocation,
@@ -15,6 +15,7 @@ interface InfoPanelProps {
   resolved: ResolvedBobLocation[];
   eventsUpToPoint: TimelineEvent[];
   onSelect: (selection: Selection) => void;
+  maxBook: number;
 }
 
 export function InfoPanel({
@@ -24,6 +25,7 @@ export function InfoPanel({
   resolved,
   eventsUpToPoint,
   onSelect,
+  maxBook,
 }: InfoPanelProps) {
   const bobById = new Map(bobs.map((b) => [b.id, b]));
   const systemById = new Map(systems.map((s) => [s.id, s]));
@@ -53,15 +55,16 @@ export function InfoPanel({
     const r = resolvedById.get(selection.id);
     const parent = bob?.parentId != null ? bobById.get(bob.parentId) : null;
     const bobEvents = eventsUpToPoint.filter((e) => e.bobIds.includes(selection.id));
+    const displayName = bob ? nameAtPoint(bob, maxBook) : '';
     body = bob ? (
       <>
-        <h2>{bob.name}</h2>
+        <h2>{displayName !== bob.name ? `${displayName} (formerly ${bob.name})` : displayName}</h2>
         <dl>
           <dt>Parent</dt>
           <dd>
             {parent ? (
               <button className="link" onClick={() => onSelect({ kind: 'bob', id: parent.id })}>
-                {parent.name}
+                {nameAtPoint(parent, maxBook)}
               </button>
             ) : bob.generation === 0 ? (
               'None (original)'
@@ -116,13 +119,16 @@ export function InfoPanel({
           <p className="muted">No Bobs at this system right now.</p>
         ) : (
           <ul className="bob-list">
-            {present.map((r) => (
-              <li key={r.bobId}>
-                <button className="link" onClick={() => onSelect({ kind: 'bob', id: r.bobId })}>
-                  {bobById.get(r.bobId)?.name ?? r.bobId}
-                </button>
-              </li>
-            ))}
+            {present.map((r) => {
+              const b = bobById.get(r.bobId);
+              return (
+                <li key={r.bobId}>
+                  <button className="link" onClick={() => onSelect({ kind: 'bob', id: r.bobId })}>
+                    {b ? nameAtPoint(b, maxBook) : r.bobId}
+                  </button>
+                </li>
+              );
+            })}
           </ul>
         )}
       </>
@@ -143,13 +149,16 @@ export function InfoPanel({
         <div className="unknown-list">
           <h3>Unknown / Off-map</h3>
           <ul className="bob-list">
-            {unknownBobs.map((r) => (
-              <li key={r.bobId}>
-                <button className="link" onClick={() => onSelect({ kind: 'bob', id: r.bobId })}>
-                  {bobById.get(r.bobId)?.name ?? r.bobId}
-                </button>
-              </li>
-            ))}
+            {unknownBobs.map((r) => {
+              const b = bobById.get(r.bobId);
+              return (
+                <li key={r.bobId}>
+                  <button className="link" onClick={() => onSelect({ kind: 'bob', id: r.bobId })}>
+                    {b ? nameAtPoint(b, maxBook) : r.bobId}
+                  </button>
+                </li>
+              );
+            })}
           </ul>
         </div>
       )}
@@ -157,14 +166,17 @@ export function InfoPanel({
         <div className="unknown-list">
           <h3>Destroyed</h3>
           <ul className="bob-list">
-            {destroyedBobs.map((r) => (
-              <li key={r.bobId}>
-                <button className="link" onClick={() => onSelect({ kind: 'bob', id: r.bobId })}>
-                  {bobById.get(r.bobId)?.name ?? r.bobId}
-                </button>{' '}
-                <span className="muted">({systemName(r.locationId)})</span>
-              </li>
-            ))}
+            {destroyedBobs.map((r) => {
+              const b = bobById.get(r.bobId);
+              return (
+                <li key={r.bobId}>
+                  <button className="link" onClick={() => onSelect({ kind: 'bob', id: r.bobId })}>
+                    {b ? nameAtPoint(b, maxBook) : r.bobId}
+                  </button>{' '}
+                  <span className="muted">({systemName(r.locationId)})</span>
+                </li>
+              );
+            })}
           </ul>
         </div>
       )}

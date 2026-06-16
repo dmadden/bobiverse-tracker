@@ -22,6 +22,7 @@ export interface Bob {
   /** Clone-tree depth; null when the books don't say. */
   generation: number | null;
   firstAppears: TimePoint;
+  aliases?: { name: string; fromBook: number }[];
 }
 
 export type Month =

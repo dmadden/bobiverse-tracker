@@ -19,6 +19,7 @@ export const bobs: Bob[] = [
     parentId: 'bob',
     generation: 1,
     firstAppears: { year: 2145, month: 'Jul', book: 1, chapter: 17 },
+    aliases: [{ name: 'Will', fromBook: 4 }],
   },
   {
     id: 'bill',
