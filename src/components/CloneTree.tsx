@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { kindLabel, nameAtPoint } from '../utils/entities';
 import { describeLocation } from '../utils/status';
 import { buildCloneTree } from '../utils/cloneTree';
@@ -47,6 +47,7 @@ function TreeNode({
   const hasChildren = children.length > 0;
 
   const parent = bob.parentId != null ? bobById.get(bob.parentId) : null;
+  const status = describeLocation(resolvedById.get(bob.id), systemName);
 
   return (
     <li className="clone-tree-item">
@@ -79,7 +80,7 @@ function TreeNode({
       </div>
       {isSelected && (
         <div className="tree-card">
-          <div className="tree-card-status">{describeLocation(resolvedById.get(bob.id), systemName)}</div>
+          <div className="tree-card-status">{status}</div>
           {(parent || bob.generation !== null) && (
             <div className="tree-card-meta">
               {parent && (
@@ -129,11 +130,13 @@ export function CloneTree({
   const [collapsed, setCollapsed] = useState<Set<string>>(new Set());
 
   const forest = buildCloneTree(bobs);
-  const resolvedById = new Map(resolved.map((r) => [r.bobId, r]));
-  const bobById = new Map(bobs.map((b) => [b.id, b]));
-  const systemById = new Map(systems.map((s) => [s.id, s]));
-  const systemName = (id: string | null) =>
-    id !== null ? (systemById.get(id)?.name ?? id) : '?';
+  const resolvedById = useMemo(() => new Map(resolved.map((r) => [r.bobId, r])), [resolved]);
+  const bobById = useMemo(() => new Map(bobs.map((b) => [b.id, b])), [bobs]);
+  const systemById = useMemo(() => new Map(systems.map((s) => [s.id, s])), [systems]);
+  const systemName = useCallback(
+    (id: string | null) => (id !== null ? (systemById.get(id)?.name ?? id) : '?'),
+    [systemById],
+  );
 
   const handleToggle = (id: string) => {
     setCollapsed((prev) => {
