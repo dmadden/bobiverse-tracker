@@ -22,12 +22,13 @@ export function buildCloneTree(bobs: Bob[]): CloneTreeNode[] {
 
   const buildNode = (bob: Bob, visited: Set<string>): CloneTreeNode => {
     const children = (childrenByParent.get(bob.id) ?? [])
-      .filter((c) => !visited.has(c.id))
-      .sort((a, b) => compareTimePoints(a.firstAppears, b.firstAppears))
-      .map((c) => {
+      .filter((c) => {
+        if (visited.has(c.id)) return false;
         visited.add(c.id);
-        return buildNode(c, visited);
-      });
+        return true;
+      })
+      .sort((a, b) => compareTimePoints(a.firstAppears, b.firstAppears))
+      .map((c) => buildNode(c, visited));
     return { bob, children };
   };
 

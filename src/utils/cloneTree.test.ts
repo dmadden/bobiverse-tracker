@@ -67,15 +67,35 @@ describe('buildCloneTree', () => {
     expect(forest).toHaveLength(2);
   });
 
-  it('guards against cycles by not including a node twice', () => {
-    const cyclical: Bob[] = [
-      { ...makeBob('a', 'b', 2000) },
-      { ...makeBob('b', 'a', 2001) },
-    ];
+  const countNodes = (nodes: ReturnType<typeof buildCloneTree>): number =>
+    nodes.reduce((acc, n) => acc + 1 + countNodes(n.children), 0);
+
+  it('produces an empty forest for a pure cycle with no entry point', () => {
+    const cyclical: Bob[] = [makeBob('a', 'b', 2000), makeBob('b', 'a', 2001)];
     expect(() => buildCloneTree(cyclical)).not.toThrow();
     const forest = buildCloneTree(cyclical);
-    const countNodes = (nodes: ReturnType<typeof buildCloneTree>): number =>
-      nodes.reduce((acc, n) => acc + 1 + countNodes(n.children), 0);
-    expect(countNodes(forest)).toBeLessThanOrEqual(cyclical.length);
+    expect(forest).toHaveLength(0);
+  });
+
+  it('terminates and dedups a self-referential node', () => {
+    const bobs: Bob[] = [makeBob('a', 'a', 2000)];
+    expect(() => buildCloneTree(bobs)).not.toThrow();
+    const forest = buildCloneTree(bobs);
+    expect(forest).toHaveLength(0);
+    expect(countNodes(forest)).toBe(0);
+  });
+
+  it('drops an unreachable cycle while still resolving a real root', () => {
+    const root = makeBob('root', null, 2000);
+    const a = makeBob('a', 'b', 2001);
+    const b = makeBob('b', 'a', 2002);
+
+    expect(() => buildCloneTree([root, a, b])).not.toThrow();
+    const forest = buildCloneTree([root, a, b]);
+
+    expect(forest).toHaveLength(1);
+    expect(forest[0].bob.id).toBe('root');
+    expect(forest[0].children).toHaveLength(0);
+    expect(countNodes(forest)).toBe(1);
   });
 });

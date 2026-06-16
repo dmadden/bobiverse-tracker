@@ -134,7 +134,7 @@ export default function App() {
           onSelect={setSelection}
           maxBook={maxBook}
         />
-        <aside className="right-panel">
+        <div className="right-panel">
           <div className="panel-toggle">
             <button
               className={`panel-toggle-btn${rightView === 'info' ? ' panel-toggle-btn-active' : ''}`}
@@ -167,7 +167,7 @@ export default function App() {
               onSelect={setSelection}
             />
           )}
-        </aside>
+        </div>
       </main>
     </div>
   );
