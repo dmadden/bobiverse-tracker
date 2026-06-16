@@ -910,10 +910,17 @@
     align-items: flex-start;
   }
 
-  /* Meta row wraps on small screens */
+  /* Meta row wraps and aligns left (no space-between pushing filters to the edge) */
   .timeline-meta {
     flex-wrap: wrap;
+    justify-content: flex-start;
     gap: 8px;
+  }
+
+  /* Drop the desktop divider so the spoiler control flows inline when wrapped */
+  .spoiler-cap {
+    border-left: none;
+    padding-left: 0;
   }
 
   /* Description wraps instead of truncating */
