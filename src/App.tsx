@@ -125,6 +125,11 @@ export default function App() {
     return () => document.removeEventListener('mousedown', handleClick);
   }, []);
 
+  const handleSelect = (next: Selection) => {
+    if (next?.kind !== 'bob') setFollow(false);
+    setSelection(next);
+  };
+
   const bobSelected = selection?.kind === 'bob';
 
   return (
@@ -155,7 +160,7 @@ export default function App() {
           filters={filters}
           selection={selection}
           lineageIds={lineageIds}
-          onSelect={setSelection}
+          onSelect={handleSelect}
           maxBook={maxBook}
           point={point}
           intervals={locationIntervals}
@@ -179,7 +184,7 @@ export default function App() {
                         className="search-result-btn"
                         onMouseDown={(e) => {
                           e.preventDefault();
-                          setSelection({ kind: 'bob', id: b.id });
+                          handleSelect({ kind: 'bob', id: b.id });
                           setSearchQuery('');
                         }}
                       >
@@ -220,7 +225,7 @@ export default function App() {
               systems={visibleSystems}
               resolved={resolved}
               eventsUpToPoint={pastEvents}
-              onSelect={setSelection}
+              onSelect={handleSelect}
               maxBook={maxBook}
             />
           ) : (
@@ -228,7 +233,7 @@ export default function App() {
               bobs={visibleBobs}
               maxBook={maxBook}
               selectedId={selection?.kind === 'bob' ? selection.id : null}
-              onSelect={setSelection}
+              onSelect={handleSelect}
             />
           )}
         </div>

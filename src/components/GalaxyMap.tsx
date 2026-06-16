@@ -85,8 +85,6 @@ export function GalaxyMap({
   const systemById = useMemo(() => new Map(systems.map((s) => [s.id, s])), [systems]);
   const bobById = useMemo(() => new Map(bobs.map((b) => [b.id, b])), [bobs]);
 
-  const px = (s: StarSystem) => projectXY(s.x, s.y);
-
   const eventSystemIds = useMemo(
     () => new Set(eventsAtPoint.map((e) => e.locationId).filter((id): id is string => id !== null)),
     [eventsAtPoint],
@@ -114,7 +112,7 @@ export function GalaxyMap({
     for (const [systemId, group] of stationedBySystem) {
       const system = systemById.get(systemId);
       if (!system) continue;
-      const center = px(system);
+      const center = projectXY(system.x, system.y);
       const offsets = clusterOffsets(group.length, CLUSTER_RADIUS);
       group.forEach((r, i) => {
         const bob = bobById.get(r.bobId);
@@ -142,8 +140,8 @@ export function GalaxyMap({
         const origin = r.originId !== null ? systemById.get(r.originId) : undefined;
         const dest = r.destinationId !== null ? systemById.get(r.destinationId) : undefined;
         if (!origin || !dest) continue;
-        const o = px(origin);
-        const d = px(dest);
+        const o = projectXY(origin.x, origin.y);
+        const d = projectXY(dest.x, dest.y);
         const t = r.progress ?? 0;
         const offsets = clusterOffsets(group.length, 10);
         const bob = bobById.get(r.bobId);
@@ -170,7 +168,7 @@ export function GalaxyMap({
   const trailPoints = useMemo(() => {
     if (!selectedBobId) return null;
     const raw = buildTrail(selectedBobId, intervals, systemById, point);
-    return raw.map((tp) => projectXY(tp.x, tp.y));
+    return raw.map((pt) => projectXY(pt.x, pt.y));
   }, [selectedBobId, intervals, systemById, point]);
 
   useEffect(() => {
@@ -213,7 +211,7 @@ export function GalaxyMap({
         )}
 
         {systems.map((s) => {
-          const { x, y } = px(s);
+          const { x, y } = projectXY(s.x, s.y);
           const hasEvent = filters.showEvents && eventSystemIds.has(s.id);
           return (
             <g
