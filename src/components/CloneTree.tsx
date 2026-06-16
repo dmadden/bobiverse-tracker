@@ -25,7 +25,6 @@ interface NodeProps {
   collapsed: Set<string>;
   onToggle: (id: string) => void;
   resolvedById: Map<string, ResolvedBobLocation>;
-  bobById: Map<string, Bob>;
   systemName: (id: string | null) => string;
   onOpenDetails: () => void;
 }
@@ -38,7 +37,6 @@ function TreeNode({
   collapsed,
   onToggle,
   resolvedById,
-  bobById,
   systemName,
   onOpenDetails,
 }: NodeProps) {
@@ -48,7 +46,6 @@ function TreeNode({
   const isCollapsed = collapsed.has(bob.id);
   const hasChildren = children.length > 0;
 
-  const parent = bob.parentId != null ? bobById.get(bob.parentId) : null;
   const status = describeLocation(resolvedById.get(bob.id), systemName);
 
   return (
@@ -83,15 +80,6 @@ function TreeNode({
       {isSelected && (
         <div className="tree-card">
           <div className="tree-card-status">{status}</div>
-          {(parent || bob.generation !== null) && (
-            <div className="tree-card-meta">
-              {parent && (
-                <span>parent: {nameAtPoint(parent, maxBook)}</span>
-              )}
-              {parent && bob.generation !== null && <span className="tree-card-sep"> · </span>}
-              {bob.generation !== null && <span>gen {bob.generation}</span>}
-            </div>
-          )}
           <button className="tree-card-link" onClick={onOpenDetails}>
             → open full details
           </button>
@@ -109,7 +97,6 @@ function TreeNode({
               collapsed={collapsed}
               onToggle={onToggle}
               resolvedById={resolvedById}
-              bobById={bobById}
               systemName={systemName}
               onOpenDetails={onOpenDetails}
             />
@@ -139,7 +126,6 @@ export function CloneTree({
 
   const forest = buildCloneTree(filteredBobs);
   const resolvedById = useMemo(() => new Map(resolved.map((r) => [r.bobId, r])), [resolved]);
-  const bobById = useMemo(() => new Map(bobs.map((b) => [b.id, b])), [bobs]);
   const systemById = useMemo(() => new Map(systems.map((s) => [s.id, s])), [systems]);
   const systemName = useCallback(
     (id: string | null) => (id !== null ? (systemById.get(id)?.name ?? id) : '?'),
@@ -195,7 +181,6 @@ export function CloneTree({
             collapsed={collapsed}
             onToggle={handleToggle}
             resolvedById={resolvedById}
-            bobById={bobById}
             systemName={systemName}
             onOpenDetails={onOpenDetails}
           />
