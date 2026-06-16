@@ -99,8 +99,8 @@ export function TimelineSlider({
             aria-label="Timeline position"
           />
           <div className="timeline-density">
-            {tickTypes.map((type, i) => {
-              const p = points[i];
+            {points.map((p, i) => {
+              const type = tickTypes[i];
               const pct = points.length > 1 ? (i / (points.length - 1)) * 100 : 0;
               const partLabel = p.part ? ` Pt ${p.part}` : '';
               const label = `Book ${p.book}${partLabel} Ch ${p.chapter}`;
@@ -113,7 +113,7 @@ export function TimelineSlider({
                 .join(' ');
               return (
                 <button
-                  key={i}
+                  key={`${p.book}:${p.part ?? 0}:${p.chapter}`}
                   className={classes}
                   style={{ left: `${pct}%` }}
                   onClick={() => onIndexChange(i)}

@@ -97,7 +97,7 @@
 }
 
 .density-tick-battle {
-  background: #f56565;
+  background: var(--battle);
   opacity: 0.8;
 }
 
@@ -473,7 +473,7 @@
 }
 
 .event-type-battle {
-  color: #f56565;
+  color: var(--battle);
 }
 
 .unknown-list {

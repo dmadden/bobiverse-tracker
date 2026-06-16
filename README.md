@@ -16,6 +16,29 @@ replicants, and star systems from books beyond the selected one. It defaults to 
 persists in `localStorage`. Note that the data files themselves (and parts of this README)
 contain spoilers through Book 5.
 
+## Features
+
+### Map and navigation
+- **Entity kinds** — Bob replicants, humans, and aliens each render in a distinct colour on the map. The info panel shows a "Type" field for every entity.
+- **Name aliases** — names update as you scrub the timeline (e.g. Riker appears as Will from Book 4 onward), gated by the spoiler cap so early-book readers don't see future names.
+- **Off-map gutter** — distant or uncharted systems (Jabberwocky, Centaurvania, …) are shown as labelled chips in a fixed right-edge gutter instead of being placed at fake galaxy coordinates.
+- **Path trail** — selecting a Bob draws his travelled route on the map up to the current timeline point.
+- **Follow camera** — the "Follow" toggle in the right panel keeps the selected Bob centred while you scrub or play the timeline.
+
+### Right panel
+- **Bob search** — a text box at the top of the right panel filters all Bobs by name; selecting a result centres the map on that Bob.
+- **Family tree** — a "Family tree" tab (toggle with "Details") shows the full clone forest. Selecting a node syncs with the map and info panel.
+
+### Timeline
+- **Density markers** — a colour-coded tick track under the slider shows where events cluster, by type (clone, arrival, departure, battle, discovery, …).
+
+### Accessibility and keyboard shortcuts
+- **Keyboard nav** — `←` / `→` step one chapter at a time; `Space` plays/pauses the timeline; `Esc` clears the current selection.
+- The SVG map has `role="img"` and a dynamic `aria-label`; all interactive controls are labelled for screen readers.
+
+### Sharing
+- **Shareable URLs** — the current timeline point, spoiler cap, and selected Bob/system are encoded in the URL hash. Copy the address bar to share or bookmark any moment.
+
 ## Running
 
 ```bash
@@ -92,15 +115,10 @@ adding a book), so `npm test` catches most data mistakes.
   sit in the Unknown / Off-map list.
 - Many later-book Bobs have unknown parentage and generation — the wiki doesn't name who cloned
   them; they show "Unknown" in the info panel.
-- Riker is shown under his Book 1 name throughout, although he goes by Will from Book 4 on.
 - Remote activity via SCUT-controlled androids (e.g. the Book 5 Jabberwocky expedition) is
   mapped to the Bob's physical matrix location, with the event ring shown at the remote system.
 - Off-galaxy locations (the wormhole network, Sagittarius A*, the Magellanic Clouds) are not on
   the map; Bobs there appear in the Unknown list.
 - Star coordinates are fictional approximations, not real astrometry.
-- No spoiler-range setting yet — all seeded data is always visible. The wiki flags spoilers
-  through Book 5, so a "max book" filter is a natural next step.
 - Travel paths are straight lines with linear calendar-time interpolation (no acceleration
   profiles).
-- The clone tree is shown via lineage highlighting and the info panel, not as a separate
-  family-tree view.

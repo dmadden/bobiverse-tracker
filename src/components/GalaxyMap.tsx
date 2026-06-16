@@ -223,7 +223,7 @@ export function GalaxyMap({
     select(svg).call(zoomBehavior.transform, t);
   }, [follow, selectedBobId, galaxyMarkers]);
 
-  function renderBobMarkers(markerList: BobMarker[]) {
+  function renderBobMarkers(markerList: BobMarker[], showBobLabels: boolean) {
     return markerList.map((m) => {
       const isSelected = selectedBobId === m.bob.id;
       const inLineage = lineageIds?.has(m.bob.id) ?? false;
@@ -246,7 +246,7 @@ export function GalaxyMap({
             }`}
             r={isSelected ? 6 : 4.5}
           />
-          {filters.showLabels && (
+          {filters.showLabels && showBobLabels && (
             <text className="bob-label" y={-8}>
               {name}
             </text>
@@ -321,7 +321,7 @@ export function GalaxyMap({
           );
         })}
 
-        {renderBobMarkers(galaxyMarkers)}
+        {renderBobMarkers(galaxyMarkers, transform.k >= 1.6)}
       </g>
 
       {offmapSystems.length > 0 && (
@@ -395,7 +395,7 @@ export function GalaxyMap({
               </g>
             );
           })}
-          {renderBobMarkers(offmapMarkers)}
+          {renderBobMarkers(offmapMarkers, true)}
         </g>
       )}
     </svg>
