@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { GalaxyMap } from './components/GalaxyMap';
 import { TimelineSlider } from './components/TimelineSlider';
 import { InfoPanel } from './components/InfoPanel';
@@ -16,6 +16,7 @@ import {
   sortTimelinePoints,
 } from './utils/timeline';
 import { resolveBobLocations } from './utils/interpolation';
+import { nameAtPoint } from './utils/entities';
 import type { MapFilters, Selection, TimePoint } from './types';
 import './App.css';
 
@@ -42,6 +43,9 @@ export default function App() {
     showLabels: true,
     showEvents: true,
   });
+  const [searchQuery, setSearchQuery] = useState('');
+  const [follow, setFollow] = useState(false);
+  const searchRef = useRef<HTMLDivElement>(null);
 
   const visibleEvents = useMemo(
     () => timelineEvents.filter((e) => e.book <= maxBook),
@@ -103,6 +107,26 @@ export default function App() {
     return new Set(lineageOf(selection.id, visibleBobs));
   }, [selection, visibleBobs]);
 
+  const searchResults = useMemo(() => {
+    if (!searchQuery.trim()) return [];
+    const q = searchQuery.toLowerCase();
+    return visibleBobs.filter((b) =>
+      nameAtPoint(b, maxBook).toLowerCase().includes(q),
+    );
+  }, [searchQuery, visibleBobs, maxBook]);
+
+  useEffect(() => {
+    const handleClick = (e: MouseEvent) => {
+      if (searchRef.current && !searchRef.current.contains(e.target as Node)) {
+        setSearchQuery('');
+      }
+    };
+    document.addEventListener('mousedown', handleClick);
+    return () => document.removeEventListener('mousedown', handleClick);
+  }, []);
+
+  const bobSelected = selection?.kind === 'bob';
+
   return (
     <div className="app">
       <TimelineSlider
@@ -133,8 +157,48 @@ export default function App() {
           lineageIds={lineageIds}
           onSelect={setSelection}
           maxBook={maxBook}
+          point={point}
+          intervals={locationIntervals}
+          follow={follow}
         />
         <div className="right-panel">
+          <div className="search-follow-bar" ref={searchRef}>
+            <div className="search-box">
+              <input
+                className="search-input"
+                type="text"
+                placeholder="Search Bobs…"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+              />
+              {searchResults.length > 0 && (
+                <ul className="search-results">
+                  {searchResults.map((b) => (
+                    <li key={b.id}>
+                      <button
+                        className="search-result-btn"
+                        onMouseDown={(e) => {
+                          e.preventDefault();
+                          setSelection({ kind: 'bob', id: b.id });
+                          setSearchQuery('');
+                        }}
+                      >
+                        {nameAtPoint(b, maxBook)}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+            <button
+              className={`follow-btn${follow ? ' follow-btn-active' : ''}`}
+              disabled={!bobSelected}
+              onClick={() => setFollow((f) => !f)}
+              title={bobSelected ? 'Follow selected Bob' : 'Select a Bob to follow'}
+            >
+              Follow
+            </button>
+          </div>
           <div className="panel-toggle">
             <button
               className={`panel-toggle-btn${rightView === 'info' ? ' panel-toggle-btn-active' : ''}`}

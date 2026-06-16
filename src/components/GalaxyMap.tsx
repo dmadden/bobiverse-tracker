@@ -1,18 +1,21 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { select } from 'd3-selection';
-import { zoom, zoomIdentity, type ZoomTransform } from 'd3-zoom';
+import { zoom, zoomIdentity, type ZoomBehavior, type ZoomTransform } from 'd3-zoom';
 import { clusterOffsets } from '../utils/interpolation';
 import { isBob, nameAtPoint } from '../utils/entities';
+import { buildTrail } from '../utils/trail';
 import type {
   Bob,
+  LocationInterval,
   MapFilters,
   ResolvedBobLocation,
   Selection,
   StarSystem,
   TimelineEvent,
+  TimePoint,
 } from '../types';
 
-const SCALE = 16; // px per light-year on the base map
+const SCALE = 16;
 const CLUSTER_RADIUS = 16;
 const VIEW_W = 1000;
 const VIEW_H = 700;
@@ -27,6 +30,9 @@ interface GalaxyMapProps {
   lineageIds: Set<string> | null;
   onSelect: (selection: Selection) => void;
   maxBook: number;
+  point: TimePoint;
+  intervals: LocationInterval[];
+  follow: boolean;
 }
 
 interface BobMarker {
@@ -35,6 +41,10 @@ interface BobMarker {
   x: number;
   y: number;
   dimmed: boolean;
+}
+
+function projectXY(x: number, y: number): { x: number; y: number } {
+  return { x: VIEW_W / 2 + x * SCALE, y: VIEW_H / 2 - y * SCALE };
 }
 
 export function GalaxyMap({
@@ -47,8 +57,13 @@ export function GalaxyMap({
   lineageIds,
   onSelect,
   maxBook,
+  point,
+  intervals,
+  follow,
 }: GalaxyMapProps) {
   const svgRef = useRef<SVGSVGElement>(null);
+  const zoomRef = useRef<ZoomBehavior<SVGSVGElement, unknown> | undefined>(undefined);
+  const transformRef = useRef<ZoomTransform>(zoomIdentity);
   const [transform, setTransform] = useState<ZoomTransform>(zoomIdentity);
 
   useEffect(() => {
@@ -56,7 +71,11 @@ export function GalaxyMap({
     if (!svg) return;
     const zoomBehavior = zoom<SVGSVGElement, unknown>()
       .scaleExtent([0.4, 6])
-      .on('zoom', (event) => setTransform(event.transform));
+      .on('zoom', (event) => {
+        transformRef.current = event.transform;
+        setTransform(event.transform);
+      });
+    zoomRef.current = zoomBehavior;
     select(svg).call(zoomBehavior);
     return () => {
       select(svg).on('.zoom', null);
@@ -66,7 +85,7 @@ export function GalaxyMap({
   const systemById = useMemo(() => new Map(systems.map((s) => [s.id, s])), [systems]);
   const bobById = useMemo(() => new Map(bobs.map((b) => [b.id, b])), [bobs]);
 
-  const px = (s: StarSystem) => ({ x: VIEW_W / 2 + s.x * SCALE, y: VIEW_H / 2 - s.y * SCALE });
+  const px = (s: StarSystem) => projectXY(s.x, s.y);
 
   const eventSystemIds = useMemo(
     () => new Set(eventsAtPoint.map((e) => e.locationId).filter((id): id is string => id !== null)),
@@ -148,6 +167,24 @@ export function GalaxyMap({
   const selectedBobId = selection?.kind === 'bob' ? selection.id : null;
   const selectedSystemId = selection?.kind === 'system' ? selection.id : null;
 
+  const trailPoints = useMemo(() => {
+    if (!selectedBobId) return null;
+    const raw = buildTrail(selectedBobId, intervals, systemById, point);
+    return raw.map((tp) => projectXY(tp.x, tp.y));
+  }, [selectedBobId, intervals, systemById, point]);
+
+  useEffect(() => {
+    if (!follow || !selectedBobId) return;
+    const svg = svgRef.current;
+    const zoomBehavior = zoomRef.current;
+    if (!svg || !zoomBehavior) return;
+    const marker = markers.find((m) => m.bob.id === selectedBobId);
+    if (!marker) return;
+    const k = transformRef.current.k;
+    const t = zoomIdentity.translate(VIEW_W / 2 - marker.x * k, VIEW_H / 2 - marker.y * k).scale(k);
+    select(svg).call(zoomBehavior.transform, t);
+  }, [follow, selectedBobId, markers]);
+
   return (
     <svg
       ref={svgRef}
@@ -167,6 +204,13 @@ export function GalaxyMap({
               y2={p.y2}
             />
           ))}
+
+        {trailPoints && trailPoints.length >= 2 && (
+          <polyline
+            className="bob-trail"
+            points={trailPoints.map((p) => `${p.x},${p.y}`).join(' ')}
+          />
+        )}
 
         {systems.map((s) => {
           const { x, y } = px(s);
