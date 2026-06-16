@@ -193,13 +193,10 @@ export default function App() {
     setSelection(next);
   }, []);
 
-  const handleTreeSelect = useCallback(
-    (sel: Selection) => {
-      handleSelect(sel);
-      setFocusNonce((n) => n + 1);
-    },
-    [handleSelect, setFocusNonce],
-  );
+  const handleTreeSelect = (sel: Selection) => {
+    handleSelect(sel);
+    setFocusNonce((n) => n + 1);
+  };
 
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {

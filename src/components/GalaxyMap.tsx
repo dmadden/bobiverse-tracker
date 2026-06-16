@@ -224,21 +224,7 @@ export function GalaxyMap({
     return raw.map((pt) => projectXY(pt.x, pt.y));
   }, [selectedBobId, intervals, systemById, point]);
 
-  useEffect(() => {
-    if (!follow || !selectedBobId) return;
-    const svg = svgRef.current;
-    const zoomBehavior = zoomRef.current;
-    if (!svg || !zoomBehavior) return;
-    const marker = galaxyMarkers.find((m) => m.bob.id === selectedBobId);
-    if (!marker) return;
-    const k = transformRef.current.k;
-    const t = zoomIdentity.translate(VIEW_W / 2 - marker.x * k, VIEW_H / 2 - marker.y * k).scale(k);
-    select(svg).call(zoomBehavior.transform, t);
-  }, [follow, selectedBobId, galaxyMarkers]);
-
-  useEffect(() => {
-    const sel = selectionRef.current;
-    const bobId = sel?.kind === 'bob' ? sel.id : null;
+  const centerOnBob = (bobId: string | null) => {
     if (!bobId) return;
     const svg = svgRef.current;
     const zoomBehavior = zoomRef.current;
@@ -248,6 +234,16 @@ export function GalaxyMap({
     const k = transformRef.current.k;
     const t = zoomIdentity.translate(VIEW_W / 2 - marker.x * k, VIEW_H / 2 - marker.y * k).scale(k);
     select(svg).call(zoomBehavior.transform, t);
+  };
+
+  useEffect(() => {
+    if (!follow || !selectedBobId) return;
+    centerOnBob(selectedBobId);
+  }, [follow, selectedBobId, galaxyMarkers]);
+
+  useEffect(() => {
+    const sel = selectionRef.current;
+    centerOnBob(sel?.kind === 'bob' ? sel.id : null);
   }, [focusNonce]);
 
   function renderBobMarkers(markerList: BobMarker[], showBobLabels: boolean) {

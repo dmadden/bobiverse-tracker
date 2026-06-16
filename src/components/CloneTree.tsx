@@ -120,11 +120,15 @@ export function CloneTree({
   const [collapsed, setCollapsed] = useState<Set<string>>(new Set());
   const [onlyExisting, setOnlyExisting] = useState(false);
 
-  const filteredBobs = onlyExisting
-    ? bobs.filter((b) => compareTimePoints(b.firstAppears, point) <= 0)
-    : bobs;
+  const filteredBobs = useMemo(
+    () =>
+      onlyExisting
+        ? bobs.filter((b) => compareTimePoints(b.firstAppears, point) <= 0)
+        : bobs,
+    [bobs, onlyExisting, point],
+  );
 
-  const forest = buildCloneTree(filteredBobs);
+  const forest = useMemo(() => buildCloneTree(filteredBobs), [filteredBobs]);
   const resolvedById = useMemo(() => new Map(resolved.map((r) => [r.bobId, r])), [resolved]);
   const systemById = useMemo(() => new Map(systems.map((s) => [s.id, s])), [systems]);
   const systemName = useCallback(
