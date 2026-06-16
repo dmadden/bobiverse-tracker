@@ -69,7 +69,7 @@ export function TimelineSlider({
           title="Previous chapter"
           aria-label="Previous chapter"
         >
-          ◀
+          ⏮
         </button>
         <button
           className="timeline-btn timeline-play"
@@ -86,7 +86,7 @@ export function TimelineSlider({
           title="Next chapter"
           aria-label="Next chapter"
         >
-          ▶
+          ⏭
         </button>
         <div className="timeline-track-wrap">
           <input
